@@ -1,7 +1,7 @@
 # Scalability video lecture: notes
 
 Source: https://mail2subhampandey-ship-it.github.io/system-design-interactive/system-design-topics-start-here/scalability-video-lecture/
-Our own notes on a public lecture.
+Our own notes, based on the work linked below.
 
 These notes follow David Malan's [Scalability Lecture at Harvard](https://www.youtube.com/watch?v=-W9F__D3oY4) (CS75, summer 2012) in the order he teaches it, rewritten in plain words. Times like [7:15](https://www.youtube.com/watch?v=-W9F__D3oY4&t=435s) open the video at that point.
 

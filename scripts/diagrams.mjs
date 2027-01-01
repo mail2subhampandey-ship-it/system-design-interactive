@@ -1,0 +1,58 @@
+// Redrawn versions of the original diagrams: same boxes, labels and connections.
+// Keyed by the original file name. Images not listed here are used as they are.
+// Box: [id, label (| = new line), x, y, width, height, kind, README anchor, copies behind it, text size]
+// Edge: [from, to, path, dashed]
+const S=3;
+const diagrams={
+'jj3A5N8.png':{w:700,h:1000,about:'Architecture overview. Client connects to DNS, CDN and Load Balancer; Load Balancer to Web Server; Web Server to Write API Async, Write API and Read API; Write API Async to Queue to Worker Service; Worker Service to NoSQL and Object Store; Write API to SQL Write Master-Slave and Object Store; Read API to Memory Cache and SQL Read Replicas; CDN to Object Store. SQL can be split by sharding or federation.',
+ groups:[['',178,626,292,130],['Sharding',30,840,305,150,'sharding'],['Federation',345,840,305,150,'federation']],
+ boxes:[['client','Client',320,34,130,50,'user'],['dns','DNS',590,34,116,50,'net','domain-name-system'],['cdn','CDN',590,110,116,50,'net','content-delivery-network'],
+ ['lb','Load Balancer',320,180,165,58,'net','load-balancer',S],['web','Web Server',320,300,165,58,'app','reverse-proxy-web-server',S],
+ ['worker','Worker|Service',64,430,108,64,'app','task-queues',S],['queue','Queue',192,430,100,58,'net','message-queues',S],['async','Write API|Async',320,430,112,64,'app','application-layer',S],['write','Write API',448,430,112,64,'app','application-layer',S],['read','Read API',584,430,112,64,'app','application-layer',S],
+ ['cache','Memory|Cache',592,550,108,64,'cache','cache',S],
+ ['nosql','NoSQL',64,690,104,104,'db','nosql'],['sqlw','SQL|Write|Master-|Slave',250,690,108,108,'db','master-slave-replication',2,16],['sqlr','SQL|Read|Replicas',392,690,108,108,'db','master-slave-replication',S],['obj','Object|Store',584,690,104,104,'db'],
+ ['s1','Customers|A-M|SQL',108,922,116,110,'db','sharding'],['s2','Customers|N-Z|SQL',257,922,116,110,'db','sharding'],['f1','Customers|SQL',423,922,116,110,'db','federation'],['f2','Products|SQL',572,922,116,110,'db','federation']],
+ edges:[['client','dns','M385 34H528'],['client','cdn','M385 46C440 100 480 110 528 110'],['client','lb','M320 59V147'],['lb','web','M320 222V267'],['web','async','M320 342V394'],['web','write','M360 342C420 352 448 366 448 394'],['web','read','M416 312C530 320 584 350 584 394'],
+ ['async','queue','M264 430H258'],['queue','worker','M142 430H134'],['worker','nosql','M64 475V634'],['worker','obj','M96 475C140 640 130 800 360 800C520 800 584 800 584 747'],
+ ['write','sqlw','M430 475C410 560 270 560 250 632'],['write','obj','M462 475C462 620 520 636 562 640'],['read','cache','M592 475V514'],['read','sqlr','M545 475C500 560 410 560 394 632'],['cdn','obj','M648 110C715 200 715 600 640 690'],
+ ['sqlw','sqlr','M316 690H338',1],['sqlw','s2','M324 756L340 840',1]]},
+'jrUBAF7.png':{w:790,h:920,about:'Architecture overview. Client connects to DNS, CDN and Load Balancer; Load Balancer to Web Server; Web Server to Read API, Write API and Search API; Read API to Timeline Service and SQL Read Replicas; Timeline Service to Tweet Info Service, User Info Service and Memory Cache; Write API to Fan Out Service and SQL Write Master-Slave; Fan Out Service to User Graph Service, Search Service, Notification Service, Memory Cache and Object Store; Search API to Search Service; CDN to Object Store.',
+ groups:[],
+ boxes:[['client','Client',338,34,130,50,'user'],['dns','DNS',630,34,120,50,'net','domain-name-system'],['cdn','CDN',630,110,120,50,'net','content-delivery-network'],['lb','Load Balancer',338,140,165,58,'net','load-balancer',S],['web','Web Server',338,250,165,58,'app','reverse-proxy-web-server',S],
+ ['read','Read API',245,370,116,62,'app','application-layer',S],['write','Write API',430,370,116,62,'app','application-layer',S],['sapi','Search API',630,370,124,62,'app','application-layer',S],
+ ['tweet','Tweet Info|Service',66,490,120,62,'app','microservices',S],['time','Timeline|Service',245,490,116,62,'app','microservices',S],['fan','Fan Out|Service',430,490,116,62,'app','microservices',S],['graph','User Graph|Service',630,490,124,62,'app','microservices',S],
+ ['user','User Info|Service',66,600,120,62,'app','microservices',S],['search','Search|Service',630,600,124,62,'app','microservices',S],['note','Notification|Service',630,710,124,62,'app','microservices',S],
+ ['cache','Memory|Cache',338,660,112,64,'cache','cache',S],['sqlr','SQL|Read|Replicas',245,850,108,108,'db','master-slave-replication',S],['sqlw','SQL|Write|Master-|Slave',410,850,108,108,'db','master-slave-replication',2,16],['obj','Object|Store',600,850,104,104,'db']],
+ edges:[['client','dns','M403 34H566'],['client','cdn','M403 46C460 100 500 110 566 110'],['client','lb','M338 59V107'],['lb','web','M338 182V217'],['web','read','M300 292C265 302 245 314 245 335'],['web','write','M376 292C415 302 430 314 430 335'],['web','sapi','M434 252C560 252 630 280 630 335'],
+ ['read','time','M245 414V455'],['write','fan','M430 414V455'],['read','sqlr','M200 414C165 440 160 500 160 580C160 700 180 790 206 800'],
+ ['time','tweet','M187 490H142'],['time','user','M210 534C200 585 175 600 142 600'],['time','cache','M255 534C255 610 258 655 278 660'],['fan','cache','M420 534C425 610 435 655 412 660'],
+ ['fan','graph','M500 490H564'],['fan','search','M484 534C495 580 520 600 564 600'],['fan','note','M466 534C470 640 500 710 564 710'],['fan','obj','M446 534C450 690 480 810 543 840'],['write','sqlw','M500 380C540 400 532 520 532 620C532 780 510 850 476 858'],['sapi','search','M704 380C742 430 742 570 708 598'],['cdn','obj','M690 110C800 260 800 800 656 850'],['sqlr','sqlw','M311 850H354',1]]},
+'OfVllex.png':{w:760,h:670,about:'Study plan. For a short timeline aim for breadth and work through some questions; medium, breadth and some depth, work through many; long, breadth and more depth, work through most. Questions come from system design, object-oriented and additional system design interview questions. Also review how to approach a system design interview question, real-world architectures and company engineering blogs.',
+ groups:[['Timeline',10,184,480,104,null,106],['Review',540,184,210,446,null]],
+ boxes:[['topics','System Design|Topics',250,50,190,72,'cache','index-of-system-design-topics'],['short','Short',85,248,130,54,'user'],['medium','Medium',250,248,130,54,'user'],['long','Long',415,248,130,54,'user'],['lb','Load Balancer',250,420,180,60,'net'],
+ ['q1','System Design|Interview|Questions &|Solutions',85,580,148,116,'app','system-design-interview-questions-with-solutions'],['q2','Object-Oriented|Interview|Questions &|Solutions',250,580,154,116,'app','object-oriented-design-interview-questions-with-solutions'],['q3','Additional|System Design|Interview|Questions',415,580,148,116,'app','additional-system-design-interview-questions'],
+ ['r1','How To Approach|A System Design|Interview|Question',645,280,186,116,'db2','how-to-approach-a-system-design-interview-question'],['r2','Real-World|Architectures',645,425,186,90,'db2','real-world-architectures'],['r3','Company|Engineering|Blogs',645,560,186,100,'db2','company-engineering-blogs']],
+ edges:[['short','topics','M85 221C85 110 110 52 150 50'],['medium','topics','M250 221V91'],['long','topics','M415 221C415 110 390 52 350 50'],['short','lb','M85 275C85 370 110 418 155 420'],['medium','lb','M250 275V385'],['long','lb','M415 275C415 370 390 418 345 420'],['lb','q1','M190 450C130 465 85 480 85 517'],['lb','q2','M250 450V517'],['lb','q3','M310 450C370 465 415 480 415 517']],
+ notes:[['Aim For|Breadth',98,138],['Aim For|Breadth +|Some Depth',258,128],['Aim For|Breadth +|More Depth',424,128],['Work Through|Some',98,322],['Work Through|Many',258,322],['Work Through|Most',424,322]]}
+};
+const esc=t=>t.replace(/&/g,'&amp;');
+const lines=(t,x,y,size,extra='')=>{const l=t.split('|'),h=size*1.2;return`<text x="${x}" y="${(y-(l.length-1)*h/2+size*.35).toFixed(1)}" font-size="${size}"${extra}>${l.map((s,i)=>`<tspan x="${x}"${i?` dy="${h.toFixed(1)}"`:''}>${esc(s)}</tspan>`).join('')}</text>`};
+const shape=(k,x,y,w,h,o)=>k==='db'?`<path d="M${x-w/2+o} ${y-h/2+12+o}a${w/2} 12 0 0 1 ${w} 0v${h-24}a${w/2} 12 0 0 1 ${-w} 0z"/>${o?'':`<path class="lid" d="M${x-w/2} ${y-h/2+12}a${w/2} 12 0 0 0 ${w} 0"/>`}`:`<rect x="${x-w/2+o}" y="${y-h/2+o}" width="${w}" height="${h}" rx="6"/>`;
+function draw(file,d,link){
+ const id='d-'+file.split('.')[0];
+ const g=d.groups.map(([t,x,y,w,h,a,tx])=>`<rect class="group" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>${t?(a?`<a href="${link(a)}">`:'')+`<text class="small" x="${tx??x+12}" y="${y+22}" font-size="18">${t}</text>`+(a?'</a>':''):''}`).join('');
+ const e=d.edges.map(([a,b,p,dash])=>`<path class="edge${dash?' dash':''}" data-ends="${a} ${b}" d="${p}"${dash?'':` marker-end="url(#${id})"`}/>`).join('');
+ const b=d.boxes.map(([n,t,x,y,w,h,k,a,c=1,size=19])=>{const s=Array.from({length:c},(_,i)=>shape(k,x,y,w,h,(c-1-i)*5)).join('');const two=lines(t,x,y+(k==='db'?8:0),t.split('|').length>3&&k!=='db'?17:size,' text-anchor="middle"');const body=s+two;return a?`<a class="box ${k}" data-id="${n}" href="${link(a)}">${body}</a>`:`<g class="box ${k}" data-id="${n}">${body}</g>`}).join('');
+ const t=(d.notes??[]).map(([t,x,y])=>lines(t,x,y+10,15,' class="small"')).join('');
+ return wrap(file,d,`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>${g}${e}${b}${t}`);
+}
+const wrap=(file,d,inner)=>`<svg class="diagram" data-original="${file}" viewBox="0 0 ${d.w} ${d.h}" role="group" aria-label="${d.about}">${inner}</svg>`;
+// CAP theorem: three rows of two linked nodes
+const cap=()=>{
+ const node=(x,y,n)=>`<g class="box net"><rect x="${x}" y="${y}" width="110" height="66" rx="6"/><text x="${x+(n.x?40:55)}" y="${y+41}" font-size="24" text-anchor="middle">N<tspan font-size="15" dy="6">${n.i}</tspan></text>${n.x?`<path class="mark" d="M${x+74} ${y}v36h36"/><text class="marktext" x="${x+92}" y="${y+25}" font-size="19" text-anchor="middle">x</text>`:''}</g>`;
+ const row=(t,y,x,extra)=>lines(t,0,y+33,23,' class="small strong"')+`<path class="edge" d="M330 ${y+33}H490"/>`+node(220,y,{i:1,x})+node(490,y,{i:2,x})+extra;
+ const up=x=>`<path class="mark" d="M${x} 262V226M${x-9} 237L${x} 226L${x+9} 237"/>`;
+ return wrap('bgLMI2u.png',{w:610,h:380,about:'Consistency: nodes N1 and N2 both hold the same value x. Availability: requests can reach both N1 and N2. Partition Tolerance: the link between N1 and N2 is broken.'},
+ row('Consistency',10,true,'')+row('Availability',150,false,up(275)+up(545))+row('Partition|Tolerance',300,false,'<path class="break" d="M418 308C388 322 436 340 404 360"/>'));
+};
+export const redraw=(file,link)=>file==='bgLMI2u.png'?cap():diagrams[file]?draw(file,diagrams[file],link):null;

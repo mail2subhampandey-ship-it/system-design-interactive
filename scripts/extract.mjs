@@ -1,8 +1,10 @@
 // Copies every section of the original README into its own page, without changing the wording.
+// Diagrams listed in diagrams.mjs are replaced by their redrawn versions; the rest are copied.
 // Usage: npm run extract -- <path to system-design-primer>
 import {readFileSync,writeFileSync,copyFileSync,mkdirSync,rmSync,statSync} from 'node:fs';
 import {marked} from 'marked';
 import Slugger from 'github-slugger';
+import {redraw} from './diagrams.mjs';
 const src=process.argv[2],REPO='https://github.com/donnemartin/system-design-primer';
 if(!src)throw new Error('Give the path to a clone of system-design-primer');
 const BASE='/system-design-interactive'; // same as base in astro.config.mjs
@@ -41,6 +43,7 @@ for(const p of pages){
     .replace(/href="?#([^"\s>]+)"?/g,(m,i)=>`href="${anchor(i,p.slug)}"`)
     .replace(/href=(https?:[^\s">]+)/g,'href="$1"') // bare href values confuse the Markdown processor
     .replace(/:\+1:/g,'👍') // as GitHub shows it
+    .replace(/<img src="images\/([^"]+)">|!\[[^\]]*\]\(images\/([^)\s]+)\)/g,(m,a,b)=>redraw(a??b,i=>anchor(i,p.slug))??m)
     .replace(/src="images\/([^"]+)"/g,(m,f)=>`src="${up}images/${image(f)}" alt="Diagram or illustration"`)
     .replace(/\]\(images\/([^)\s]+)\)/g,(m,f)=>`](${BASE}/images/${image(f)})`)
     .replace(/\]\((?!https?:|#|\.\.?\/|images\/|mailto:)([^)\s]+\.(?:md|ipynb|py))\)/g,(m,f)=>`](${file(f)})`)).join('');

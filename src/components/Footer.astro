@@ -2,5 +2,17 @@
 import Default from '@astrojs/starlight/components/Footer.astro';
 ---
 <Default />
-<p class="credit not-content">From <a href="https://github.com/donnemartin/system-design-primer">The System Design Primer</a> by Donne Martin, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Text and diagrams unchanged; page layout is new. Not endorsed by the author.</p>
+<p class="credit not-content">From <a href="https://github.com/donnemartin/system-design-primer">The System Design Primer</a> by Donne Martin, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Text unchanged; some diagrams redrawn with the same content; page layout is new. Not endorsed by the author.</p>
 <style>.credit{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--sl-color-hairline);font-size:.9rem;color:var(--sl-color-gray-3)}.credit a{color:var(--sl-color-text-accent)}</style>
+<script>
+// Point at or focus a box in a diagram to highlight its connections
+for(const svg of document.querySelectorAll('svg.diagram')){
+  const set=(e:Event)=>{
+    const id=(e.target as Element).closest<SVGElement>('.box[data-id]')?.dataset.id,on=new Set([id]);
+    svg.classList.toggle('active',!!id);
+    for(const p of svg.querySelectorAll<SVGElement>('.edge[data-ends]')){const ends=p.dataset.ends!.split(' '),hit=!!id&&ends.includes(id);p.classList.toggle('on',hit);if(hit)ends.forEach(x=>on.add(x))}
+    for(const b of svg.querySelectorAll<SVGElement>('.box[data-id]'))b.classList.toggle('on',on.has(b.dataset.id));
+  };
+  for(const t of ['pointerover','pointerleave','focusin','focusout'])svg.addEventListener(t,set);
+}
+</script>

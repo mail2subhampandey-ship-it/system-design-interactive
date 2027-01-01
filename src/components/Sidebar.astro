@@ -8,7 +8,7 @@ import index from '../data/index.json';
 <h2>{index.title}</h2>
 <IndexList items={index.items} />
 <div class="md:sl-hidden"><MobileMenuFooter /></div>
-<style>h2{font-size:1.1rem;margin:1.25rem 0 .6rem;padding-top:1.25rem;border-top:1px solid #5d8d82}</style>
+<style>h2{font-size:1.1rem;margin:1.25rem 0 .6rem;padding-top:1.25rem;border-top:1px solid var(--sl-color-hairline)}</style>
 <script>
 const links=[...document.querySelectorAll<HTMLAnchorElement>('.topic-index a.here')];
 const heads=links.map(a=>document.getElementById(a.hash.slice(1))??document.querySelector('h1'));

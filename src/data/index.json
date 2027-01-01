@@ -30,6 +30,10 @@
    "slug": "system-design-interview-questions-with-solutions"
   },
   {
+   "label": "Design Pastebin.com (or Bit.ly)",
+   "slug": "design-pastebin"
+  },
+  {
    "label": "Object-oriented design interview questions with solutions",
    "slug": "object-oriented-design-interview-questions-with-solutions"
   },
@@ -159,7 +163,14 @@
    "label": "System design interview questions with solutions",
    "page": "system-design-interview-questions-with-solutions",
    "id": "",
-   "items": []
+   "items": [
+    {
+     "label": "Design Pastebin.com (or Bit.ly)",
+     "page": "design-pastebin",
+     "id": "",
+     "items": []
+    }
+   ]
   },
   {
    "label": "Object-oriented design interview questions with solutions",

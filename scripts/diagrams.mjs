@@ -66,7 +66,22 @@ const ours={
  groups:[['Data center',20,92,600,588]],
  boxes:[['i','Internet',320,30,130,46,'user'],['lb','Load Balancers (2)',320,170,220,56,'net','load-balancer',2],['w1','Web Server 1',170,300,160,56,'app'],['w2','Web Server 2',470,300,160,56,'app'],['dl','Load Balancers (2)',320,435,220,56,'net','load-balancer',2],['d1','Master 1',170,600,130,90,'db'],['d2','Master 2',470,600,130,90,'db']],
  edges:[['i','lb','M320 53V139'],['lb','w1','M270 205C260 240 170 225 170 269'],['lb','w2','M370 205C380 240 470 225 470 269'],['w1','dl','M170 328C170 370 260 360 270 404'],['w2','dl','M470 328C470 370 380 360 370 404'],['dl','d1','M270 470C260 510 170 500 170 552'],['dl','d2','M370 470C380 510 470 500 470 552'],['d1','d2','M238 588H402'],['d2','d1','M402 615H238']],
- notes:[['80, 443',332,116],['80',140,235],['3306',112,362]]}
+ notes:[['80, 443',332,116],['80',140,235],['3306',112,362]]},
+'articles-clones':{w:640,h:440,about:'Users connect to the Load Balancer, which connects to three clones running the same code. All three clones connect to one session store outside them.',groups:[['',20,196,600,116]],
+ boxes:[['u','Users',320,30,130,46,'user'],['lb','Load Balancer',320,122,170,56,'net','load-balancer'],['a','Clone 1',120,246,130,56,'app'],['b','Clone 2',320,246,130,56,'app'],['c','Clone 3',520,246,130,56,'app'],['s','Sessions',320,380,140,90,'db']],
+ edges:[['u','lb','M320 53V91'],['lb','a','M270 150C250 185 120 170 120 215'],['lb','b','M320 150V215'],['lb','c','M370 150C390 185 520 170 520 215'],['a','s','M120 274C120 350 190 380 247 380'],['b','s','M320 274V332'],['c','s','M520 274C520 350 450 380 393 380']],notes:[['Same code',180,284],['No user data',370,284]]},
+'articles-cache':{w:640,h:250,about:'The Application asks the Cache first. If the data is not there, it asks the Database.',groups:[],
+ boxes:[['app','Application',110,125,150,60,'app'],['c','Cache',510,50,130,60,'cache','cache'],['d','Database',510,190,130,90,'db','database']],
+ edges:[['app','c','M185 110C300 105 320 50 442 50'],['app','d','M185 140C300 145 320 190 442 190']],notes:[['1. Ask first',240,42],['2. Only if it|is not there',240,196]]},
+'articles-workers':{w:640,h:200,about:'Workers read from the Database, build objects and save them in the Cache. The Application reads finished objects from the Cache.',groups:[],
+ boxes:[['d','Database',75,100,120,90,'db','database'],['w','Workers',245,100,110,60,'app',null,3],['c','Cache',410,100,110,60,'cache','cache'],['a','Application',565,100,130,60,'app']],
+ edges:[['d','w','M135 100H187'],['w','c','M310 100H352'],['c','a','M465 100H497']],notes:[['Build objects',198,40],['Finished objects',350,40]]},
+'articles-precompute':{w:640,h:190,about:'A script runs on a schedule and builds HTML files. The files go to the CDN, which serves Visitors.',groups:[],
+ boxes:[['s','Script',75,100,110,60,'app'],['h','HTML files',245,100,120,60,'app',null,3],['c','CDN',410,100,100,60,'net','content-delivery-network'],['v','Visitors',565,100,120,60,'user']],
+ edges:[['s','h','M130 100H182'],['h','c','M315 100H357'],['v','c','M505 100H463']],notes:[['Every hour',38,40]]},
+'articles-queue':{w:640,h:370,about:'The User asks the Website for slow work. The Website puts a job on the Job queue and answers straight away. Workers take the job from the queue, do it, and signal to the Website that it is done. The Website tells the User.',groups:[],
+ boxes:[['u','User',80,110,110,56,'user'],['f','Website',320,110,130,60,'app'],['q','Job queue',550,110,130,60,'net','message-queues'],['w','Workers',550,300,120,60,'app','task-queues',3]],
+ edges:[['u','f','M135 98H252'],['f','u','M255 124H138'],['f','q','M385 110H482'],['q','w','M550 140V267'],['w','f','M490 300C380 300 320 250 320 143']],notes:[['1. Ask',170,68],['2. Started',158,142],['5. Done',158,166],['2. Job',412,80],['3. Take the job',425,205],['4. Done',345,300]]}
 };
 const esc=t=>t.replace(/&/g,'&amp;');
 const lines=(t,x,y,size,extra='')=>{const l=t.split('|'),h=size*1.2;return`<text x="${x}" y="${(y-(l.length-1)*h/2+size*.35).toFixed(1)}" font-size="${size}"${extra}>${l.map((s,i)=>`<tspan x="${x}"${i?` dy="${h.toFixed(1)}"`:''}>${esc(s)}</tspan>`).join('')}</text>`};

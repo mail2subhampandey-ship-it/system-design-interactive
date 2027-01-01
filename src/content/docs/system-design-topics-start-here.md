@@ -30,6 +30,8 @@ First, you'll need a basic understanding of common principles, learning about wh
     * [Caches](https://web.archive.org/web/20230126233752/https://www.lecloud.net/post/9246290032/scalability-for-dummies-part-3-cache)
     * [Asynchronism](https://web.archive.org/web/20220926171507/https://www.lecloud.net/post/9699762917/scalability-for-dummies-part-4-asynchronism)
 
+<aside class="extra"><a href="/system-design-interactive/system-design-topics-start-here/scalability-articles/">Read the notes on all four articles</a> on this site instead of reading the articles.</aside>
+
 ### Next steps
 
 Next, we'll look at high-level trade-offs:

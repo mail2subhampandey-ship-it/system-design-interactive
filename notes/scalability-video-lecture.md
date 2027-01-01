@@ -1,9 +1,11 @@
 ---
 title: "Scalability video lecture: notes"
 parent: system-design-topics-start-here
-next: performance-vs-scalability
+next: system-design-topics-start-here/scalability-articles
 under: step-1-review-the-scalability-video-lecture
 label: Read the lecture notes
+instead: watching the video
+menu: Lecture notes
 ---
 
 These notes follow David Malan's [Scalability Lecture at Harvard](https://www.youtube.com/watch?v=-W9F__D3oY4) (CS75, summer 2012) in the order he teaches it, rewritten in plain words. Times like [t 7:15] open the video at that point.

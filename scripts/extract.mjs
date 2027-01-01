@@ -44,7 +44,7 @@ const notes=readdirSync('notes').sort().map(f=>{
   if(!where[n.under])throw new Error('Notes belong to a missing section: '+n.under);
   return{...n,body,slug:`${n.parent}/${f.slice(0,-3)}`};
 });
-const extra=id=>notes.filter(n=>n.under===id).map(n=>`<aside class="extra"><a href="${BASE}/${n.slug}/">${n.label}</a> on this site instead of watching the video.</aside>\n\n`).join('');
+const extra=id=>notes.filter(n=>n.under===id).map(n=>`<aside class="extra"><a href="${BASE}/${n.slug}/">${n.label}</a> on this site instead of ${n.instead}.</aside>\n\n`).join('');
 const path=(to,from)=>from==='index'?(to==='index'?'./':`${to}/`):to==='index'?'../':`../${to}/`;
 const missing=new Set();
 const anchor=(id,from)=>{
@@ -79,15 +79,16 @@ for(const n of notes){
   const secs=t=>t.split(':').reduce((a,b)=>a*60+ +b,0);
   const body=n.body.replace(/\[t ([\d:]+)\]/g,(m,t)=>`[${t}](https://www.youtube.com/watch?v=-W9F__D3oY4&t=${secs(t)}s)`)
     .replace(/\]\(guide:([\w-]+#)?([\w-]+)\)/g,(m,a,id)=>`](${full(id)})`)
+    .replace(/\]\(notes:([\w-]+)(#[\w-]+)?\)/g,(m,f,id='')=>{const o=notes.find(x=>x.slug.endsWith('/'+f));if(!o)throw new Error('Notes link to missing notes: '+f);return`](${BASE}/${o.slug}/${id})`})
     .replace(/\{\{([\w-]+)\}\}/g,(m,d)=>sketch(d,full));
-  const link=s=>JSON.stringify({link:`${BASE}/${s}/`,label:pages.find(p=>p.slug===s).title});
+  const link=s=>JSON.stringify({link:`${BASE}/${s}/`,label:[...pages,...notes].find(p=>p.slug===s).title});
   mkdirSync(`src/content/docs/${n.parent}`,{recursive:true});
   writeFileSync(`src/content/docs/${n.slug}.md`,`---\ntitle: ${JSON.stringify(n.title)}\nprev: ${link(n.parent)}\nnext: ${link(n.next)}\n---\n${body}`);
 }
 const tree=l=>l.items.map(i=>{
   const a=i.tokens.find(x=>x.type==='text').tokens.find(x=>x.type==='link'),sub=i.tokens.find(x=>x.type==='list'),w=where[a.href.slice(1)];
   if(!w)throw new Error('Index entry with no section: '+a.href);
-  return{label:a.text,...w,items:[...notes.filter(n=>n.under===a.href.slice(1)).map(n=>({label:'Lecture notes',page:n.slug,id:'',items:[]})),...(sub?tree(sub):[])]};
+  return{label:a.text,...w,items:[...notes.filter(n=>n.under===a.href.slice(1)).map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),...(sub?tree(sub):[])]};
 });
 const at=pages.findIndex(p=>p.slug===INDEX),topics=tree(pages[at].body.find(t=>t.type==='list')),inIndex=new Set(topics.map(t=>t.page));
 writeFileSync('src/data/index.json',JSON.stringify({

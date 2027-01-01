@@ -1,15 +1,26 @@
 # The System Design Primer, as web pages
 
-The original text, order, code and diagrams of [The System Design Primer](https://github.com/donnemartin/system-design-primer), in a page layout that is easier to read. One topic so far: **Cache**.
+The original text, order, code and diagrams of [The System Design Primer](https://github.com/donnemartin/system-design-primer), built with [Astro Starlight](https://starlight.astro.build). One topic so far: **Cache**.
 
-## Build
+## Run it
 
-`index.html` is generated from the original README, so its text is never retyped. Change the layout in `template.html`, then run:
+Needs Node 22.23.4 or later.
 
 ```bash
-npm i marked@15 github-slugger@2
-node build.mjs path/to/system-design-primer
+npm install
+npm run dev
 ```
+
+## Add a topic
+
+Text is copied from the original README by a script, never retyped. Add the topic's anchor to `TOPICS` in `scripts/extract.mjs`, then run:
+
+```bash
+npm run extract -- path/to/system-design-primer
+npm run build
+```
+
+Don't edit `src/content/docs`, `src/data` or `public/images` by hand: the script writes them.
 
 ## Credit and license
 

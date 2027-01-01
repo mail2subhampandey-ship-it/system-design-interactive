@@ -1,0 +1,26 @@
+---
+// The original "Index of system design topics", in full and in order
+import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
+import IndexList from './IndexList.astro';
+import index from '../data/index.json';
+---
+<h2>{index.title}</h2>
+<IndexList items={index.items} />
+<div class="md:sl-hidden"><MobileMenuFooter /></div>
+<style>h2{font-size:1.1rem;margin-bottom:.6rem}</style>
+<script>
+const links=[...document.querySelectorAll<HTMLAnchorElement>('.topic-index a.here')];
+const heads=links.map(a=>document.getElementById(a.hash.slice(1))??document.querySelector('h1'));
+const box=document.querySelector('.sidebar-pane');
+let last:HTMLAnchorElement|undefined;
+const mark=()=>{
+  let n=0;heads.forEach((h,i)=>{if(h&&h.getBoundingClientRect().top<140)n=i});
+  const a=links[n];if(!a||a===last)return;
+  last?.removeAttribute('aria-current');a.setAttribute('aria-current','location');last=a;
+  const r=a.getBoundingClientRect();if(box&&r.height&&(r.top<120||r.bottom>innerHeight-60))box.scrollTop+=r.top-innerHeight/3;
+};
+// On phones the index is a popover: close it once a topic is chosen
+const pop=document.getElementById('starlight__sidebar');
+for(const a of links)a.addEventListener('click',()=>{if(pop?.matches(':popover-open'))pop.hidePopover()});
+addEventListener('scroll',mark,{passive:true});mark();
+</script>

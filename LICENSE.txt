@@ -1,0 +1,9 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+This work is licensed under CC BY 4.0.
+Summary:    https://creativecommons.org/licenses/by/4.0/
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+It is adapted from The System Design Primer, Copyright 2017 Donne Martin,
+https://github.com/donnemartin/system-design-primer, also licensed under
+CC BY 4.0. Changes are described in README.md.

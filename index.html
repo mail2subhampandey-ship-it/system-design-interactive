@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Cache strategies explained</title>
+<meta name="claude:search" content="An interactive lesson on caching for system design. Pick cache-aside, write-through, write-behind or refresh-ahead, send reads and writes, and watch each request move between app, cache and database. Includes a comparison, code samples and flashcards that come back on a schedule. Deep green simulator above a white reading page. Also: caching tutorial, system design primer, interview prep.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1513);--ink:light-dark(#10201c,#e8f0ec);--soft:light-dark(#4d5f59,#a5b8b0);--line:light-dark(#cfdad5,#2b3d37);--tint:light-dark(#e6f5c8,#1d3a2c);--link:light-dark(#00594c,#bfe58a);--bad:light-dark(#b8321f,#ff8c7a);--bar:light-dark(#00463c,#bfe58a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(27px,3.4vw,36px);margin-bottom:14px}h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 14px;max-width:66ch}ul{margin:0 0 14px;padding-left:20px;max-width:66ch}li{margin:5px 0}
+a{color:var(--link);text-underline-offset:3px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}code{overflow-wrap:anywhere}
+.band{padding:clamp(34px,5vw,64px) max(16px,calc((100vw - 1180px)/2))}
+.band+.band{border-top:1px solid var(--line)}
+button,select,input{font:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid currentColor;background:none;color:inherit;font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+.hero{background:#00463c;color:#fff;color-scheme:dark;padding-block:clamp(24px,3.4vw,44px)}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px 32px;align-items:end;margin-bottom:22px}
+.top p{margin:0;color:#d5e6df}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{border-color:#5d8d82}.tabs [aria-pressed=true]{background:#e6f5c8;color:#00362e;border-color:#e6f5c8}
+.sim{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px 40px}
+.sim svg{display:block;width:100%;max-width:580px;margin:auto}
+svg text{font-family:Inter,system-ui,sans-serif}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.acts button{background:#fff;color:#00362e;border-color:#fff}.acts .x{background:none;color:#ffb3a6;border-color:#ff6f59}
+.opt{display:flex;flex-wrap:wrap;gap:0 20px;margin-bottom:10px}
+.opt label{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer}.opt input{width:20px;height:20px;accent-color:#e6f5c8}
+#say{min-height:84px;padding:12px 14px;background:#00362e;border-radius:6px;margin-bottom:12px}
+#say.bad{background:#ff6f59;color:#2b0700}
+#log{margin:0;padding-left:24px;max-width:none;font-size:15px;color:#d5e6df;min-height:150px}#log .now{color:#fff;font-weight:600}#log b{color:#e6f5c8;font-weight:600}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:24px;overflow-x:auto;padding-inline:max(16px,calc((100vw - 1180px)/2))}
+nav a{flex:none;padding:13px 0;text-decoration:none;font-weight:500;font-size:15px}
+@media(max-width:900px){nav{position:static}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px}
+.bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px;margin:22px 0 10px}
+.bars div div{display:grid;grid-template-columns:110px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:14px;margin:7px 0}
+.bars i{display:block;height:16px;background:var(--bar);min-width:3px}.bars span:last-child{font-weight:600;white-space:nowrap}
+.note{font-size:14px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;margin-top:22px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}thead th{color:var(--soft);font-weight:500}
+.strat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px 44px;padding-block:28px;border-top:1px solid var(--line)}
+.code{position:relative}pre{margin:0;padding:52px 16px 16px;background:light-dark(#f1f5f3,#14211d);border-radius:6px;overflow-x:auto;line-height:1.55}
+.code button{position:absolute;right:8px;top:4px;border:0;color:var(--link);font-size:14px}
+.warn{color:var(--bad);font-weight:600}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;padding:0;max-width:none;margin:22px 0 0;gap:4px}
+.path li{margin:0;background:var(--tint);padding:16px;font-size:15px}.path b{display:block;font-size:17px;margin-bottom:4px}
+#card{background:var(--tint);border-radius:8px;padding:clamp(20px,3vw,34px);min-height:250px}
+#card h3{font-size:26px;max-width:28ch}#card button{margin:8px 8px 0 0}
+footer{font-size:15px}summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:600}
+@media(max-width:820px){.sim,.strat,.two,.top,.bars{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack th{border:0;padding:3px 0}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr)}.stack td::before{content:attr(data-l);color:var(--soft)}}
+</style></head><body>
+
+<header class="band hero" id="top">
+ <div class="top"><h1>Cache</h1><p>A cache keeps copies of popular data in fast memory, so fewer requests reach the database. The hard part is what happens to the copy when the data changes. Pick a strategy and try it.</p></div>
+ <div class="tabs" id="tabs" role="group" aria-label="Cache strategy"></div>
+ <div class="sim">
+  <svg viewBox="0 0 400 325" role="img" aria-label="App, cache and database, joined by the paths a request can take. The steps are also listed as text.">
+   <g stroke="#5d8d82" stroke-width="2.5" fill="none"><path id="e-ac" d="M110 145L250 70"/><path id="e-ad" d="M110 180L250 255"/><path id="e-cd" d="M320 118V208"/></g>
+   <g fill="#e6f5c8" font-size="14" font-weight="600"><text id="l-ac" x="165" y="88" text-anchor="middle"></text><text id="l-ad" x="160" y="246" text-anchor="middle"></text><text id="l-cd" x="308" y="168" text-anchor="end"></text></g>
+   <rect x="10" y="122" width="100" height="80" rx="6" fill="#fff"/><text x="60" y="158" text-anchor="middle" font-size="18" font-weight="700" fill="#00362e">App</text><text id="appv" x="60" y="181" text-anchor="middle" font-size="14" fill="#00362e"></text>
+   <rect id="cbox" x="250" y="12" width="140" height="106" rx="6" fill="#e6f5c8" stroke="#e6f5c8" stroke-width="4"/><text x="320" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#00362e">Cache</text>
+   <text id="cv" x="320" y="66" text-anchor="middle" font-size="16" fill="#00362e"></text><text id="cn" x="320" y="92" text-anchor="middle" font-size="14" fill="#00362e"></text>
+   <path d="M250 226v72c0 24 140 24 140 0v-72" fill="#c3d6cf"/><ellipse cx="320" cy="226" rx="70" ry="17" fill="#fff"/>
+   <text x="320" y="269" text-anchor="middle" font-size="18" font-weight="700" fill="#00362e">Database</text><text id="dv" x="320" y="294" text-anchor="middle" font-size="16" fill="#00362e"></text>
+   <circle id="tok" r="9" fill="#ff6f59" stroke="#fff" stroke-width="2" visibility="hidden"/>
+  </svg>
+  <div>
+   <div class="acts"><button id="b-read">Read user 42</button><button id="b-write">Update user 42</button><button id="b-time">Let 25 s pass</button><button id="b-crash" class="x">Crash the cache</button></div>
+   <div class="opt"><label id="invl"><input type="checkbox" id="inv" checked>Delete the copy on update</label><label><input type="checkbox" id="man">Step by step</label></div>
+   <div id="say" aria-live="polite"></div>
+   <button id="next" hidden>Next step</button>
+   <ol id="log"></ol>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections"><a href="#choose">Choose</a><a href="#strategies">How each works</a><a href="#where">Where caches live</a><a href="#what">What to cache</a><a href="#failures">When caches hurt</a><a href="#recall">Test yourself</a><a href="#sources">Sources</a></nav>
+
+<main>
+<section class="band" id="choose"><h2>Start with cache-aside, then change it for a reason</h2>
+<p>Cache-aside suits most read-heavy apps and keeps working, more slowly, when the cache is down. The others trade something away to speed up writes or avoid misses.</p>
+<div class="bars" id="bars"></div><p class="note">Time the app waits. Illustrative figures, also used by the simulator: 1 ms for a cache round trip, 20 ms for a database one.</p>
+<table class="stack"><thead><tr><th>Strategy</th><th>Use it when</th><th>Can reads be stale?</th><th>If the cache dies</th></tr></thead><tbody>
+<tr><th scope="row">Cache-aside</th><td data-l="Use it when">Reads far outnumber writes</td><td data-l="Stale reads">Yes, until deleted or expired</td><td data-l="Cache dies">Slow misses, nothing lost</td></tr>
+<tr><th scope="row">Write-through</th><td data-l="Use it when">Data is read soon after it is written</td><td data-l="Stale reads">No, if every write uses the cache</td><td data-l="Cache dies">Slow misses, nothing lost</td></tr>
+<tr><th scope="row">Write-behind</th><td data-l="Use it when">Writes are heavy and losing a few is acceptable</td><td data-l="Stale reads">Not through the cache; the database lags</td><td data-l="Cache dies"><span class="warn">Unsaved writes are lost</span></td></tr>
+<tr><th scope="row">Refresh-ahead</th><td data-l="Use it when">You can predict which keys stay popular</td><td data-l="Stale reads">Yes, until the next refresh</td><td data-l="Cache dies">Slow misses, nothing lost</td></tr></tbody></table></section>
+
+<section class="band" id="strategies"><h2>How each strategy works</h2><p>The code is simplified Python. <code>cache</code>, <code>db</code> and <code>queue</code> stand in for your own clients.</p><div id="strats"></div></section>
+
+<section class="band" id="where"><h2>A request can be answered at five places</h2><p>The earlier it is answered, the less work is left for everything behind it.</p>
+<ol class="path"><li><b>Client</b>The browser or operating system keeps files on the device.</li><li><b>CDN</b>Servers near the user hold images, scripts and pages.</li><li><b>Web server</b>A reverse proxy such as Varnish replies without calling the app.</li><li><b>Application</b>Redis or Memcached holds data in RAM. The simulator shows this one.</li><li><b>Database</b>Built-in caching, which you can tune to your usage.</li></ol></section>
+
+<section class="band" id="what"><h2>Cache objects rather than queries where you can</h2><div class="two">
+<div><h3>Query level</h3><p>Hash the query and store its result under that key. It is quick to add and hard to keep right: when one table cell changes, you must delete every cached query that might include it.</p></div>
+<div><h3>Object level</h3><p>Assemble the data into an object, such as a user, and cache that. When the user changes, you know which key to delete. Background workers can also build objects ahead of time.</p></div>
+<div><h3>Good candidates</h3><ul><li>User sessions</li><li>Fully rendered web pages</li><li>Activity streams</li><li>User graph data</li></ul></div>
+<div><h3>Redis or Memcached?</h3><p>Both are in-memory key-value stores. Redis adds optional persistence and data structures such as lists and sorted sets. Avoid file-based caches: they make servers harder to clone and auto-scale.</p></div></div></section>
+
+<section class="band" id="failures"><h2>When caches hurt</h2><p>A cache adds a second copy of the truth and another system to run. Everything in this section except the first item is new to this edition.</p><div class="two">
+<div><h3>Invalidation is hard</h3><p>Someone has to decide when a copy is no longer valid. Delete it when the data changes, and set an expiry time (TTL) as a safety net.</p></div>
+<div><h3>Eviction is a different problem</h3><p>Invalidation removes entries that are wrong. Eviction removes correct ones because memory is full, often the least recently used (LRU).</p></div>
+<div><h3>Stampede</h3><p>A popular key expires and every waiting request hits the database at once. Let one request rebuild the entry while the others wait or get the old copy.</p></div>
+<div><h3>Everything expires together</h3><p>Keys cached at the same moment with the same TTL also expire at the same moment. Add a little randomness to each TTL.</p></div>
+<div><h3>Looking up what doesn't exist</h3><p>If misses for unknown IDs are never cached, each one reaches the database. Cache “not found” for a short time.</p></div>
+<div><h3>Hot keys</h3><p>One very popular key can overload a single cache node. Replicate that key, or hold it briefly in each app server's memory.</p></div></div></section>
+
+<section class="band" id="recall"><h2>Test yourself</h2><p>Answer from memory before you look. Cards you know come back after 1, 3, 7, then 16 days. Progress stays in this browser.</p><div id="card" aria-live="polite"></div></section>
+</main>
+
+<footer class="band" id="sources"><h2>Sources</h2><ul>
+<li><a href="http://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/Strategies.html">AWS ElastiCache: caching strategies</a></li>
+<li><a href="http://lethain.com/introduction-to-architecting-systems-for-scale/">Introduction to architecting systems for scale</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cache_replacement_policies">Wikipedia: cache replacement policies</a></li></ul>
+<details><summary>More from the original</summary><ul>
+<li><a href="http://www.slideshare.net/tmatyashovsky/from-cache-to-in-memory-data-grid-introduction-to-hazelcast">From cache to in-memory data grid</a></li>
+<li><a href="http://horicky.blogspot.com/2010/10/scalable-system-design-patterns.html">Scalable system design patterns</a></li>
+<li><a href="http://www.slideshare.net/jboner/scalability-availability-stability-patterns/">Scalability, availability, stability, patterns</a></li>
+<li><a href="https://web.archive.org/web/20230126233752/https://www.lecloud.net/post/9246290032/scalability-for-dummies-part-3-cache">Scalability for dummies: cache</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cache_(computing)">Wikipedia: cache</a></li></ul></details>
+<p>Adapted from <a href="https://github.com/donnemartin/system-design-primer#cache">The System Design Primer</a> by Donne Martin, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: text rewritten and reorganised, code samples revised, diagrams replaced with a simulator, and new material and flashcards added. This is an independent adaptation, not endorsed by the original author.</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const N={aside:'Cache-aside',through:'Write-through',behind:'Write-behind',ahead:'Refresh-ahead'};
+const TTL=60,HIT=1,DB=20,NEAR=15;
+const fresh=()=>({db:1,n:1,c:null,app:null});
+// A step: path, direction, label, text, ms the app waits, state change
+const st=(p,rev,label,text,ms=0,fx)=>({p,rev,label,text,ms,fx});
+function plan(op,k,s,inv){
+ const S=[],c=s.c,put=v=>x=>{x.c={v,ttl:TTL}},got=v=>x=>{x.app=v};
+ if(op==='read'){
+  if(c){
+   const old=c.v!==s.db&&!c.dirty;
+   S.push(st('ac',0,'GET','App asks the cache for user 42.'),st('ac',1,'v'+c.v,`Hit. The cache returns v${c.v}.`,HIT,got(c.v)));
+   if(k==='ahead'&&c.ttl<=NEAR){const v=s.db;S.push(st('cd',0,'SELECT','In the background, the cache reloads the entry before it expires.'),st('cd',1,'v'+v,`The cache now holds v${v} for another ${TTL} s.`,0,put(v)));
+    return{S,end:'The user got a fast answer and the next one will too: the entry was refreshed before it expired.'+(old?` This read still got the old v${c.v}.`:''),bad:old}}
+   return{S,bad:old,end:old?`Stale read: the app got v${c.v}, but the database has v${s.db}.`:'A cache hit. The database did no work.'}}
+  const v=s.db;S.push(st('ac',0,'GET','App asks the cache for user 42.'));
+  if(k==='aside')S.push(st('ac',1,'miss','Miss. The cache has no copy.',HIT),st('ad',0,'SELECT','App asks the database itself.'),st('ad',1,'v'+v,`The database returns v${v}.`,DB,got(v)),st('ac',0,'SET','App saves a copy in the cache for next time.',HIT,put(v)));
+  else S.push(st('cd',0,'SELECT','Miss. The cache asks the database; the app just waits.'),st('cd',1,'v'+v,`The cache stores v${v}.`,DB,put(v)),st('ac',1,'v'+v,`The cache returns v${v} to the app.`,HIT,got(v)));
+  return{S,end:'A cache miss is the slow path. Read again to see the difference.'}}
+ if(op==='write'){
+  const v=s.n+1,set=x=>{x.db=v;x.n=v};
+  if(k==='through'){S.push(st('ac',0,'SET v'+v,`App hands v${v} to the cache.`),st('cd',0,'UPDATE','The cache writes to the database straight away.',0,set),st('cd',1,'ok','The database confirms, so the cache keeps the new copy.',DB,put(v)),st('ac',1,'ok','Only now does the app hear that it is saved.',HIT));
+   return{S,end:'A slow write, but both copies match and the next read is a hit.'}}
+  if(k==='behind'){S.push(st('ac',0,'SET v'+v,`App hands v${v} to the cache.`,0,x=>{x.n=v;x.c={v,ttl:TTL,dirty:1}}),st('ac',1,'ok','The cache says “done” before the database knows.',HIT));
+   return{S,end:`A fast write, but v${v} exists only in the cache. Let time pass to save it, or crash the cache to lose it.`}}
+  S.push(st('ad',0,'UPDATE',`App writes v${v} to the database.`,0,set),st('ad',1,'ok','The database confirms.',DB));
+  if(k==='aside'&&inv){S.push(st('ac',0,'DELETE','App deletes the old copy from the cache.',HIT,x=>{x.c=null}));return{S,end:'The old copy is gone, so the next read is a miss that loads the new data.'}}
+  return{S,bad:!!c,end:c?`The cache still holds v${c.v}. Reads will be stale until it ${k==='ahead'?'refreshes or ':''}expires.`:'The cache had no copy, so nothing can be stale.'}}
+ if(op==='time'){
+  if(!c)return{S:[st('',0,'','25 seconds pass. The cache is empty.')],end:'Nothing to expire.'};
+  if(c.dirty)S.push(st('cd',0,'UPDATE','The cache saves its waiting write in the background.',0,x=>{x.db=c.v}),st('cd',1,'ok','The database confirms.',0,x=>{x.c.dirty=0}));
+  const left=c.ttl-25;S.push(st('',0,'',left>0?`25 seconds pass. The copy has ${left} s left.`:'The copy reaches its expiry time and is removed.',0,x=>{if(left>0)x.c.ttl=left;else x.c=null}));
+  return{S,end:c.dirty?'The write is now safe in the database.':left<=0?'Expired. The next read goes to the database.':k==='ahead'&&left<=NEAR?'Close to expiry. Read now and the cache will refresh itself in the background.':'Still valid.'}}
+ return{S:[st('',0,'','The cache crashes. An empty node replaces it.',0,x=>{x.c=null;if(x.app>x.db)x.app=null})],bad:!!(c&&c.dirty),end:c&&c.dirty?`Data lost: v${c.v} was never written to the database, which still has v${s.db}.`:'Nothing is lost, because the database has everything. The next read will be a slow miss.'}
+}
+
+let k='aside',s=fresh(),cur=null,timer=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const E={ac:[[110,145],[250,70]],ad:[[110,180],[250,255]],cd:[[320,118],[320,208]]};
+function draw(){
+ $('appv').textContent=s.app?'has v'+s.app:'';$('dv').textContent='user 42: v'+s.db;
+ const c=s.c,old=c&&!c.dirty&&c.v!==s.db;
+ $('cv').textContent=c?'user 42: v'+c.v:'empty';
+ $('cn').textContent=!c?'':c.dirty?'not saved yet':(old?'stale, ':'')+c.ttl+' s left';
+ $('cbox').setAttribute('stroke',old||(c&&c.dirty)?'#ff6f59':'#e6f5c8');
+}
+function light(x){for(const p in E){const on=x&&x.p===p;$('e-'+p).setAttribute('stroke',on?'#ff6f59':'#5d8d82');$('e-'+p).setAttribute('stroke-width',on?4:2.5);$('l-'+p).textContent=on?x.label:''}}
+function say(t,bad){$('say').textContent=t;$('say').className=bad?'bad':''}
+function item(x){for(const l of $('log').children)l.className='';const l=document.createElement('li');l.className='now';l.textContent=x.text+' ';if(x.ms){const b=document.createElement('b');b.textContent='+'+x.ms+' ms';l.append(b)}$('log').append(l)}
+function land(){if(cur&&cur.wait){cur.wait=0;const f=cur.S[cur.i-1].fx;f&&f(s);draw()}}
+function done(){const c=cur;cur=null;light();$('next').hidden=true;$('tok').setAttribute('visibility','hidden');for(const l of $('log').children)l.className='';
+ const ms=c.S.reduce((a,x)=>a+x.ms,0);say((ms?`The app waited ${ms} ms. `:'')+c.end,c.bad)}
+function step(quiet){
+ clearTimeout(timer);land();if(cur.i===cur.S.length)return done();
+ const x=cur.S[cur.i++];cur.wait=1;item(x);if(quiet)return;
+ light(x);say(x.text);const t=$('tok');t.setAttribute('visibility','hidden');
+ if(x.p&&!calm.matches){const [a,b]=x.rev?[...E[x.p]].reverse():E[x.p];t.setAttribute('visibility','visible');t.animate([{transform:`translate(${a[0]}px,${a[1]}px)`},{transform:`translate(${b[0]}px,${b[1]}px)`}],{duration:650,easing:'ease-in-out',fill:'forwards'})}
+ timer=setTimeout(()=>{land();if(!$('man').checked)timer=setTimeout(step,650)},650);
+}
+function flush(){clearTimeout(timer);while(cur)step(true)}
+function run(op,quiet){flush();$('log').replaceChildren();cur={...plan(op,k,s,$('inv').checked),i:0,wait:0};if(quiet)return flush();$('next').hidden=!$('man').checked;step()}
+function pick(n){flush();k=n;s=fresh();tabs();$('invl').hidden=k!=='aside';$('invl').style.display=k==='aside'?'':'none';run('read',true);draw();
+ say({aside:'Cache-aside: the app talks to both stores. One read has just filled the cache, as listed below. Now read again, or update.',through:'Write-through: the app talks only to the cache, which saves to the database before replying. Try an update.',behind:'Write-behind: the cache replies first and saves later. Update, then crash the cache.',ahead:'Refresh-ahead: the cache renews popular entries early. Let time pass twice, then read.'}[k])}
+function tabs(){$('tabs').innerHTML=Object.keys(N).map(n=>`<button id="t-${n}" data-k="${n}" aria-pressed="${n===k}">${N[n]}</button>`).join('')}
+$('tabs').onclick=e=>{const n=e.target.dataset.k;if(n){pick(n);$('t-'+n).focus()}};
+for(const o of['read','write','time','crash'])$('b-'+o).onclick=()=>run(o);
+$('next').onclick=()=>step();
+$('man').onchange=()=>{$('next').hidden=!(cur&&$('man').checked);if(cur&&!$('man').checked)step()};
+
+const warm=()=>({db:1,n:1,app:1,c:{v:1,ttl:TTL}});
+$('bars').innerHTML=[['Read, already cached','read',warm],['Read, not cached','read',fresh],['Update','write',warm]].map(([t,o,f])=>`<div><h3>${t}</h3>${Object.keys(N).map(n=>{const ms=plan(o,n,f(),true).S.reduce((a,x)=>a+x.ms,0);return`<div><span>${N[n]}</span><i style="width:${ms/22*100}%"></i><span>${ms} ms</span></div>`}).join('')}</div>`).join('');
+
+const T=[
+['aside','The app looks in the cache. On a miss it reads the database, saves a copy and returns it. Only requested data is cached, which is why this is also called lazy loading.',['Each miss costs three trips.','Copies go stale when the database changes. Delete them on update and set a TTL.','A replaced cache node starts empty, so reads are slow until it refills.'],
+`def get_user(user_id):
+    key = f"user:{user_id}"
+    cached = cache.get(key)
+    if cached is not None:
+        return json.loads(cached)
+
+    user = db.query_one(
+        "SELECT * FROM users WHERE id = %s", (user_id,))
+    if user is not None:
+        cache.set(key, json.dumps(user), ttl=60)
+    return user
+
+def update_name(user_id, name):
+    db.execute("UPDATE users SET name = %s WHERE id = %s",
+               (name, user_id))
+    cache.delete(f"user:{user_id}")`],
+['through','The app treats the cache as its main store. The cache writes to the database before it replies. People tolerate a slow save better than a slow page, so this is often a fair trade.',['Every write waits for both stores.','A new node has no entry until the data is next written. Load on a miss as well to fix this.','Much of what you cache may never be read. A TTL clears it out.'],
+`# Runs inside the cache layer
+def set_user(user_id, user):
+    db.execute("UPDATE users SET name = %s WHERE id = %s",
+               (user["name"], user_id))
+    cache.set(f"user:{user_id}", json.dumps(user), ttl=3600)`],
+['behind','The cache accepts the write, replies at once and updates the database later. Writes feel instant, and several changes to one key can be saved as one.',['If the cache fails before saving, the data is gone.','It is harder to build than the two above: you need a queue, retries and ordering.'],
+`# Runs inside the cache layer
+def set_user(user_id, user):
+    cache.set(f"user:{user_id}", json.dumps(user))
+    queue.push(user_id)        # reply now, save later
+
+def save_worker():
+    for user_id in queue:
+        user = json.loads(cache.get(f"user:{user_id}"))
+        db.execute("UPDATE users SET name = %s WHERE id = %s",
+                   (user["name"], user_id))`],
+['ahead','When a recently used entry is close to expiring, the cache reloads it in the background. Popular keys never make a user wait for a miss.',['If you predict the wrong keys, you add database load for nothing and can end up slower than without it.'],
+`def get_user(user_id):
+    key = f"user:{user_id}"
+    cached = cache.get(key)
+    if cached is None:
+        return load_and_cache(user_id)
+
+    if cache.ttl(key) < 15:    # seconds left
+        run_in_background(load_and_cache, user_id)
+    return json.loads(cached)`]];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+$('strats').innerHTML=T.map(([n,d,w,c])=>`<article class="strat"><div><h3>${N[n]}</h3><p>${d}</p><p class="warn" style="margin-bottom:4px">Watch out for</p><ul>${w.map(x=>`<li>${x}</li>`).join('')}</ul><a href="#top" data-k="${n}">Try ${N[n].toLowerCase()} in the simulator</a></div><div class="code"><button>Copy</button><pre tabindex="0"><code>${esc(c)}</code></pre></div></article>`).join('');
+$('strats').onclick=async e=>{const t=e.target;if(t.dataset.k)pick(t.dataset.k);if(t.tagName==='BUTTON'){try{await navigator.clipboard.writeText(t.nextElementSibling.textContent);t.textContent='Copied'}catch{t.textContent='Select the code to copy'}setTimeout(()=>t.textContent='Copy',1800)}};
+
+const Q=[
+['aside-miss','In cache-aside, what happens on a miss?','The app reads the database, saves a copy in the cache, then returns the data. The cache never talks to the database.'],
+['behind-risk','What can write-behind lose, and when?','Writes the cache has accepted but not yet saved, if it fails before they reach the database.'],
+['through-cost','What does write-through cost, and what do you get?','Writes wait for both stores. In return, data just written is fast to read and is not stale, as long as every write goes through the cache.'],
+['evict','How does eviction differ from invalidation?','Eviction removes valid entries to free memory. Invalidation removes entries that are no longer correct.'],
+['stampede','A popular key expires and the database load spikes. What is this, and how do you prevent it?','A cache stampede. Let one request rebuild the entry while others wait or get the old copy.'],
+['level','Why is an object easier to cache than a query result?','When an object changes you know which key to delete. One changed cell can affect many cached queries.']];
+const KEY='cache-primer-cards',DAYS=[1,3,7,16];let box={};try{box=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+let skip=[],all=false,q=null;
+function card(){
+ const due=Q.filter(x=>all?!skip.includes(x[0]):!(box[x[0]]?.due>Date.now()));
+ // missed cards go to the back of the queue
+ due.sort((a,b)=>(box[a[0]]?.miss||0)-(box[b[0]]?.miss||0));q=due[0];
+ if(!q){const d=Math.min(...Q.map(x=>box[x[0]]?.due||Infinity));$('card').innerHTML=`<h3>All done for now</h3><p>Next card: ${new Date(d).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}.</p><button id="again">Review all now</button>`;return}
+ $('card').innerHTML=`<p class="note">${due.length} ${due.length===1?'card':'cards'} to go</p><h3>${q[1]}</h3><button id="show">Show answer</button>`}
+$('card').onclick=e=>{const i=e.target.id;
+ if(i==='show'){e.target.outerHTML=`<p>${q[2]}</p><button id="miss">Missed it</button><button id="knew">Knew it</button>`;$('knew').focus()}
+ if(i==='again'){all=true;skip=[];card()}
+ if(i==='miss'||i==='knew'){const o=box[q[0]]||{lv:0},now=Date.now();
+  if(i==='knew'){const early=o.due>now;const lv=early?o.lv:Math.min(o.lv+1,4);box[q[0]]={lv,due:early?o.due:now+DAYS[lv-1]*864e5};skip.push(q[0])}else box[q[0]]={lv:0,due:0,miss:now};
+  try{localStorage.setItem(KEY,JSON.stringify(box))}catch{}card();$('card').querySelector('button')?.focus()}};
+card();
+
+const hot=window.claude?.hot;
+const start=d=>{d=d||{};if(d.man)$('man').checked=true;if(d.inv===false)$('inv').checked=false;pick(N[d.k]?d.k:'aside');if(d.s){s=d.s;draw()}};
+hot?.snapshot?.(()=>({k,s,man:$('man').checked,inv:$('inv').checked}));
+start();hot?.ready?.(d=>{if(d&&d.k)start(d)});
+}
+</script></body></html>

@@ -1,12 +1,12 @@
+import {readFileSync} from 'node:fs';
 import {defineConfig} from 'astro/config';
 import {satteri} from '@astrojs/markdown-satteri';
 import starlight from '@astrojs/starlight';
-const base=process.env.SITE_BASE??'/system-design-interactive';
+const {order}=JSON.parse(readFileSync(new URL('./src/data/index.json',import.meta.url),'utf8'));
 export default defineConfig({
   site:'https://mail2subhampandey-ship-it.github.io',
-  base,
+  base:'/system-design-interactive',
   trailingSlash:'always',
-  redirects:{'/':`${base.replace(/\/$/,'')}/cache/`},
   // Keep the original punctuation: no automatic curly quotes or dashes
   markdown:{processor:satteri({features:{smartPunctuation:false}})},
   integrations:[starlight({
@@ -14,6 +14,8 @@ export default defineConfig({
     customCss:['./src/styles/theme.css'],
     markdown:{headingLinks:false},
     tableOfContents:{minHeadingLevel:2,maxHeadingLevel:4},
+    // Sets the order of the previous and next links. Sidebar.astro draws the menu.
+    sidebar:order.map(p=>({label:p.label,slug:p.slug})),
     components:{Sidebar:'./src/components/Sidebar.astro',Footer:'./src/components/Footer.astro'},
     head:[{tag:'link',attrs:{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono&display=swap'}}]
   })]

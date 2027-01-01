@@ -1,73 +1,231 @@
 {
  "title": "Index of system design topics",
+ "order": [
+  {
+   "label": "The System Design Primer",
+   "slug": "index"
+  },
+  {
+   "label": "Anki flashcards",
+   "slug": "anki-flashcards"
+  },
+  {
+   "label": "Contributing",
+   "slug": "contributing"
+  },
+  {
+   "label": "Index of system design topics",
+   "slug": "index-of-system-design-topics"
+  },
+  {
+   "label": "Study guide",
+   "slug": "study-guide"
+  },
+  {
+   "label": "How to approach a system design interview question",
+   "slug": "how-to-approach-a-system-design-interview-question"
+  },
+  {
+   "label": "System design interview questions with solutions",
+   "slug": "system-design-interview-questions-with-solutions"
+  },
+  {
+   "label": "Object-oriented design interview questions with solutions",
+   "slug": "object-oriented-design-interview-questions-with-solutions"
+  },
+  {
+   "label": "System design topics: start here",
+   "slug": "system-design-topics-start-here"
+  },
+  {
+   "label": "Performance vs scalability",
+   "slug": "performance-vs-scalability"
+  },
+  {
+   "label": "Latency vs throughput",
+   "slug": "latency-vs-throughput"
+  },
+  {
+   "label": "Availability vs consistency",
+   "slug": "availability-vs-consistency"
+  },
+  {
+   "label": "Consistency patterns",
+   "slug": "consistency-patterns"
+  },
+  {
+   "label": "Availability patterns",
+   "slug": "availability-patterns"
+  },
+  {
+   "label": "Domain name system",
+   "slug": "domain-name-system"
+  },
+  {
+   "label": "Content delivery network",
+   "slug": "content-delivery-network"
+  },
+  {
+   "label": "Load balancer",
+   "slug": "load-balancer"
+  },
+  {
+   "label": "Reverse proxy (web server)",
+   "slug": "reverse-proxy-web-server"
+  },
+  {
+   "label": "Application layer",
+   "slug": "application-layer"
+  },
+  {
+   "label": "Database",
+   "slug": "database"
+  },
+  {
+   "label": "Cache",
+   "slug": "cache"
+  },
+  {
+   "label": "Asynchronism",
+   "slug": "asynchronism"
+  },
+  {
+   "label": "Communication",
+   "slug": "communication"
+  },
+  {
+   "label": "Security",
+   "slug": "security"
+  },
+  {
+   "label": "Appendix",
+   "slug": "appendix"
+  },
+  {
+   "label": "Under development",
+   "slug": "under-development"
+  },
+  {
+   "label": "Credits",
+   "slug": "credits"
+  },
+  {
+   "label": "Contact info",
+   "slug": "contact-info"
+  },
+  {
+   "label": "License",
+   "slug": "license"
+  }
+ ],
+ "guide": [
+  {
+   "label": "The System Design Primer",
+   "page": "index",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Anki flashcards",
+   "page": "anki-flashcards",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Contributing",
+   "page": "contributing",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Index of system design topics",
+   "page": "index-of-system-design-topics",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Study guide",
+   "page": "study-guide",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "How to approach a system design interview question",
+   "page": "how-to-approach-a-system-design-interview-question",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "System design interview questions with solutions",
+   "page": "system-design-interview-questions-with-solutions",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Object-oriented design interview questions with solutions",
+   "page": "object-oriented-design-interview-questions-with-solutions",
+   "id": "",
+   "items": []
+  }
+ ],
  "items": [
   {
    "label": "System design topics: start here",
-   "id": "system-design-topics-start-here",
-   "page": null,
-   "top": false,
+   "page": "system-design-topics-start-here",
+   "id": "",
    "items": [
     {
      "label": "Step 1: Review the scalability video lecture",
+     "page": "system-design-topics-start-here",
      "id": "step-1-review-the-scalability-video-lecture",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Step 2: Review the scalability article",
+     "page": "system-design-topics-start-here",
      "id": "step-2-review-the-scalability-article",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Next steps",
+     "page": "system-design-topics-start-here",
      "id": "next-steps",
-     "page": null,
-     "top": false,
      "items": []
     }
    ]
   },
   {
    "label": "Performance vs scalability",
-   "id": "performance-vs-scalability",
-   "page": null,
-   "top": false,
+   "page": "performance-vs-scalability",
+   "id": "",
    "items": []
   },
   {
    "label": "Latency vs throughput",
-   "id": "latency-vs-throughput",
-   "page": null,
-   "top": false,
+   "page": "latency-vs-throughput",
+   "id": "",
    "items": []
   },
   {
    "label": "Availability vs consistency",
-   "id": "availability-vs-consistency",
-   "page": null,
-   "top": false,
+   "page": "availability-vs-consistency",
+   "id": "",
    "items": [
     {
      "label": "CAP theorem",
+     "page": "availability-vs-consistency",
      "id": "cap-theorem",
-     "page": null,
-     "top": false,
      "items": [
       {
        "label": "CP - consistency and partition tolerance",
+       "page": "availability-vs-consistency",
        "id": "cp---consistency-and-partition-tolerance",
-       "page": null,
-       "top": false,
        "items": []
       },
       {
        "label": "AP - availability and partition tolerance",
+       "page": "availability-vs-consistency",
        "id": "ap---availability-and-partition-tolerance",
-       "page": null,
-       "top": false,
        "items": []
       }
      ]
@@ -76,359 +234,309 @@
   },
   {
    "label": "Consistency patterns",
-   "id": "consistency-patterns",
-   "page": null,
-   "top": false,
+   "page": "consistency-patterns",
+   "id": "",
    "items": [
     {
      "label": "Weak consistency",
+     "page": "consistency-patterns",
      "id": "weak-consistency",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Eventual consistency",
+     "page": "consistency-patterns",
      "id": "eventual-consistency",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Strong consistency",
+     "page": "consistency-patterns",
      "id": "strong-consistency",
-     "page": null,
-     "top": false,
      "items": []
     }
    ]
   },
   {
    "label": "Availability patterns",
-   "id": "availability-patterns",
-   "page": null,
-   "top": false,
+   "page": "availability-patterns",
+   "id": "",
    "items": [
     {
      "label": "Fail-over",
+     "page": "availability-patterns",
      "id": "fail-over",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Replication",
+     "page": "availability-patterns",
      "id": "replication",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Availability in numbers",
+     "page": "availability-patterns",
      "id": "availability-in-numbers",
-     "page": null,
-     "top": false,
      "items": []
     }
    ]
   },
   {
    "label": "Domain name system",
-   "id": "domain-name-system",
-   "page": null,
-   "top": false,
+   "page": "domain-name-system",
+   "id": "",
    "items": []
   },
   {
    "label": "Content delivery network",
-   "id": "content-delivery-network",
-   "page": null,
-   "top": false,
+   "page": "content-delivery-network",
+   "id": "",
    "items": [
     {
      "label": "Push CDNs",
+     "page": "content-delivery-network",
      "id": "push-cdns",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Pull CDNs",
+     "page": "content-delivery-network",
      "id": "pull-cdns",
-     "page": null,
-     "top": false,
      "items": []
     }
    ]
   },
   {
    "label": "Load balancer",
-   "id": "load-balancer",
-   "page": null,
-   "top": false,
+   "page": "load-balancer",
+   "id": "",
    "items": [
     {
      "label": "Active-passive",
+     "page": "availability-patterns",
      "id": "active-passive",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Active-active",
+     "page": "availability-patterns",
      "id": "active-active",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Layer 4 load balancing",
+     "page": "load-balancer",
      "id": "layer-4-load-balancing",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Layer 7 load balancing",
+     "page": "load-balancer",
      "id": "layer-7-load-balancing",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Horizontal scaling",
+     "page": "load-balancer",
      "id": "horizontal-scaling",
-     "page": null,
-     "top": false,
      "items": []
     }
    ]
   },
   {
    "label": "Reverse proxy (web server)",
-   "id": "reverse-proxy-web-server",
-   "page": null,
-   "top": false,
+   "page": "reverse-proxy-web-server",
+   "id": "",
    "items": [
     {
      "label": "Load balancer vs reverse proxy",
+     "page": "reverse-proxy-web-server",
      "id": "load-balancer-vs-reverse-proxy",
-     "page": null,
-     "top": false,
      "items": []
     }
    ]
   },
   {
    "label": "Application layer",
-   "id": "application-layer",
-   "page": null,
-   "top": false,
+   "page": "application-layer",
+   "id": "",
    "items": [
     {
      "label": "Microservices",
+     "page": "application-layer",
      "id": "microservices",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Service discovery",
+     "page": "application-layer",
      "id": "service-discovery",
-     "page": null,
-     "top": false,
      "items": []
     }
    ]
   },
   {
    "label": "Database",
-   "id": "database",
-   "page": null,
-   "top": false,
+   "page": "database",
+   "id": "",
    "items": [
     {
      "label": "Relational database management system (RDBMS)",
+     "page": "database",
      "id": "relational-database-management-system-rdbms",
-     "page": null,
-     "top": false,
      "items": [
       {
        "label": "Master-slave replication",
+       "page": "database",
        "id": "master-slave-replication",
-       "page": null,
-       "top": false,
        "items": []
       },
       {
        "label": "Master-master replication",
+       "page": "database",
        "id": "master-master-replication",
-       "page": null,
-       "top": false,
        "items": []
       },
       {
        "label": "Federation",
+       "page": "database",
        "id": "federation",
-       "page": null,
-       "top": false,
        "items": []
       },
       {
        "label": "Sharding",
+       "page": "database",
        "id": "sharding",
-       "page": null,
-       "top": false,
        "items": []
       },
       {
        "label": "Denormalization",
+       "page": "database",
        "id": "denormalization",
-       "page": null,
-       "top": false,
        "items": []
       },
       {
        "label": "SQL tuning",
+       "page": "database",
        "id": "sql-tuning",
-       "page": null,
-       "top": false,
        "items": []
       }
      ]
     },
     {
      "label": "NoSQL",
+     "page": "database",
      "id": "nosql",
-     "page": null,
-     "top": false,
      "items": [
       {
        "label": "Key-value store",
+       "page": "database",
        "id": "key-value-store",
-       "page": null,
-       "top": false,
        "items": []
       },
       {
        "label": "Document store",
+       "page": "database",
        "id": "document-store",
-       "page": null,
-       "top": false,
        "items": []
       },
       {
        "label": "Wide column store",
+       "page": "database",
        "id": "wide-column-store",
-       "page": null,
-       "top": false,
        "items": []
       },
       {
        "label": "Graph Database",
+       "page": "database",
        "id": "graph-database",
-       "page": null,
-       "top": false,
        "items": []
       }
      ]
     },
     {
      "label": "SQL or NoSQL",
+     "page": "database",
      "id": "sql-or-nosql",
-     "page": null,
-     "top": false,
      "items": []
     }
    ]
   },
   {
    "label": "Cache",
-   "id": "cache",
    "page": "cache",
-   "top": true,
+   "id": "",
    "items": [
     {
      "label": "Client caching",
-     "id": "client-caching",
      "page": "cache",
-     "top": false,
+     "id": "client-caching",
      "items": []
     },
     {
      "label": "CDN caching",
-     "id": "cdn-caching",
      "page": "cache",
-     "top": false,
+     "id": "cdn-caching",
      "items": []
     },
     {
      "label": "Web server caching",
-     "id": "web-server-caching",
      "page": "cache",
-     "top": false,
+     "id": "web-server-caching",
      "items": []
     },
     {
      "label": "Database caching",
-     "id": "database-caching",
      "page": "cache",
-     "top": false,
+     "id": "database-caching",
      "items": []
     },
     {
      "label": "Application caching",
-     "id": "application-caching",
      "page": "cache",
-     "top": false,
+     "id": "application-caching",
      "items": []
     },
     {
      "label": "Caching at the database query level",
-     "id": "caching-at-the-database-query-level",
      "page": "cache",
-     "top": false,
+     "id": "caching-at-the-database-query-level",
      "items": []
     },
     {
      "label": "Caching at the object level",
-     "id": "caching-at-the-object-level",
      "page": "cache",
-     "top": false,
+     "id": "caching-at-the-object-level",
      "items": []
     },
     {
      "label": "When to update the cache",
-     "id": "when-to-update-the-cache",
      "page": "cache",
-     "top": false,
+     "id": "when-to-update-the-cache",
      "items": [
       {
        "label": "Cache-aside",
-       "id": "cache-aside",
        "page": "cache",
-       "top": false,
+       "id": "cache-aside",
        "items": []
       },
       {
        "label": "Write-through",
-       "id": "write-through",
        "page": "cache",
-       "top": false,
+       "id": "write-through",
        "items": []
       },
       {
        "label": "Write-behind (write-back)",
-       "id": "write-behind-write-back",
        "page": "cache",
-       "top": false,
+       "id": "write-behind-write-back",
        "items": []
       },
       {
        "label": "Refresh-ahead",
-       "id": "refresh-ahead",
        "page": "cache",
-       "top": false,
+       "id": "refresh-ahead",
        "items": []
       }
      ]
@@ -437,152 +545,131 @@
   },
   {
    "label": "Asynchronism",
-   "id": "asynchronism",
-   "page": null,
-   "top": false,
+   "page": "asynchronism",
+   "id": "",
    "items": [
     {
      "label": "Message queues",
+     "page": "asynchronism",
      "id": "message-queues",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Task queues",
+     "page": "asynchronism",
      "id": "task-queues",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Back pressure",
+     "page": "asynchronism",
      "id": "back-pressure",
-     "page": null,
-     "top": false,
      "items": []
     }
    ]
   },
   {
    "label": "Communication",
-   "id": "communication",
-   "page": null,
-   "top": false,
+   "page": "communication",
+   "id": "",
    "items": [
     {
      "label": "Transmission control protocol (TCP)",
+     "page": "communication",
      "id": "transmission-control-protocol-tcp",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "User datagram protocol (UDP)",
+     "page": "communication",
      "id": "user-datagram-protocol-udp",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Remote procedure call (RPC)",
+     "page": "communication",
      "id": "remote-procedure-call-rpc",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Representational state transfer (REST)",
+     "page": "communication",
      "id": "representational-state-transfer-rest",
-     "page": null,
-     "top": false,
      "items": []
     }
    ]
   },
   {
    "label": "Security",
-   "id": "security",
-   "page": null,
-   "top": false,
+   "page": "security",
+   "id": "",
    "items": []
   },
   {
    "label": "Appendix",
-   "id": "appendix",
-   "page": null,
-   "top": false,
+   "page": "appendix",
+   "id": "",
    "items": [
     {
      "label": "Powers of two table",
+     "page": "appendix",
      "id": "powers-of-two-table",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Latency numbers every programmer should know",
+     "page": "appendix",
      "id": "latency-numbers-every-programmer-should-know",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Additional system design interview questions",
+     "page": "appendix",
      "id": "additional-system-design-interview-questions",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Real world architectures",
+     "page": "appendix",
      "id": "real-world-architectures",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Company architectures",
+     "page": "appendix",
      "id": "company-architectures",
-     "page": null,
-     "top": false,
      "items": []
     },
     {
      "label": "Company engineering blogs",
+     "page": "appendix",
      "id": "company-engineering-blogs",
-     "page": null,
-     "top": false,
      "items": []
     }
    ]
   },
   {
    "label": "Under development",
-   "id": "under-development",
-   "page": null,
-   "top": false,
+   "page": "under-development",
+   "id": "",
    "items": []
   },
   {
    "label": "Credits",
-   "id": "credits",
-   "page": null,
-   "top": false,
+   "page": "credits",
+   "id": "",
    "items": []
   },
   {
    "label": "Contact info",
-   "id": "contact-info",
-   "page": null,
-   "top": false,
+   "page": "contact-info",
+   "id": "",
    "items": []
   },
   {
    "label": "License",
-   "id": "license",
-   "page": null,
-   "top": false,
+   "page": "license",
+   "id": "",
    "items": []
   }
  ]

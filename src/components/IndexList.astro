@@ -1,7 +1,7 @@
 ---
 const {items}=Astro.props;
-const here=Astro.locals.starlightRoute.id;
-const REPO='https://github.com/donnemartin/system-design-primer';
-const href=(i:any)=>!i.page?`${REPO}#${i.id}`:`${i.page===here?'':`../${i.page}/`}#${i.top?'_top':i.id}`;
+const here=Astro.locals.starlightRoute.id||'index';
+const base=import.meta.env.BASE_URL.replace(/\/?$/,'/');
+const href=(i:any)=>i.page===here?`#${i.id||'_top'}`:base+(i.page==='index'?'':i.page+'/')+(i.id?`#${i.id}`:'');
 ---
 <ul class="topic-index">{items.map((i:any)=><li><a href={href(i)} class:list={{here:i.page===here}}>{i.label}</a>{i.items.length>0&&<Astro.self items={i.items} />}</li>)}</ul>

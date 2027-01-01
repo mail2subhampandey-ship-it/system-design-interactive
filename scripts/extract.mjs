@@ -1,25 +1,61 @@
-// Copies topics out of the original README without changing their wording.
+// Copies every section of the original README into its own page, without changing the wording.
 // Usage: npm run extract -- <path to system-design-primer>
-import {readFileSync,writeFileSync,copyFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,copyFileSync,mkdirSync,rmSync,statSync} from 'node:fs';
 import {marked} from 'marked';
 import Slugger from 'github-slugger';
-const TOPICS=['cache']; // add a topic's anchor here to give it a page
 const src=process.argv[2],REPO='https://github.com/donnemartin/system-design-primer';
 if(!src)throw new Error('Give the path to a clone of system-design-primer');
-const tokens=marked.lexer(readFileSync(src+'/README.md','utf8')),slugger=new Slugger();
-for(const t of tokens)if(t.type==='heading')t.id=slugger.slug(t.text.replace(/\[([^\]]*)\]\([^)]*\)/g,'$1'));
-const cut=id=>{const a=tokens.findIndex(t=>t.id===id);if(a<0)throw new Error('No heading '+id);const b=tokens.findIndex((t,i)=>i>a&&t.type==='heading'&&t.depth<=tokens[a].depth);return tokens.slice(a,b<0?undefined:b)};
-const page={}; // anchor -> topic page that holds it
-for(const t of TOPICS)for(const h of cut(t))if(h.id)page[h.id]??=t;
-const target=(id,from)=>!page[id]?`${REPO}#${id}`:page[id]===from?`#${id}`:`../${page[id]}/#${id}`;
-mkdirSync('src/content/docs',{recursive:true});mkdirSync('src/data',{recursive:true});mkdirSync('public/images',{recursive:true});
-for(const t of TOPICS){
- const [head,...rest]=cut(t);
- const body=rest.map(x=>x.raw).join('')
-  .replace(/\]\(#([^)\s]+)\)/g,(m,i)=>`](${target(i,t)})`)
-  .replace(/src="images\/([^"]+)"/g,(m,f)=>{copyFileSync(`${src}/images/${f}`,`public/images/${f}`);return`src="../images/${f}" alt="Diagram; see its source link below"`});
- writeFileSync(`src/content/docs/${t}.md`,`---\ntitle: ${JSON.stringify(head.text)}\n---\n\n${body.trim()}\n`);
+const BASE='/system-design-interactive'; // same as base in astro.config.mjs
+const INDEX='index-of-system-design-topics';
+const tokens=marked.lexer(readFileSync(src+'/README.md','utf8'));
+const text=t=>t.text.replace(/\[([^\]]*)\]\([^)]*\)/g,'$1');
+
+// The home page holds everything up to and including "Motivation". After that, one page per ## heading.
+const pages=[{slug:'index',body:[]}];
+for(const t of tokens){
+  if(t.type==='heading'&&t.depth===1){pages[0].title=text(t);continue}
+  if(t.type==='heading'&&t.depth===2&&text(t)!=='Motivation')pages.push({title:text(t),slug:null,body:[]});
+  else pages.at(-1).body.push(t);
 }
-const tree=l=>l.items.map(i=>{const a=i.tokens.find(x=>x.type==='text').tokens.find(x=>x.type==='link'),sub=i.tokens.find(x=>x.type==='list'),id=a.href.slice(1);return{label:a.text,id,page:page[id]??null,top:TOPICS.includes(id),items:sub?tree(sub):[]}});
-const index=cut('index-of-system-design-topics');
-writeFileSync('src/data/index.json',JSON.stringify({title:index[0].text,items:tree(index.find(t=>t.type==='list'))},null,1)+'\n');
+// GitHub numbers repeated headings across the whole README; a page numbers only its own
+const whole=new Slugger(),where={};
+for(const t of tokens)if(t.type==='heading')t.id=whole.slug(text(t));
+for(const p of pages){
+  p.slug??=new Slugger().slug(p.title);where[p.slug]={page:p.slug,id:''};
+  const own=new Slugger();
+  for(const t of p.body)if(t.type==='heading')where[t.id]={page:p.slug,id:own.slug(text(t))};
+}
+const path=(to,from)=>from==='index'?(to==='index'?'./':`${to}/`):to==='index'?'../':`../${to}/`;
+const missing=new Set();
+const anchor=(id,from)=>{
+  const w=where[id];if(!w){missing.add(id);return`${REPO}#${id}`}
+  return w.page===from&&w.id?`#${w.id}`:path(w.page,from)+(w.id?`#${w.id}`:'');
+};
+const file=f=>`${REPO}/${statSync(`${src}/${f}`).isDirectory()?'tree':'blob'}/master/${f}`;
+for(const d of ['src/content/docs','public/images','src/data']){rmSync(d,{recursive:true,force:true});mkdirSync(d,{recursive:true})}
+for(const p of pages){
+  const up=p.slug==='index'?'':'../';
+  const image=f=>{copyFileSync(`${src}/images/${f}`,`public/images/${f}`);return f};
+  const body=p.body.map(x=>x.type==='code'?x.raw:x.raw
+    .replace(/\]\(#([^)\s]+)\)/g,(m,i)=>`](${anchor(i,p.slug)})`)
+    .replace(/href="?#([^"\s>]+)"?/g,(m,i)=>`href="${anchor(i,p.slug)}"`)
+    .replace(/href=(https?:[^\s">]+)/g,'href="$1"') // bare href values confuse the Markdown processor
+    .replace(/:\+1:/g,'👍') // as GitHub shows it
+    .replace(/src="images\/([^"]+)"/g,(m,f)=>`src="${up}images/${image(f)}" alt="Diagram or illustration"`)
+    .replace(/\]\(images\/([^)\s]+)\)/g,(m,f)=>`](${BASE}/images/${image(f)})`)
+    .replace(/\]\((?!https?:|#|\.\.?\/|images\/|mailto:)([^)\s]+\.(?:md|ipynb|py))\)/g,(m,f)=>`](${file(f)})`)).join('');
+  writeFileSync(`src/content/docs/${p.slug}.md`,`---\ntitle: ${JSON.stringify(p.title)}\n---\n\n${body.trim()}\n`);
+}
+const tree=l=>l.items.map(i=>{
+  const a=i.tokens.find(x=>x.type==='text').tokens.find(x=>x.type==='link'),sub=i.tokens.find(x=>x.type==='list'),w=where[a.href.slice(1)];
+  if(!w)throw new Error('Index entry with no section: '+a.href);
+  return{label:a.text,...w,items:sub?tree(sub):[]};
+});
+const at=pages.findIndex(p=>p.slug===INDEX),topics=tree(pages[at].body.find(t=>t.type==='list')),inIndex=new Set(topics.map(t=>t.page));
+writeFileSync('src/data/index.json',JSON.stringify({
+  title:pages[at].title,
+  order:pages.map(p=>({label:p.title,slug:p.slug})),
+  guide:pages.filter(p=>!inIndex.has(p.slug)).map(p=>({label:p.title,page:p.slug,id:'',items:[]})),
+  items:topics
+},null,1)+'\n');
+console.log(`${pages.length} pages. Anchors the original links to but does not define: ${[...missing].join(', ')||'none'}`);

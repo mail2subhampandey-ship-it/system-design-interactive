@@ -189,7 +189,14 @@
      "label": "Step 1: Review the scalability video lecture",
      "page": "system-design-topics-start-here",
      "id": "step-1-review-the-scalability-video-lecture",
-     "items": []
+     "items": [
+      {
+       "label": "Lecture notes",
+       "page": "system-design-topics-start-here/scalability-video-lecture",
+       "id": "",
+       "items": []
+      }
+     ]
     },
     {
      "label": "Step 2: Review the scalability article",

@@ -20,7 +20,7 @@ npm run extract -- path/to/system-design-primer
 npm run build
 ```
 
-Don't edit `src/content/docs`, `src/data` or `public/images` by hand: the script writes them. Redrawn diagrams live in `scripts/diagrams.mjs`.
+Don't edit `src/content/docs`, `src/data` or `public/images` by hand: the script writes them. Our own notes pages are written in `notes/`. Redrawn diagrams live in `scripts/diagrams.mjs`.
 
 ## Credit and license
 

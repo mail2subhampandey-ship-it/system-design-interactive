@@ -18,6 +18,8 @@ First, you'll need a basic understanding of common principles, learning about wh
     * Database replication
     * Database partitioning
 
+<aside class="extra"><a href="/system-design-interactive/system-design-topics-start-here/scalability-video-lecture/">Read the lecture notes</a> on this site instead of watching the video.</aside>
+
 ### Step 2: Review the scalability article
 
 [Scalability](https://web.archive.org/web/20221030091841/http://www.lecloud.net/tagged/scalability/chrono)

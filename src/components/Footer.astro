@@ -1,8 +1,9 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
+const notes=Astro.locals.starlightRoute.id.includes('/');
 ---
 <Default />
-<p class="credit not-content">From <a href="https://github.com/donnemartin/system-design-primer">The System Design Primer</a> by Donne Martin, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Text unchanged; some diagrams redrawn with the same content; page layout is new. Not endorsed by the author.</p>
+{notes?<p class="credit not-content">These notes and diagrams are our own, based on the lecture linked at the top. They are not part of The System Design Primer and not endorsed by Harvard or the lecturer.</p>:<p class="credit not-content">From <a href="https://github.com/donnemartin/system-design-primer">The System Design Primer</a> by Donne Martin, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Text unchanged; some diagrams redrawn with the same content; page layout is new. Not endorsed by the author.</p>}
 <style>.credit{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--sl-color-hairline);font-size:.9rem;color:var(--sl-color-gray-3)}.credit a{color:var(--sl-color-text-accent)}</style>
 <script>
 // Point at or focus a box in a diagram to highlight its connections

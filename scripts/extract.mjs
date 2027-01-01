@@ -1,10 +1,10 @@
 // Copies every section of the original README into its own page, without changing the wording.
 // Diagrams listed in diagrams.mjs are replaced by their redrawn versions; the rest are copied.
 // Usage: npm run extract -- <path to system-design-primer>
-import {readFileSync,writeFileSync,copyFileSync,mkdirSync,rmSync,statSync} from 'node:fs';
+import {readdirSync,readFileSync,writeFileSync,copyFileSync,mkdirSync,rmSync,statSync} from 'node:fs';
 import {marked} from 'marked';
 import Slugger from 'github-slugger';
-import {redraw} from './diagrams.mjs';
+import {redraw,sketch} from './diagrams.mjs';
 const src=process.argv[2],REPO='https://github.com/donnemartin/system-design-primer';
 if(!src)throw new Error('Give the path to a clone of system-design-primer');
 const BASE='/system-design-interactive'; // same as base in astro.config.mjs
@@ -36,6 +36,15 @@ const solved=Object.entries(SOLUTIONS).map(([dir,slug])=>{
   return{title:text(body.find(t=>t.type==='heading'&&t.depth===1)),slug,body:body.filter(t=>!(t.type==='heading'&&t.depth===1)),solution:true};
 });
 pages.splice(pages.findIndex(p=>p.slug===QUESTIONS)+1,0,...solved);
+// Our own notes (notes/*.md) become sub-pages. They are linked from, but not mixed into, the original text.
+const full=id=>{const w=where[id];if(!w)throw new Error('Notes link to a missing section: '+id);return`${BASE}/${w.page==='index'?'':w.page+'/'}${w.id?'#'+w.id:''}`};
+const notes=readdirSync('notes').sort().map(f=>{
+  const [,head,body]=readFileSync('notes/'+f,'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const n=Object.fromEntries(head.split('\n').map(l=>{const i=l.indexOf(': ');return[l.slice(0,i),l.slice(i+2).replace(/^"|"$/g,'')]}));
+  if(!where[n.under])throw new Error('Notes belong to a missing section: '+n.under);
+  return{...n,body,slug:`${n.parent}/${f.slice(0,-3)}`};
+});
+const extra=id=>notes.filter(n=>n.under===id).map(n=>`<aside class="extra"><a href="${BASE}/${n.slug}/">${n.label}</a> on this site instead of watching the video.</aside>\n\n`).join('');
 const path=(to,from)=>from==='index'?(to==='index'?'./':`${to}/`):to==='index'?'../':`../${to}/`;
 const missing=new Set();
 const anchor=(id,from)=>{
@@ -52,7 +61,9 @@ for(const p of pages){
     .replace(/\]\(http:\/\/i\.imgur\.com\/([^)]+)\)/g,'](images/$1)')
     .replace(/href=(https?:[^\s">]+)/g,'href="$1"')
     .replace(/https:\/\/github\.com\/donnemartin\/system-design-primer#([\w-]+)/g,(m,i)=>anchor(i,p.slug));
-  const body=p.body.map(x=>x.type==='code'?x.raw:local(x.raw)
+  // A link to our notes goes at the end of the section it belongs to
+  let open='';const end=()=>{const e=extra(open);open='';return e};
+  const body=p.body.map(x=>(x.type==='heading'?end():'')+(x.type==='heading'&&(open=x.id),x.type==='code'?x.raw:local(x.raw)
     .replace(/\]\(#([^)\s]+)\)/g,(m,i)=>`](${anchor(i,p.slug)})`)
     .replace(/href="?#([^"\s>]+)"?/g,(m,i)=>`href="${anchor(i,p.slug)}"`)
     .replace(/href=(https?:[^\s">]+)/g,'href="$1"') // bare href values confuse the Markdown processor
@@ -61,13 +72,22 @@ for(const p of pages){
     .replace(/src="images\/([^"]+)"/g,(m,f)=>`src="${up}images/${image(f)}" alt="Diagram or illustration"`)
     .replace(/\]\(images\/([^)\s]+)\)/g,(m,f)=>`](${BASE}/images/${image(f)})`)
     .replace(/\]\((?!https?:|#|\.\.?\/|images\/|mailto:)([^)\s]+\.(?:md|ipynb|py))\)/g,(m,f)=>`](${file(f,p.slug)})`)
-    .replace(/\]\(\.\.\/(\w+\/README\.md)\)/g,(m,f)=>p.solution?`](${file('solutions/system_design/'+f,p.slug)})`:m)).join('');
+    .replace(/\]\(\.\.\/(\w+\/README\.md)\)/g,(m,f)=>p.solution?`](${file('solutions/system_design/'+f,p.slug)})`:m))).join('')+'\n\n'+end();
   writeFileSync(`src/content/docs/${p.slug}.md`,`---\ntitle: ${JSON.stringify(p.title)}\n---\n\n${body.trim()}\n`);
+}
+for(const n of notes){
+  const secs=t=>t.split(':').reduce((a,b)=>a*60+ +b,0);
+  const body=n.body.replace(/\[t ([\d:]+)\]/g,(m,t)=>`[${t}](https://www.youtube.com/watch?v=-W9F__D3oY4&t=${secs(t)}s)`)
+    .replace(/\]\(guide:([\w-]+#)?([\w-]+)\)/g,(m,a,id)=>`](${full(id)})`)
+    .replace(/\{\{([\w-]+)\}\}/g,(m,d)=>sketch(d,full));
+  const link=s=>JSON.stringify({link:`${BASE}/${s}/`,label:pages.find(p=>p.slug===s).title});
+  mkdirSync(`src/content/docs/${n.parent}`,{recursive:true});
+  writeFileSync(`src/content/docs/${n.slug}.md`,`---\ntitle: ${JSON.stringify(n.title)}\nprev: ${link(n.parent)}\nnext: ${link(n.next)}\n---\n${body}`);
 }
 const tree=l=>l.items.map(i=>{
   const a=i.tokens.find(x=>x.type==='text').tokens.find(x=>x.type==='link'),sub=i.tokens.find(x=>x.type==='list'),w=where[a.href.slice(1)];
   if(!w)throw new Error('Index entry with no section: '+a.href);
-  return{label:a.text,...w,items:sub?tree(sub):[]};
+  return{label:a.text,...w,items:[...notes.filter(n=>n.under===a.href.slice(1)).map(n=>({label:'Lecture notes',page:n.slug,id:'',items:[]})),...(sub?tree(sub):[])]};
 });
 const at=pages.findIndex(p=>p.slug===INDEX),topics=tree(pages[at].body.find(t=>t.type==='list')),inIndex=new Set(topics.map(t=>t.page));
 writeFileSync('src/data/index.json',JSON.stringify({

@@ -1,0 +1,15 @@
+// A plain Markdown copy of every page, for pasting into an AI assistant: /cache/ has /cache.md
+import {getCollection} from 'astro:content';
+export const getStaticPaths=async()=>(await getCollection('docs')).map(e=>({params:{slug:e.id},props:{title:e.data.title,body:e.body,id:e.id}}));
+export const GET=({props:{title,body,id},site})=>{
+  const page=new URL(`${import.meta.env.BASE_URL.replace(/\/?$/,'/')}${id==='index'?'':id+'/'}`,site).href,abs=u=>/^(mailto:|\{)/.test(u)?u:new URL(u,page).href;
+  // Leave code blocks alone
+  const text=body.split(/(^ *```[\s\S]*?^ *```)/m).map((s,i)=>i%2?s:s
+    .replace(/<svg class="diagram"[^>]*aria-label="([^"]*)"[\s\S]*?<\/svg>/g,(m,a)=>`*Diagram: ${a}*`)
+    .replace(/<aside class="extra">[\s\S]*?<\/aside>\n*/g,'')
+    .replace(/\]\(([^)\s]+)\)/g,(m,u)=>`](${abs(u)})`)
+    .replace(/(href|src)="([^"]+)"/g,(m,a,u)=>`${a}="${abs(u)}"`)
+    .replace(/<p align="center">\s*([\s\S]*?)<\/p>/g,(m,t)=>t.replace(/<img src="([^"]+)"[^>]*>/g,'![Diagram]($1)').replace(/<a href="([^"]+)">([\s\S]*?)<\/a>/g,'[$2]($1)').replace(/<br\/?>/g,'\n').replace(/<\/?(?:i|strong)>/g,'').replace(/^ +/gm,'').trim())).join('');
+  const credit=id.includes('/')?'Our own notes on a public lecture.':'From The System Design Primer by Donne Martin (https://github.com/donnemartin/system-design-primer), CC BY 4.0.';
+  return new Response(`# ${title}\n\nSource: ${page}\n${credit}\n\n${text.trim()}\n`,{headers:{'Content-Type':'text/markdown; charset=utf-8'}});
+};

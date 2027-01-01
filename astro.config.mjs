@@ -16,7 +16,7 @@ export default defineConfig({
     tableOfContents:{minHeadingLevel:2,maxHeadingLevel:4},
     // Sets the order of the previous and next links. Sidebar.astro draws the menu.
     sidebar:order.map(p=>({label:p.label,slug:p.slug})),
-    components:{Sidebar:'./src/components/Sidebar.astro',Footer:'./src/components/Footer.astro'},
+    components:{Sidebar:'./src/components/Sidebar.astro',Footer:'./src/components/Footer.astro',PageTitle:'./src/components/PageTitle.astro'},
     head:[{tag:'link',attrs:{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono&display=swap'}}]
   })]
 });

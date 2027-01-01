@@ -1,0 +1,255 @@
+---
+title: "Scalability video lecture: notes"
+parent: system-design-topics-start-here
+next: performance-vs-scalability
+under: step-1-review-the-scalability-video-lecture
+label: Read the lecture notes
+---
+
+These notes follow David Malan's [Scalability Lecture at Harvard](https://www.youtube.com/watch?v=-W9F__D3oY4) (CS75, summer 2012) in the order he teaches it, rewritten in plain words. Times like [t 7:15] open the video at that point.
+
+**The lecture in one idea:** every fix creates the next problem. You add servers, so you need a load balancer. The load balancer breaks logins, so you share sessions. The shared storage can now fail and take everything down, so you need two. Keep asking "what breaks now?"
+
+## Where your site runs
+
+[t 0:40] Before scaling, you need somewhere to put the site.
+
+| | Shared host | VPS (virtual private server) | Your own servers |
+|---|---|---|---|
+| **What you get** | An account on a machine shared with hundreds of customers | Your own copy of an operating system on a slice of a big machine | The whole machine |
+| **Cost** | Low, around $10 a month | Higher, from around $50 a month | Highest |
+| **Catch** | You compete with the others for resources | The hosting company can still reach your files | You run everything |
+
+"Unlimited everything" for a few dollars works only because most customers use very little.
+
+Two things to check in any host:
+
+- **Is it reachable?** Some countries and offices block whole ranges of addresses.
+- **Does it support SFTP?** Plain FTP sends your username and password unencrypted.
+
+Amazon EC2 rents virtual machines by time used. You can start more when traffic jumps and switch them off when it drops, and that can be automated.
+
+## Vertical scaling
+
+[t 7:15] Your site is suddenly popular. The simplest answer is a **bigger machine**: more CPU, more RAM, more or faster disk.
+
+- **CPU:** a computer with four cores can do four things truly at once. With one core, it only switches between tasks so fast that it looks that way.
+- **Disk:** databases read and write a lot, so faster disks help them most. SATA drives typically spin at 7,200 RPM and SAS drives at up to 15,000. SSDs have no moving parts and are faster still, but cost more and hold less.
+
+**What breaks:** there is a ceiling. You run out of money, or nobody makes a bigger machine.
+
+## Horizontal scaling
+
+[t 13:41] Accept that the ceiling exists and design around it. Instead of one excellent machine, use **many cheaper ones**.
+
+**What breaks:** with one server, a domain name pointed to one IP address. With many servers, which one should answer?
+
+## Load balancing
+
+[t 15:32] Put a **load balancer** between the visitors and the servers.
+
+{{lecture-lb}}
+
+1. DNS gives the visitor the load balancer's address.
+2. The load balancer picks a server and passes the request on.
+3. The server replies to the load balancer, which replies to the visitor.
+
+The servers can now use **private IP addresses**. People on the internet can't contact them directly, and you need fewer public addresses, which are scarce.
+
+### How does it choose a server?
+
+| Method | How it works | Weakness |
+|---|---|---|
+| **By load** | Send the request to the least busy server | The load balancer must ask servers how busy they are |
+| **By type of content** | Images go to one server, videos to another | Each type has one server again, so no backup, and it can still be outgrown |
+| **Round robin in DNS** | DNS gives out server 1's address, then server 2's, then server 3's, and repeats | Ignores how busy each server is |
+
+If any server can get any request, every server needs the same content. You pay for that in disk space.
+
+[t 24:43] **Round robin in DNS** is easy to set up, but a few heavy users can land on the same server by bad luck. **Caching makes it worse:** browsers and operating systems remember a DNS answer until its expiry time (TTL), which may be minutes or days. A heavy user stays on that server the whole time.
+
+Letting the load balancer choose avoids this problem, because DNS always gives out the same single address.
+
+### What to use
+
+[t 44:12] **Software:** Amazon's Elastic Load Balancer, HAProxy and Linux Virtual Server. HAProxy and LVS are free. **Hardware:** Barracuda, Cisco, Citrix and F5, which can cost anything from thousands of dollars to $100,000. Start with software.
+
+## Sessions break
+
+[t 29:04] PHP normally saves a session as a file **on one server**. Alice logs in on server 1. Her next click goes to server 2, which has never seen her, so it asks her to log in again. Worse, her shopping cart is now split across several servers.
+
+She needs **sticky sessions**: however often she comes back, her session is still there.
+
+### Option 1: shared storage
+
+[t 32:37] Keep all sessions in one place that every server can reach, such as a file server or a MySQL database.
+
+{{lecture-sessions}}
+
+**What breaks:** if that one place dies, nobody can stay logged in. It is a **single point of failure**.
+
+### Making one machine harder to kill: RAID
+
+[t 35:35] RAID uses several hard drives together.
+
+| Type | Drives | What it does | How many can fail |
+|---|---|---|---|
+| **RAID 0** | 2 | Splits data across both, for speed | None |
+| **RAID 1** | 2 | Keeps a full copy on each | 1 |
+| **RAID 5** | 3 or more | Gives up one drive's worth of space for safety | 1 |
+| **RAID 6** | 4 or more | Gives up two drives' worth of space for safety | 2 |
+| **RAID 10** | 4 | Combines RAID 0 and 1: speed and copies | 1, sometimes 2 |
+
+Replace a failed drive and the data rebuilds itself, often without switching the machine off. Servers often have two power supplies for the same reason.
+
+RAID protects you from a dead disk, but not from a dead machine. For that you need **two storage servers** that copy each other, which is replication, covered below.
+
+### Option 2: cookies
+
+[t 46:20] Let the visitor's browser remember which server to return to.
+
+- **Storing the whole cart in the cookie** is a bad idea. Cookies hold only a few kilobytes, and anyone using that computer can read them.
+- **Storing the server's address in the cookie** works, but the address may change, and the world doesn't need to see it.
+- **Storing a random number** is best. The load balancer keeps a list of which number belongs to which server.
+
+The load balancer can add this cookie itself. If a visitor has turned cookies off, it won't work.
+
+## Making PHP faster
+
+[t 51:06] PHP turns your code into a faster form (opcodes) each time a page is requested, then throws the result away. A **PHP accelerator** keeps it, so the server can handle more requests per second. Python does something similar with its `.pyc` files.
+
+## Caching
+
+[t 52:58] Caching means keeping a result so you don't have to work it out again. The risk is always the same: the saved copy may be **out of date**.
+
+### Save finished pages as HTML files
+
+[t 53:30] Craigslist did this. When someone posts an advert, it creates an HTML file once and serves that file to everyone.
+
+- **Good:** web servers are extremely fast at sending plain files.
+- **Bad:** the same header and footer are repeated in every file, and changing the design means regenerating tens of thousands of pages.
+
+### MySQL query cache
+
+[t 59:09] One setting makes MySQL remember the answer to an identical query until the data changes.
+
+*Since the lecture: MySQL 8.0 removed this feature.*
+
+### Memcached
+
+[t 59:58] Memcached is a server that keeps key-value pairs **in RAM**. To load user 123:
+
+1. Ask the cache for `123`.
+2. If it's there, use it.
+3. If not, ask the database, **save the answer in the cache**, then use it.
+
+```php
+$user = memcache_get($cache, $id);
+if (is_null($user)) {
+    $user = load_user_from_database($id);
+    memcache_set($cache, $user['id'], $user);
+}
+```
+
+RAM is limited. When it fills up, the items nobody has used for the longest time are removed first.
+
+This suits sites that are **read much more than they are written**, such as early Facebook, where a profile might be viewed 100 times between changes.
+
+The guide calls this pattern [cache-aside](guide:cache#cache-aside).
+
+## Choosing a MySQL storage engine
+
+[t 1:07:53] The storage engine decides how MySQL keeps your data.
+
+| Engine | Good to know |
+|---|---|
+| **InnoDB** | The default. Supports transactions |
+| **MyISAM** | No transactions. Locks the whole table |
+| **Memory** | Kept only in RAM and lost if power goes. Can work as a simple cache |
+| **Archive** | Compressed: takes little space but is slow to read. Good for logs |
+| **NDB** | Spreads data across several machines |
+
+## Database replication
+
+[t 1:11:09] Replication keeps automatic copies of a database.
+
+### Master-slave
+
+Every change made on the **master** is repeated on one or more **slaves**, so they all hold the same data.
+
+{{lecture-master-slave}}
+
+- **Backup:** if the master dies, you can promote a slave to take its place.
+- **Speed:** send reads to the slaves and writes to the master. For a site with mostly reads, adding slaves adds capacity.
+
+**What breaks:** there's only one master. Until a slave is promoted, people can read but not write.
+
+### Master-master
+
+[t 1:16:24] Use **two masters** that copy each other. You can write to either, and if one dies the other carries on.
+
+{{lecture-master-master}}
+
+The guide covers both under [database replication](guide:database#master-slave-replication).
+
+## Load balancers can fail too
+
+[t 1:19:18] To find a single point of failure, look for any place where **everything passes through one box**. One load balancer is exactly that, so use a pair. Each sends the other a **heartbeat**, a small "I'm alive" message about once a second.
+
+- **Active-active:** both handle traffic. If one goes silent, the other takes all of it.
+- **Active-passive:** one works and the other waits. If the active one goes silent, the passive one takes over its IP address.
+
+A group of servers watching each other like this is called **high availability**.
+
+## Database partitioning
+
+[t 1:21:27] Partitioning **splits users between servers** instead of copying everything everywhere. Early Facebook gave each school its own copy: Harvard on one server, MIT on another. You could also put surnames A to M on one group and N to Z on another.
+
+- **Good:** each group handles only its own users, and can still have its own slaves.
+- **What breaks:** anything that crosses groups. At first, some Facebook features worked only within your own school.
+
+The guide covers this as [federation](guide:database#federation) and [sharding](guide:database#sharding).
+
+## Putting it all together
+
+[t 1:24:55] The lecture ends by building the whole network, fixing one weakness at a time:
+
+1. **Two web servers**, because one isn't enough.
+2. **A load balancer with a cookie**, so Alice always returns to the same web server.
+3. **The database moves off the web servers.** Otherwise Alice's profile exists only on the server she happened to use.
+4. **Two master databases** that copy each other.
+5. **A load balancer for the databases**, so the code doesn't need to know how many there are.
+6. **Two of every load balancer.**
+7. **Two network switches**, with every server plugged into both.
+
+{{lecture-final}}
+
+## When the whole building fails
+
+[t 1:34:09] Power cuts, storms and fires can take out a whole data center. Amazon calls its separate buildings **availability zones**, each meant to have its own power and network, and groups them into regions around the world.
+
+With two data centers, **DNS** shares visitors between them. Once you arrive at one, you normally stay there, because sharing sessions across continents is slow and expensive.
+
+**What breaks:** if a building goes down, your browser may still remember its address until the DNS answer expires.
+
+## Security
+
+[t 1:39:18] Open only the doors people need. This is the **principle of least privilege**.
+
+| From → to | Allow |
+|---|---|
+| Internet → load balancer | TCP 80 (HTTP) and 443 (HTTPS) |
+| You → data center | TCP 22 (SSH) or a VPN |
+| Load balancer → web servers | TCP 80 |
+| Web servers → databases | TCP 3306 (MySQL) |
+
+- **HTTPS can end at the load balancer.** You then install the certificate in one place and the web servers do less work. Traffic inside your network is unencrypted, so you must trust that network.
+- **Why limit traffic inside, too?** If someone breaks into a web server, they can reach only MySQL and nothing else.
+
+## Check yourself
+
+1. Why does vertical scaling eventually stop working?
+2. Why can DNS caching leave one server overloaded?
+3. What happens to Alice's shopping cart with round robin and no sticky sessions?
+4. Which traffic goes to the master, and which to the slaves?
+5. In the final diagram, what could still take the site down?

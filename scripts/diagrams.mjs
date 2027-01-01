@@ -48,6 +48,26 @@ const diagrams={
  edges:[['short','topics','M85 221C85 110 110 52 150 50'],['medium','topics','M250 221V91'],['long','topics','M415 221C415 110 390 52 350 50'],['short','lb','M85 275C85 370 110 418 155 420'],['medium','lb','M250 275V385'],['long','lb','M415 275C415 370 390 418 345 420'],['lb','q1','M190 450C130 465 85 480 85 517'],['lb','q2','M250 450V517'],['lb','q3','M310 450C370 465 415 480 415 517']],
  notes:[['Aim For|Breadth',98,138],['Aim For|Breadth +|Some Depth',258,128],['Aim For|Breadth +|More Depth',424,128],['Work Through|Some',98,322],['Work Through|Many',258,322],['Work Through|Most',424,322]]}
 };
+// Diagrams for our own notes pages
+const ours={
+'lecture-lb':{w:640,h:330,about:'Visitors connect to the Load Balancer, which connects to Server 1, Server 2 and Server n.',groups:[],
+ boxes:[['v','Visitors',320,34,130,50,'user'],['lb','Load Balancer',320,150,170,56,'net','load-balancer'],['s1','Server 1',110,285,130,56,'app'],['s2','Server 2',320,285,130,56,'app'],['sn','Server n',530,285,130,56,'app']],
+ edges:[['v','lb','M320 59V119'],['lb','s1','M270 178C250 220 110 205 110 254'],['lb','s2','M320 178V254'],['lb','sn','M370 178C390 220 530 205 530 254']]},
+'lecture-sessions':{w:640,h:430,about:'The Load Balancer connects to Server 1 and Server 2, and both servers connect to one shared session storage.',groups:[],
+ boxes:[['lb','Load Balancer',320,34,170,56,'net','load-balancer'],['s1','Server 1',180,170,130,56,'app'],['s2','Server 2',460,170,130,56,'app'],['ss','Shared|sessions',320,350,140,110,'db']],
+ edges:[['lb','s1','M280 62C270 100 180 90 180 139'],['lb','s2','M360 62C370 100 460 90 460 139'],['s1','ss','M180 198C180 260 270 240 285 293'],['s2','ss','M460 198C460 260 370 240 355 293']]},
+'lecture-master-slave':{w:640,h:380,about:'Writes go to the Master, which copies them to three slaves. Reads come from the slaves.',groups:[],
+ boxes:[['w','Writes',320,30,120,46,'user'],['m','Master',320,145,120,90,'db'],['a','Slave 1',110,315,120,90,'db'],['b','Slave 2',320,315,120,90,'db'],['c','Slave 3',530,315,120,90,'db']],
+ edges:[['w','m','M320 53V97'],['m','a','M285 190C270 235 110 215 110 267'],['m','b','M320 190V267'],['m','c','M355 190C370 235 530 215 530 267']],notes:[['Reads|come from|the slaves',20,200],['Copies',332,222]]},
+'lecture-master-master':{w:640,h:330,about:'Master 1 and Master 2 copy changes to each other. Each also copies to its own slaves.',groups:[],
+ boxes:[['m1','Master 1',170,60,130,90,'db'],['m2','Master 2',470,60,130,90,'db'],['a','Slaves',170,255,120,90,'db',null,3],['b','Slaves',470,255,120,90,'db',null,3]],
+ edges:[['m1','m2','M238 45H402'],['m2','m1','M402 78H238'],['m1','a','M170 105V207'],['m2','b','M470 105V207']]},
+'lecture-final':{w:640,h:690,about:'Inside the data center, two load balancers pass traffic to Web Server 1 and Web Server 2. Both web servers use two database load balancers, which connect to Master 1 and Master 2. The masters copy each other.',
+ groups:[['Data center',20,92,600,588]],
+ boxes:[['i','Internet',320,30,130,46,'user'],['lb','Load Balancers (2)',320,170,220,56,'net','load-balancer',2],['w1','Web Server 1',170,300,160,56,'app'],['w2','Web Server 2',470,300,160,56,'app'],['dl','Load Balancers (2)',320,435,220,56,'net','load-balancer',2],['d1','Master 1',170,600,130,90,'db'],['d2','Master 2',470,600,130,90,'db']],
+ edges:[['i','lb','M320 53V139'],['lb','w1','M270 205C260 240 170 225 170 269'],['lb','w2','M370 205C380 240 470 225 470 269'],['w1','dl','M170 328C170 370 260 360 270 404'],['w2','dl','M470 328C470 370 380 360 370 404'],['dl','d1','M270 470C260 510 170 500 170 552'],['dl','d2','M370 470C380 510 470 500 470 552'],['d1','d2','M238 588H402'],['d2','d1','M402 615H238']],
+ notes:[['80, 443',332,116],['80',140,235],['3306',112,362]]}
+};
 const esc=t=>t.replace(/&/g,'&amp;');
 const lines=(t,x,y,size,extra='')=>{const l=t.split('|'),h=size*1.2;return`<text x="${x}" y="${(y-(l.length-1)*h/2+size*.35).toFixed(1)}" font-size="${size}"${extra}>${l.map((s,i)=>`<tspan x="${x}"${i?` dy="${h.toFixed(1)}"`:''}>${esc(s)}</tspan>`).join('')}</text>`};
 const shape=(k,x,y,w,h,o)=>k==='db'?`<path d="M${x-w/2+o} ${y-h/2+12+o}a${w/2} 12 0 0 1 ${w} 0v${h-24}a${w/2} 12 0 0 1 ${-w} 0z"/>${o?'':`<path class="lid" d="M${x-w/2} ${y-h/2+12}a${w/2} 12 0 0 0 ${w} 0"/>`}`:`<rect x="${x-w/2+o}" y="${y-h/2+o}" width="${w}" height="${h}" rx="6"/>`;
@@ -69,3 +89,4 @@ const cap=()=>{
  row('Consistency',10,true,'')+row('Availability',150,false,up(275)+up(545))+row('Partition|Tolerance',300,false,'<path class="break" d="M418 308C388 322 436 340 404 360"/>'));
 };
 export const redraw=(file,link)=>file==='bgLMI2u.png'?cap():diagrams[file]?draw(file,diagrams[file],link):null;
+export const sketch=(name,link)=>{if(!ours[name])throw new Error('No diagram '+name);return draw(name,ours[name],link)};

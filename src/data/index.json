@@ -232,6 +232,10 @@
   {
    "label": "Changing a live database",
    "slug": "more-topics/changing-a-live-database"
+  },
+  {
+   "label": "Job scheduler",
+   "slug": "more-topics/job-scheduler"
   }
  ],
  "more": [
@@ -310,6 +314,12 @@
   {
    "label": "Changing a live database",
    "page": "more-topics/changing-a-live-database",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Job scheduler",
+   "page": "more-topics/job-scheduler",
    "id": "",
    "items": []
   }

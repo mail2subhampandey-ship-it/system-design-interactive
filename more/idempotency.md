@@ -70,6 +70,8 @@ If the order and the key are in the same database, you can save them in one **tr
 
 If the server stops before the end of the transaction, nothing was saved, and the next attempt can safely start again. If it stops after the end, the key is there, and the next attempt gets the saved answer.
 
+The same trick helps when an order also has to send a message to another service. We explain it in [Outbox](more:outbox).
+
 ## 3. What if the same key comes with different details?
 
 The first request says 50 euros, and the second one has the same key but says 80. This is probably a mistake in the app. If the server sent back the old answer, the app would believe that 80 euros were paid.

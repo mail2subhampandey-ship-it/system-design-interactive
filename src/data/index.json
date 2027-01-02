@@ -194,6 +194,10 @@
    "slug": "more-topics/idempotency"
   },
   {
+   "label": "Outbox",
+   "slug": "more-topics/outbox"
+  },
+  {
    "label": "Rate limiting",
    "slug": "more-topics/rate-limiting"
   },
@@ -234,6 +238,12 @@
   {
    "label": "Idempotency",
    "page": "more-topics/idempotency",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Outbox",
+   "page": "more-topics/outbox",
    "id": "",
    "items": []
   },

@@ -85,7 +85,7 @@ You have to decide which of these is less bad:
 | **At least once** | No event is lost, but some can be handled twice | The usual choice |
 | **Exactly once** | Every event counts one time | It's possible in some cases, but it needs more work and some speed |
 
-Most systems choose *at least once* and make sure that handling an event twice does no harm. The email service could, for example, remember the IDs of the orders it has already written to. This idea is called idempotency, and we explain it in [Idempotency](/system-design-interactive/more-topics/idempotency/).
+Most systems choose *at least once* and make sure that handling an event twice does no harm. The email service could, for example, remember the IDs of the orders it has already written to. This idea is called idempotency, and we explain it in [Idempotency](/system-design-interactive/more-topics/idempotency/). The sender has a similar problem, because it must save an order and send its event together. [Outbox](/system-design-interactive/more-topics/outbox/) shows how to do that.
 
 ## Disadvantage(s): event streaming
 

@@ -59,7 +59,7 @@ public class Main {
 }
 `}},
 'design-web-crawler':{kind:'draw',title:'Web crawler',ask:'Design a web crawler.',
- want:['You only get this one sentence, as in a real interview. Ask the questions below before you draw.'],
+ want:['You only get this one sentence, as in a real interview. Ask the questions below before you draw.','The <b>Library</b> beside the whiteboard has ready-made shapes, such as servers, databases and queues. Drag one onto the board.'],
  questions:[['What should the system do?','The service crawls a list of urls. A user inputs a search term and sees a list of relevant pages with titles and snippets.'],['How many links do we crawl?','1 billion links. Each one is refreshed about once per week, so 4 billion links are crawled each month.'],['How big is a page?','500 KB on average.'],['How many searches are there?','100 billion searches per month.'],['Do users have to log in?','No, support only anonymous users.'],['What can I leave out?','Search analytics, personalized search results and page rank.']],
  steps:[[0,8,'Ask questions, and calculate the rough numbers.'],[8,20,'Draw the main parts and the arrows between them.'],[20,35,'Go deeper into one or two parts.'],[35,40,'Find the weak points, and make the design bigger.'],[40,45,'Sum up your design, and ask your own questions.']],
  followups:['How do you avoid reading the same page twice?','Two pages link to each other. How do you avoid an endless loop?','How do you decide when to read a page again?','Searches become slow. What do you change first?']}

@@ -1,0 +1,52 @@
+---
+// A practice interview: the task and a timer on the left, and a Java editor or a whiteboard on the right
+import {problems} from '../../practice/problems.mjs';
+import '../../practice/practice.css';
+export const getStaticPaths=()=>Object.entries(problems).map(([slug,p])=>({params:{slug},props:{p}}));
+const {slug}=Astro.params,{p}=Astro.props as any;
+const base=import.meta.env.BASE_URL.replace(/\/?$/,'/'),code=p.kind==='code';
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>{`Practise: ${p.title} | The System Design Primer`}</title>
+<meta name="description" content={`Practise "${p.title}" like a real interview, with a ${code?'Java editor':'whiteboard'} and a 45-minute timer.`}>
+<link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<script is:inline>let t;try{t=localStorage.getItem('starlight-theme')}catch{}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body data-kind={p.kind} data-slug={slug} data-base={base}>
+<header>
+  <a class="back" href={`${base}${slug}/`}>Back to the solution</a>
+  <h1>{`Practise: ${p.title}`}</h1>
+  <div class="timer"><span id="clock" role="timer">45:00</span><button id="start" type="button">Start</button><button id="again" type="button">Reset</button></div>
+</header>
+<main>
+<section class="task" aria-label="The task">
+  <h2>The interviewer says</h2>
+  <blockquote set:html={p.ask} />
+  <ul>{p.want.map((w:string)=><li set:html={w} />)}</ul>
+  <h2>Questions you could ask</h2>
+  <p>Think of your own questions first. Then open one to see the answer.</p>
+  {p.questions.map(([q,a]:string[])=><details><summary>{q}</summary><p>{a}</p></details>)}
+  <h2>How to use 45 minutes</h2>
+  <ol class="steps">{p.steps.map(([a,b,t]:any)=><li data-from={a} data-to={b}><b>{`${a} to ${b}`}</b><span>{t}</span></li>)}</ol>
+  <h2>What they may ask next</h2>
+  <ul>{p.followups.map((w:string)=><li set:html={w} />)}</ul>
+</section>
+{code?
+<section class="work code" aria-label="Java editor">
+  <div class="bar"><div class="files">{Object.keys(p.files).map((f,i)=><button type="button" data-file={f} aria-pressed={String(!i)}>{f}</button>)}</div><button id="reset" type="button">Start over</button><button id="run" type="button" class="main">Run the tests</button></div>
+  <div id="editor"></div>
+  <div class="out"><h2>Output</h2><pre id="output" role="status" tabindex="0">Write your code in LruCache.java, and then run the tests. Your code stays in this browser.</pre></div>
+</section>:
+<section class="work draw" aria-label="Whiteboard"><div id="board"><p>Loading the whiteboard…</p></div></section>}
+</main>
+{code&&<script type="application/json" id="files" set:html={JSON.stringify(p.files).replace(/</g,'\\u003c')} />}
+<script>
+import '../../practice/timer';
+if(document.body.dataset.kind==='code')import('../../practice/code');else import('../../practice/board');
+</script>
+</body>
+</html>

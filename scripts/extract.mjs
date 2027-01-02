@@ -57,6 +57,7 @@ const buttons=notes.flatMap(n=>n.beside.split(' ').map(b=>{const[url,at]=b.split
 const beside=(x,slug)=>{for(const b of buttons)if(!solved.some(s=>s.slug===b.n.parent&&s.parent!==slug))x=x.replaceAll(`](${b.url})`,m=>{b.used++;return`${m} <a class="extra" href="${BASE}/${b.n.slug}/${b.at}" aria-label="${b.n.button??'Read our notes'}: ${b.n.title.replace(/: notes$/,'')}">${b.n.button??'Read our notes'}</a>`});return x};
 // Sentences of the original that our More topics explain further: [page, end of the sentence, topics]
 const FURTHER=[
+  ['appendix','(http://highscalability.com/blog/2015/9/14/how-uber-scales-their-real-time-market-platform.html)','location'],
   ['design-pastebin','logs to generate hit counts.','mapreduce'],
   ['design-sales-rank',"We'll use a multi-step **MapReduce**:",'mapreduce'],
   ['under-development','* Distributed computing with MapReduce','mapreduce'],
@@ -88,7 +89,8 @@ const FURTHER=[
 ];
 const further=(x,slug)=>FURTHER.filter(f=>f[0]===slug).reduce((x,[,end,...to])=>{
   if(x.split(end).length!==2)throw new Error(`${slug}: expected this sentence once: ${end}`);
-  return x.replace(end,()=>end+to.map(t=>` <a class="extra" href="${BASE}/more-topics/${t}/">Read more: ${readFileSync(`more/${t}.md`,'utf8').match(/^title: (.+)$/m)[1]}</a>`).join(''))},x);
+  const gap=x.includes(end+'<br/>')?'':' '; // no extra space inside a table cell
+  return x.replace(end,()=>end+to.map(t=>`${gap}<a class="extra" href="${BASE}/more-topics/${t}/">Read more: ${readFileSync(`more/${t}.md`,'utf8').match(/^title: (.+)$/m)[1]}</a>`).join(''))},x);
 const path=(to,from)=>from==='index'?(to==='index'?'./':`${to}/`):to==='index'?'../':`../${to}/`;
 const missing=new Set();
 const anchor=(id,from)=>{
@@ -135,7 +137,7 @@ for(const n of notes){
   writeFileSync(`src/content/docs/${n.slug}.md`,`---\ntitle: ${JSON.stringify(n.title)}\nprev: ${link(n.parent)}\nnext: ${link(n.next)}\n---\n${body}`);
 }
 // More topics the original doesn't cover (more/*.md): each page explains one idea in our words and links to the official documents
-const MORE=['event-streaming','handling-failures','idempotency','outbox','rate-limiting','live-updates','unique-ids','monitoring','agreement-between-servers','cache-eviction-policy','cache-stampede','old-values-in-the-cache','splitting-a-database','changing-a-live-database','job-scheduler','background-job-queue','distributed-counter','storing-millions-of-orders','search','mapreduce'];
+const MORE=['event-streaming','handling-failures','idempotency','outbox','rate-limiting','live-updates','unique-ids','monitoring','agreement-between-servers','cache-eviction-policy','cache-stampede','old-values-in-the-cache','splitting-a-database','changing-a-live-database','job-scheduler','background-job-queue','distributed-counter','storing-millions-of-orders','search','mapreduce','location'];
 const more=MORE.map(f=>{
   const [,title,raw]=readFileSync(`more/${f}.md`,'utf8').match(/^---\ntitle: (.+)\n---\n([\s\S]*)$/),slug=`more-topics/${f}`;
   const body=raw.trim().replace(/\]\(guide:([\w-]+)\)/g,(m,id)=>`](${full(id)})`)

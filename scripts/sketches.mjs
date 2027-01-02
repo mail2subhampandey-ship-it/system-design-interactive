@@ -275,6 +275,15 @@ export const ours={
  boxes:[['p','Program',66,106,100,50,'app',null,1,17],['a','A: town 1',262,34,112,46,'new',null,1,17],['b','B: town 2',262,106,112,46,'gone',null,1,17],['c','C: town 3',262,178,112,46,'new',null,1,17],['d','A: town 2',420,106,104,46,'new',null,1,17]],
  edges:[P('M92 78C120 50 160 36 201 34','blue'),P('M119 106H201','blue'),P('M92 134C120 162 160 176 201 178','blue'),P('M321 34C370 36 404 54 418 78','green')],notes:[],
  legend:[['app','Gives out the pieces'],['new','Counted'],['gone','Broken: its work is lost'],['-blue','First try'],['-green','A also takes town 2']]},
+// Location
+'location-squares':{w:480,h:212,about:'The map is divided into squares. Priya stands in one of them. The app looks at the taxis in her square and in the eight squares around it. Squares further away are not checked.',
+ boxes:[['q7240','2 taxis',72,40,104,62,'net',null,1,17],['q18040','0 taxis',180,40,104,62,'net',null,1,17],['q28840','1 taxi',288,40,104,62,'net',null,1,17],['q40840','4 taxis',408,40,104,62,'app',null,1,17],['q72106','1 taxi',72,106,104,62,'net',null,1,17],['q180106','Priya|1 taxi',180,106,104,62,'new',null,1,17],['q288106','3 taxis',288,106,104,62,'net',null,1,17],['q408106','2 taxis',408,106,104,62,'app',null,1,17],['q72172','0 taxis',72,172,104,62,'net',null,1,17],['q180172','2 taxis',180,172,104,62,'net',null,1,17],['q288172','1 taxi',288,172,104,62,'net',null,1,17],['q408172','5 taxis',408,172,104,62,'app',null,1,17]],
+ edges:[],notes:[],
+ legend:[['new','Priya’s square'],['net','The 8 squares around: also checked'],['app','Further away: not checked']]},
+'location-river':{w:480,h:212,about:'Taxi A is 300 metres from Priya in a straight line, but a river is between them, and it has to drive 3 kilometres over a bridge. Taxi B is 800 metres away in the same street.',
+ boxes:[['p','Priya',66,74,84,46,'user',null,1,17],['b','Taxi B',66,178,84,46,'new',null,1,17],['r','River',240,142,72,120,'net',null,1,17],['g','Bridge',240,34,92,42,'app',null,1,17],['a','Taxi A',412,110,84,46,'gone',null,1,17]],
+ edges:[P('M66 152V101','green'),P('M412 84C404 52 350 34 290 34','red'),P('M191 34C150 34 124 42 108 54','red')],notes:[['0.8 km',78,128],['3 km',404,36]],
+ legend:[['user','Waits for a taxi'],['gone','300 m away in a straight line'],['new','800 m away, same street'],['net','No way across here'],['app','The only way over the river'],['-red','A has to drive 3 km'],['-green','B has to drive 0.8 km']]},
 // Rate limiting
 'rate-place':{w:480,h:212,about:'A normal user and a broken script both send requests to the rate limiter. The requests of the normal user go on to the servers. The script is over its limit, so the limiter sends its requests back with the answer 429, and they never reach the servers.',
  boxes:[['u','Normal|user',56,52,94,58,'user',null,1,17],['x','Broken|script',56,160,94,58,'gone',null,1,17],['l','Rate|limiter',256,106,104,66,'net',null,1,17],['s','Servers',422,106,98,54,'app',null,1,17]],

@@ -260,6 +260,10 @@
   {
    "label": "MapReduce",
    "slug": "more-topics/mapreduce"
+  },
+  {
+   "label": "Location",
+   "slug": "more-topics/location"
   }
  ],
  "more": [
@@ -380,6 +384,12 @@
   {
    "label": "MapReduce",
    "page": "more-topics/mapreduce",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Location",
+   "page": "more-topics/location",
    "id": "",
    "items": []
   }

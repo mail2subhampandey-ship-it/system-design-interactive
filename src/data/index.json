@@ -264,6 +264,10 @@
   {
    "label": "Location",
    "slug": "more-topics/location"
+  },
+  {
+   "label": "Releasing a change safely",
+   "slug": "more-topics/canary-release"
   }
  ],
  "more": [
@@ -390,6 +394,12 @@
   {
    "label": "Location",
    "page": "more-topics/location",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Releasing a change safely",
+   "page": "more-topics/canary-release",
    "id": "",
    "items": []
   }

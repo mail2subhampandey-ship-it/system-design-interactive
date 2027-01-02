@@ -25,7 +25,7 @@ Systems such as [Consul](https://www.consul.io/docs/index.html), [Etcd](https://
 ### Disadvantage(s): application layer
 
 * Adding an application layer with loosely coupled services requires a different approach from an architectural, operations, and process viewpoint (vs a monolithic system).
-* Microservices can add complexity in terms of deployments and operations.
+* Microservices can add complexity in terms of deployments and operations. <a class="extra" href="/system-design-interactive/more-topics/canary-release/">Read more: Releasing a change safely</a>
 
 ### Source(s) and further reading
 

@@ -17,6 +17,23 @@ const bars=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat();
 const playing=(id,t,i,y,k)=>[id,t,60+90*i,y,70,54,k,null,1,20];
 const places=(id,y,kinds,texts)=>[...kinds].map((k,i)=>[id+i,texts?texts[i]:String(i+1),38+(kinds.length>6?57.5:80)*i,y,kinds.length>6?50:72,46,{t:'db2',f:'cache',n:'new',u:'user'}[k],null,1,texts?15:17]);
 export const ours={
+// Live updates
+'live-polling':{w:480,h:236,about:'Ben asks the server three times, with 10 seconds between the questions. Twice the server answers that nothing is new. The third time it answers with the message.',
+ boxes:[['b','Ben’s|phone',56,118,92,216,'net',null,1,17],['s','Server',424,118,92,216,'app',null,1,17]],
+ edges:[P('M104 28H374','blue'),P('M376 50H106','red',2),P('M104 104H374','blue'),P('M376 126H106','red',2),P('M104 180H374','blue'),P('M376 202H106','green')],notes:[['10 seconds later',180,77],['10 seconds later',180,153]],
+ legend:[['net','The browser'],['app','The server'],['-blue','“Is there anything new?”'],['-red.2','“No”, a wasted question'],['-green','“Yes”, with the message']]},
+'live-long-polling':{w:480,h:212,about:'Ben asks the server once. The server keeps the request open until a message arrives and then answers with it. Ben immediately asks again.',
+ boxes:[['b','Ben’s|phone',56,106,92,192,'net',null,1,17],['s','Server',424,106,92,192,'app',null,1,17]],
+ edges:[P('M104 34H374','blue'),P('M376 122H106','green'),P('M104 152H374','blue')],notes:[['The server waits until',160,66],['there is a message',160,88],['It waits again',160,182]],
+ legend:[['net','The browser'],['app','The server'],['-blue','“Is there anything new?”'],['-green','The answer, with the message']]},
+'live-open':{w:480,h:220,about:'With Server-Sent Events, updates only go from the server to the browser. With a WebSocket, messages go in both directions through the same connection.',
+ boxes:[['b1','Browser',62,62,104,46,'net',null,1,17],['s1','Server',418,62,104,46,'app',null,1,17],['b2','Browser',62,174,104,46,'net',null,1,17],['s2','Server',418,174,104,46,'app',null,1,17]],
+ edges:[P('M364 62H116','green'),P('M116 174H364','blue',4)],notes:[['Server-Sent Events: like a radio',12,18],['WebSocket: like a phone call',12,130]],
+ legend:[['net','The browser'],['app','The server'],['-green','Only the server sends'],['-blue.4','Both sides send']]},
+'live-servers':{w:480,h:220,about:'Anna sends a message to Server 1. Server 1 puts it into the shared channel. Server 2 reads it from the channel and sends it to Ben.',
+ boxes:[['a','Anna',54,48,84,46,'net',null,1,17],['s1','Server 1',222,48,104,46,'app',null,1,17],['c','Shared|channel',414,110,104,60,'cache',null,1,17],['s2','Server 2',222,172,104,46,'app',null,1,17],['b','Ben',54,172,84,46,'net',null,1,17]],
+ edges:[P('M98 48H168','blue'),P('M276 48C350 48 400 52 408 76','blue'),P('M408 142C400 168 350 172 278 172','green'),P('M168 172H98','green')],notes:[['1',128,22],['2',334,22],['3',334,186],['4',128,186]],
+ legend:[['net','The phones'],['app','The chat servers'],['cache','Every server listens to it'],['-blue','Anna’s message goes in'],['-green','It goes out to Ben']]},
 // Event streaming
 'stream-basic':{w:480,h:216,about:'The order service writes a new event, number 5, at the end of the stream. The stream still holds the events 1 to 4. The kitchen, the emails and the reports each read the stream by themselves.',
  boxes:[['p','Order|service',56,112,92,58,'app',null,1,17],['e1','1',152,112,34,40,'cache',null,1,17],['e2','2',190,112,34,40,'cache',null,1,17],['e3','3',228,112,34,40,'cache',null,1,17],['e4','4',266,112,34,40,'cache',null,1,17],['e5','5',304,112,34,40,'new',null,1,17],['k','Kitchen',424,46,100,44,'net',null,1,17],['m','Emails',424,112,100,44,'net',null,1,17],['r','Reports',424,178,100,44,'net',null,1,17]],

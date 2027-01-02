@@ -236,6 +236,12 @@
      "page": "how-to-approach-a-system-design-interview-question/architecture-interview-video",
      "id": "",
      "items": []
+    },
+    {
+     "label": "Envelope calculation notes",
+     "page": "how-to-approach-a-system-design-interview-question/envelope-calculations",
+     "id": "",
+     "items": []
     }
    ]
   },
@@ -617,7 +623,14 @@
        "label": "Sharding",
        "page": "database",
        "id": "sharding",
-       "items": []
+       "items": [
+        {
+         "label": "Consistent hashing notes",
+         "page": "database/consistent-hashing",
+         "id": "",
+         "items": []
+        }
+       ]
       },
       {
        "label": "Denormalization",

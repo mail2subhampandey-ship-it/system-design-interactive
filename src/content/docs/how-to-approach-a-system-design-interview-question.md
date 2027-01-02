@@ -56,7 +56,7 @@ Discuss potential solutions and trade-offs.  Everything is a trade-off.  Address
 
 You might be asked to do some estimates by hand.  Refer to the [Appendix](../appendix/) for the following resources:
 
-* [Use back of the envelope calculations](http://highscalability.com/blog/2011/1/26/google-pro-tip-use-back-of-the-envelope-calculations-to-choo.html)
+* [Use back of the envelope calculations](http://highscalability.com/blog/2011/1/26/google-pro-tip-use-back-of-the-envelope-calculations-to-choo.html) <a class="extra" href="/system-design-interactive/how-to-approach-a-system-design-interview-question/envelope-calculations/" aria-label="Read our notes: Back-of-the-envelope calculations">Read our notes</a>
 * [Powers of two table](../appendix/#powers-of-two-table)
 * [Latency numbers every programmer should know](../appendix/#latency-numbers-every-programmer-should-know)
 

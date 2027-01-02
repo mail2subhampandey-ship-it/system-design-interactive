@@ -159,6 +159,16 @@ const diagrams={
 };
 // Diagrams for our own notes pages
 const ours={
+'numbers-cost':{w:480,h:290,max:600,about:'A chart of cost against amount of work. Bad: cost rises faster and faster. Fine: cost rises in a straight line. Good: cost rises more and more slowly.',groups:[],boxes:[],
+ edges:[['-','-','M50 250V20'],['-','-','M50 250H460'],['-','-','M50 250C160 240 220 190 245 40',3],['-','-','M50 250L360 75',3],['-','-','M50 250C130 190 230 165 380 158',3]],notes:[['Cost',4,36],['Amount of work',330,270],['Bad',252,34],['Fine',368,62],['Good',388,148]]},
+'numbers-overload':{w:480,h:270,max:600,about:'A chart of finished work against incoming work. With limits, finished work rises and then stays level at the maximum. With no limits, it rises and then falls quickly.',groups:[],boxes:[],
+ edges:[['-','-','M50 230V20'],['-','-','M50 230H460'],['-','-','M50 230L200 80C215 66 230 64 250 64H330',3],['-','-','M200 80C235 48 255 70 275 130S300 215 330 222',1]],notes:[['Work finished',62,12],['Work arriving',350,250],['With limits:|stays level',340,48],['No limits:|collapses',340,180]]},
+'numbers-pressure':{w:480,h:430,max:600,about:'Users send work to a gateway, then queue 1, then a service, then queue 2, then slow storage. Because storage is slow, queue 2 fills, the service stops, queue 1 fills, and the gateway tells users it is busy.',groups:[],
+ boxes:[['u','Users',80,44,120,50,'user'],['g','Gateway',285,44,130,54,'app'],['q','Queue 1|(full)',285,160,130,64,'cache'],['s','Service|(waiting)',285,276,130,64,'app'],['r','Queue 2|(full)',80,276,130,64,'cache'],['d','Storage|(slow)',80,386,130,76,'db']],
+ edges:[['u','g','M143 34H217'],['g','u','M217 56H143',2],['g','q','M275 74V125'],['q','g','M300 125V74',2],['q','s','M275 195V241'],['s','q','M300 241V195',2],['s','r','M217 266H148'],['r','s','M148 288H217',2],['r','d',['v']]],notes:[['"Busy"',156,66],['Work',218,92],['Stop',312,92],['Work',218,210],['Stop',312,210]]},
+'numbers-cqrs':{w:480,h:310,max:600,about:'Writers send changes to the main model. It sends events to three read copies. Readers ask the read copies.',groups:[],
+ boxes:[['w','Writers',75,40,120,50,'user'],['m','Main model',320,40,160,54,'app'],['a','Read copy 1',80,165,136,54,'cache'],['b','Read copy 2',240,165,136,54,'cache'],['c','Read copy 3',400,165,136,54,'cache'],['r','Readers',240,275,120,50,'user']],
+ edges:[['w','m','M138 40H237'],['m','a',['v',-25],2],['m','b',['v'],2],['m','c',['v',25],2],['r','a','M178 275C110 270 82 240 80 195'],['r','b','M240 248V195'],['r','c','M302 275C370 270 398 240 400 195']],notes:[['Changes',154,12],['Events',384,76]]},
 'nosql-whole':{w:480,h:330,max:600,about:'In a relational database, one order is split into three tables: customers, orders and order items. In an aggregate database, the order is saved whole as one document.',groups:[],
  boxes:[['a','Order',75,120,120,56,'user'],['b','Customers',365,58,190,44,'db2'],['c','Orders',365,120,190,44,'db2'],['d','Order items',365,182,190,44,'db2'],['e','Order',75,285,120,56,'user'],['f','One document',365,285,190,56,'app']],
  edges:[['a','b','M138 110C190 105 200 60 267 58'],['a','c','M138 120H267'],['a','d','M138 130C190 135 200 180 267 182'],['e','f','M138 285H267']],notes:[['Relational: cut into tables',10,20],['Aggregate: saved whole',10,224]]},

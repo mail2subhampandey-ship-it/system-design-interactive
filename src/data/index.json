@@ -764,6 +764,12 @@
    "id": "",
    "items": [
     {
+     "label": "Numbers game talk notes",
+     "page": "asynchronism/numbers-game",
+     "id": "",
+     "items": []
+    },
+    {
      "label": "Message queues",
      "page": "asynchronism",
      "id": "message-queues",

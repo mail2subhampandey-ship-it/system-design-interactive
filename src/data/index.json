@@ -396,6 +396,12 @@
    "id": "",
    "items": [
     {
+     "label": "CAP video notes",
+     "page": "availability-vs-consistency/cap-theorem-video",
+     "id": "",
+     "items": []
+    },
+    {
      "label": "CAP theorem",
      "page": "availability-vs-consistency",
      "id": "cap-theorem",
@@ -421,6 +427,12 @@
    "page": "consistency-patterns",
    "id": "",
    "items": [
+    {
+     "label": "Data center talk notes",
+     "page": "consistency-patterns/transactions-across-data-centers",
+     "id": "",
+     "items": []
+    },
     {
      "label": "Weak consistency",
      "page": "consistency-patterns",
@@ -470,7 +482,14 @@
    "label": "Domain name system",
    "page": "domain-name-system",
    "id": "",
-   "items": []
+   "items": [
+    {
+     "label": "DNS architecture notes",
+     "page": "domain-name-system/dns-architecture",
+     "id": "",
+     "items": []
+    }
+   ]
   },
   {
    "label": "Content delivery network",
@@ -565,6 +584,12 @@
    "page": "database",
    "id": "",
    "items": [
+    {
+     "label": "10 million users talk notes",
+     "page": "database/scaling-to-10-million-users",
+     "id": "",
+     "items": []
+    },
     {
      "label": "Relational database management system (RDBMS)",
      "page": "database",

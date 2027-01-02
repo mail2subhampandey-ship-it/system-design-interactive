@@ -92,10 +92,12 @@ for(const n of notes){
   mkdirSync(`src/content/docs/${n.parent}`,{recursive:true});
   writeFileSync(`src/content/docs/${n.slug}.md`,`---\ntitle: ${JSON.stringify(n.title)}\nprev: ${link(n.parent)}\nnext: ${link(n.next)}\n---\n${body}`);
 }
+// Notes sit under their section in the menu, or under the whole topic when the index doesn't list that section
+const indexed=new Set([...JSON.stringify(pages.find(p=>p.slug===INDEX).body.find(t=>t.type==='list')).matchAll(/"href":"#([^"]+)"/g)].map(m=>m[1]));
 const tree=l=>l.items.map(i=>{
   const a=i.tokens.find(x=>x.type==='text').tokens.find(x=>x.type==='link'),sub=i.tokens.find(x=>x.type==='list'),w=where[a.href.slice(1)];
   if(!w)throw new Error('Index entry with no section: '+a.href);
-  return{label:a.text,...w,items:[...notes.filter(n=>n.deep?n.parent===w.page&&!w.id:n.under===a.href.slice(1)).map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),...(sub?tree(sub):[])]};
+  return{label:a.text,...w,items:[...notes.filter(n=>indexed.has(n.under)?n.under===a.href.slice(1):n.parent===w.page&&!w.id).map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),...(sub?tree(sub):[])]};
 });
 const at=pages.findIndex(p=>p.slug===INDEX),topics=tree(pages[at].body.find(t=>t.type==='list')),inIndex=new Set(topics.map(t=>t.page));
 writeFileSync('src/data/deep.json',JSON.stringify(Object.fromEntries(notes.filter(n=>n.deep).map(({slug,title,author,source,license,licenseUrl,changes})=>[slug,{title,author,source,license,licenseUrl,changes}])),null,1));
@@ -105,4 +107,6 @@ writeFileSync('src/data/index.json',JSON.stringify({
   guide:pages.filter(p=>!p.solution&&!inIndex.has(p.slug)).map(p=>({label:p.title,page:p.slug,id:'',items:[...notes.filter(n=>n.parent===p.slug).map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),...solved.filter(s=>s.parent===p.slug).map(s=>({label:s.title,page:s.slug,id:'',items:[]}))]})),
   items:topics
 },null,1)+'\n');
+const menu=readFileSync('src/data/index.json','utf8');
+for(const n of notes)if(menu.split(`"page": "${n.slug}"`).length!==2)throw new Error('Notes should be in the menu exactly once: '+n.slug);
 console.log(`${pages.length} pages. Anchors the original links to but does not define: ${[...missing].join(', ')||'none'}`);

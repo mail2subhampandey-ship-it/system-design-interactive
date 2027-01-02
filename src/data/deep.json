@@ -5,5 +5,14 @@
   "source": "https://github.com/shieldfy/API-Security-Checklist",
   "license": "MIT License",
   "licenseUrl": "https://github.com/shieldfy/API-Security-Checklist/blob/master/LICENSE"
+ },
+ "more-topics/event-streaming": {
+  "title": "Introduction",
+  "author": "Apache Kafka",
+  "source": "https://github.com/apache/kafka/blob/trunk/docs/getting-started/introduction.md",
+  "license": "Apache License 2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Text unchanged; the picture is redrawn with the same content. The \"Read more\" list is ours.",
+  "more": true
  }
 }

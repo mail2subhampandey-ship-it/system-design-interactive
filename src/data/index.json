@@ -180,6 +180,18 @@
   {
    "label": "License",
    "slug": "license"
+  },
+  {
+   "label": "Event streaming",
+   "slug": "more-topics/event-streaming"
+  }
+ ],
+ "more": [
+  {
+   "label": "Event streaming",
+   "page": "more-topics/event-streaming",
+   "id": "",
+   "items": []
   }
  ],
  "guide": [

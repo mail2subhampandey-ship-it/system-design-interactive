@@ -100,6 +100,19 @@ for(const n of notes){
   mkdirSync(`src/content/docs/${n.parent}`,{recursive:true});
   writeFileSync(`src/content/docs/${n.slug}.md`,`---\ntitle: ${JSON.stringify(n.title)}\nprev: ${link(n.parent)}\nnext: ${link(n.next)}\n---\n${body}`);
 }
+// More topics the original doesn't cover (more/*.md): each page is copied word for word from an openly licensed source.
+// The file keeps the source's text untouched; only its license comment, its links and its picture are adapted here.
+const MORE=['event-streaming'];
+const more=MORE.map(f=>{
+  const [,head,raw]=readFileSync(`more/${f}.md`,'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/),n={read:[]};
+  for(const l of head.split('\n')){const i=l.indexOf(': '),k=l.slice(0,i),v=l.slice(i+2);if(k==='read')n.read.push(v.split(' | '));else n[k]=v}
+  let body=raw.replace(/<!--[\s\S]*?-->/,'').trim();
+  if(n.figure){const[img,name]=n.figure.split(' ');if(!body.includes(`![](${img}) `))throw new Error('No such picture in '+f);body=body.replace(`![](${img}) `,()=>readFileSync(`more/figures/${name}.html`,'utf8').trim()+'\n\n')}
+  body=body.replace(/\]\(\/(?!\/)/g,`](${n.site}/`);
+  const slug=`more-topics/${f}`;mkdirSync('src/content/docs/more-topics',{recursive:true});
+  writeFileSync(`src/content/docs/${slug}.md`,`---\ntitle: ${JSON.stringify(n.title)}\n---\n\n<p class="source">Copied word for word from <a href="${n.source}">${n.original}</a> in the official ${n.author} documentation. © ${n.owner}, <a href="${n.licenseUrl}">${n.license}</a>.</p>\n\n${body}\n\n<section class="read-more">\n\n## Read more\n\nThese articles are free to read, and you don't need to log in.\n\n${n.read.map(([u,t,a])=>`- [${t}](${u}) by ${a}`).join('\n')}\n\n</section>\n`);
+  return{...n,slug,changes:'Text unchanged; the picture is redrawn with the same content. The "Read more" list is ours.'};
+});
 // Notes sit under their section in the menu, or under the whole topic when the index doesn't list that section
 const indexed=new Set([...JSON.stringify(pages.find(p=>p.slug===INDEX).body.find(t=>t.type==='list')).matchAll(/"href":"#([^"]+)"/g)].map(m=>m[1]));
 const tree=l=>l.items.map(i=>{
@@ -108,13 +121,14 @@ const tree=l=>l.items.map(i=>{
   return{label:a.text,...w,items:[...notes.filter(n=>indexed.has(n.under)?n.under===a.href.slice(1):n.parent===w.page&&!w.id).map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),...(sub?tree(sub):[])]};
 });
 const at=pages.findIndex(p=>p.slug===INDEX),topics=tree(pages[at].body.find(t=>t.type==='list')),inIndex=new Set(topics.map(t=>t.page));
-writeFileSync('src/data/deep.json',JSON.stringify(Object.fromEntries(notes.filter(n=>n.deep).map(({slug,title,author,source,license,licenseUrl,changes})=>[slug,{title,author,source,license,licenseUrl,changes}])),null,1));
+writeFileSync('src/data/deep.json',JSON.stringify(Object.fromEntries([...notes.filter(n=>n.deep),...more.map(n=>({...n,title:n.original,more:true}))].map(({slug,title,author,source,license,licenseUrl,changes,more})=>[slug,{title,author,source,license,licenseUrl,changes,more}])),null,1));
 writeFileSync('src/data/java.json',JSON.stringify(javaPages));
 // Short exercises that have a full explanation link to it from the top of the page
 writeFileSync('src/data/explained.json',JSON.stringify(Object.fromEntries(notes.filter(n=>n.parent===n.under&&solved.some(s=>s.slug===n.parent)).map(n=>[n.parent,{href:`${BASE}/${n.slug}/`,label:n.button}]))));
 writeFileSync('src/data/index.json',JSON.stringify({
   title:pages[at].title,
-  order:pages.map(p=>({label:p.title,slug:p.slug})),
+  order:[...pages,...more].map(p=>({label:p.title,slug:p.slug})),
+  more:more.map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),
   guide:pages.filter(p=>!p.solution&&!inIndex.has(p.slug)).map(p=>({label:p.title,page:p.slug,id:'',items:[...notes.filter(n=>n.parent===p.slug).map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),...solved.filter(s=>s.parent===p.slug).map(s=>({label:s.title,page:s.slug,id:'',items:notes.filter(n=>n.parent===s.slug).map(n=>({label:n.menu,page:n.slug,id:'',items:[]}))}))]})),
   items:topics
 },null,1)+'\n');

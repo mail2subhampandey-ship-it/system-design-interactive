@@ -34,6 +34,10 @@ h1,h2,h3,h4,h5{font-family:"Inter Tight",Inter,system-ui,sans-serif}
 .diagram a:is(:hover,:focus-visible) text{text-decoration:underline}.diagram a:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
 .diagram.active :is(.edge,.box):not(.on){opacity:.28}.diagram .edge.on{stroke:#e0523c;stroke-width:3}
 .sl-markdown-content a.extra{display:inline-block;margin-inline-start:.15rem;padding:.1rem .6rem;border-radius:6px;background:var(--menu-on);font-size:.875em;font-weight:600;line-height:1.6;text-decoration:none;white-space:nowrap}.sl-markdown-content a.extra:hover{text-decoration:underline}
+/* More topics: where the text comes from, and the events in the Kafka picture */
+.sl-markdown-content .source{padding:.7rem 1rem;border-radius:6px;background:var(--menu);font-size:.95rem}
+.read-more{margin-top:3rem;padding-top:.5rem;border-top:1px solid var(--sl-color-hairline)}
+.ev{stroke:var(--l);stroke-width:1.5}.ev.e0{fill:var(--app)}.ev.e11{fill:#a9d5e3}.ev.e12{fill:#2f9dba}.ev.e21{fill:#c3b6e6}.ev.e22{fill:#6a4fb5}.ev.e31{fill:#f9c9a0}.ev.e32{fill:#e0702a}.ev.e41{fill:#f6bcbc}.ev.e42{fill:#d9485a}
 /* Checklists */
 .sl-markdown-content li:has(>input[type=checkbox]){list-style:none}.sl-markdown-content ul:has(>li>input[type=checkbox]){padding-inline-start:.25rem}
 /* Java and Python tabs. Without JavaScript, both versions are shown */

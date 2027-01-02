@@ -57,6 +57,9 @@ const buttons=notes.flatMap(n=>n.beside.split(' ').map(b=>{const[url,at]=b.split
 const beside=(x,slug)=>{for(const b of buttons)if(!solved.some(s=>s.slug===b.n.parent&&s.parent!==slug))x=x.replaceAll(`](${b.url})`,m=>{b.used++;return`${m} <a class="extra" href="${BASE}/${b.n.slug}/${b.at}" aria-label="${b.n.button??'Read our notes'}: ${b.n.title.replace(/: notes$/,'')}">${b.n.button??'Read our notes'}</a>`});return x};
 // Sentences of the original that our More topics explain further: [page, end of the sentence, topics]
 const FURTHER=[
+  ['design-twitter','each server in the cluster to determine if there are any results for the query','search'],
+  ['design-web-crawler','will likely need to make heavy use sharding and federation.','search'],
+  ['under-development','* Scatter gather','search'],
   ['availability-patterns',"takes over the active's IP address and resumes service.",'agreement-between-servers'],
   ['availability-patterns','whether the components are in sequence or in parallel.','handling-failures'],
   ['reverse-proxy-web-server','limit number of connections per client','rate-limiting'],
@@ -129,7 +132,7 @@ for(const n of notes){
   writeFileSync(`src/content/docs/${n.slug}.md`,`---\ntitle: ${JSON.stringify(n.title)}\nprev: ${link(n.parent)}\nnext: ${link(n.next)}\n---\n${body}`);
 }
 // More topics the original doesn't cover (more/*.md): each page explains one idea in our words and links to the official documents
-const MORE=['event-streaming','handling-failures','idempotency','outbox','rate-limiting','live-updates','unique-ids','monitoring','agreement-between-servers','cache-eviction-policy','cache-stampede','old-values-in-the-cache','splitting-a-database','changing-a-live-database','job-scheduler','background-job-queue','distributed-counter','storing-millions-of-orders'];
+const MORE=['event-streaming','handling-failures','idempotency','outbox','rate-limiting','live-updates','unique-ids','monitoring','agreement-between-servers','cache-eviction-policy','cache-stampede','old-values-in-the-cache','splitting-a-database','changing-a-live-database','job-scheduler','background-job-queue','distributed-counter','storing-millions-of-orders','search'];
 const more=MORE.map(f=>{
   const [,title,raw]=readFileSync(`more/${f}.md`,'utf8').match(/^---\ntitle: (.+)\n---\n([\s\S]*)$/),slug=`more-topics/${f}`;
   const body=raw.trim().replace(/\]\(guide:([\w-]+)\)/g,(m,id)=>`](${full(id)})`)

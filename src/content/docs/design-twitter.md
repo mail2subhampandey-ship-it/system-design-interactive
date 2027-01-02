@@ -210,7 +210,7 @@ The REST API would be similar to the home timeline, except all tweets would come
         * Normalizes capitalization
         * Converts the query to use boolean operations
     * Queries the **Search Cluster** (ie [Lucene](https://lucene.apache.org/)) for the results:
-        * [Scatter gathers](../under-development/) each server in the cluster to determine if there are any results for the query
+        * [Scatter gathers](../under-development/) each server in the cluster to determine if there are any results for the query <a class="extra" href="/system-design-interactive/more-topics/search/">Read more: Search</a>
         * Merges, ranks, sorts, and returns the results
 
 REST API:

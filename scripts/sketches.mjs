@@ -257,6 +257,15 @@ export const ours={
  boxes:[['a','Order 297',74,54,112,36,'app',null,1,17],['b','Order 298',74,98,112,36,'app',null,1,17],['c','Order 299',74,142,112,36,'app',null,1,17],['d','Order 300',74,186,112,36,'new',null,1,17],['i','Order 300',268,186,112,36,'cache',null,1,17],['u','Maya’s app',416,186,108,44,'user',null,1,17]],
  edges:[P('M358 186H328','blue'),P('M208 186H134','green')],notes:[['The table',18,12],['The small index',212,144]],
  legend:[['app','Delivered: not in the small index'],['new','Still on the way'],['cache','The index has only open orders'],['user','“What is still open?”'],['-blue','Looks only here'],['-green','Shows the place in the table']]},
+// Search
+'search-index':{w:480,h:212,about:'The question “tomato soup” is divided into two words. The index has the list 1, 3, 4 for tomato and the list 1, 4 for soup. Recipes 1 and 4 are in both lists.',
+ boxes:[['q','“tomato soup”',76,106,130,48,'user',null,1,17],['a','tomato: 1, 3, 4',254,44,144,46,'cache',null,1,17],['b','soup: 1, 4',254,168,144,46,'cache',null,1,17],['r','1 and 4',424,106,84,48,'new',null,1,17]],
+ edges:[P('M104 77C124 56 146 46 174 44','blue'),P('M104 135C124 156 146 166 174 168','blue'),P('M331 44C372 46 398 58 412 76','green'),P('M331 168C372 166 398 154 412 136','green')],notes:[],
+ legend:[['user','Ben’s question'],['cache','The index: word and recipes'],['new','Recipes in both lists'],['-blue','Look up each word'],['-green','Keep what is in both']]},
+'search-scatter':{w:480,h:212,about:'The program sends the question to three computers at the same time. Each computer sends back its ten best recipes, and the program keeps the ten best of all.',
+ boxes:[['u','Ben',48,106,68,48,'user',null,1,17],['p','Program',188,106,100,48,'app',null,1,17],['a','Recipes A',410,34,110,44,'cache',null,1,17],['b','Recipes B',410,106,110,44,'cache',null,1,17],['c','Recipes C',410,178,110,44,'cache',null,1,17]],
+ edges:[P('M87 98H133','blue'),P('M133 114H87','green'),P('M196 77C220 42 290 24 350 26','blue'),P('M350 44C300 46 262 62 240 84','green'),P('M243 98H350','blue'),P('M350 114H243','green'),P('M240 128C262 150 300 166 350 168','blue'),P('M350 186C290 188 220 170 196 135','green')],notes:[],
+ legend:[['user','Asks one question'],['app','Keeps the 10 best of all'],['cache','Each has a part of the index'],['-blue','The question goes to all'],['-green','Each returns its 10 best']]},
 // Rate limiting
 'rate-place':{w:480,h:212,about:'A normal user and a broken script both send requests to the rate limiter. The requests of the normal user go on to the servers. The script is over its limit, so the limiter sends its requests back with the answer 429, and they never reach the servers.',
  boxes:[['u','Normal|user',56,52,94,58,'user',null,1,17],['x','Broken|script',56,160,94,58,'gone',null,1,17],['l','Rate|limiter',256,106,104,66,'net',null,1,17],['s','Servers',422,106,98,54,'app',null,1,17]],

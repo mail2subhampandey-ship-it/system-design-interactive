@@ -252,6 +252,10 @@
   {
    "label": "Storing millions of orders",
    "slug": "more-topics/storing-millions-of-orders"
+  },
+  {
+   "label": "Search",
+   "slug": "more-topics/search"
   }
  ],
  "more": [
@@ -360,6 +364,12 @@
   {
    "label": "Storing millions of orders",
    "page": "more-topics/storing-millions-of-orders",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Search",
+   "page": "more-topics/search",
    "id": "",
    "items": []
   }

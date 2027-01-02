@@ -55,16 +55,31 @@ const notes=['notes','deep'].flatMap(d=>readdirSync(d).sort().map(f=>[d,f])).map
 // The explanation of an exercise gets its button only in the list of exercises, not in the middle of other texts
 const buttons=notes.flatMap(n=>n.beside.split(' ').map(b=>{const[url,at]=b.split('#');return{url,n,at:at?'#'+at:'',used:0}}));
 const beside=(x,slug)=>{for(const b of buttons)if(!solved.some(s=>s.slug===b.n.parent&&s.parent!==slug))x=x.replaceAll(`](${b.url})`,m=>{b.used++;return`${m} <a class="extra" href="${BASE}/${b.n.slug}/${b.at}" aria-label="${b.n.button??'Read our notes'}: ${b.n.title.replace(/: notes$/,'')}">${b.n.button??'Read our notes'}</a>`});return x};
-// Sentences of the original that one of our More topics explains further: [page, end of the sentence, topic, button]
+// Sentences of the original that our More topics explain further: [page, end of the sentence, topics]
 const FURTHER=[
-  ['cache',"keep 'hot' data in RAM.",'cache-eviction-policy','Read more: Cache eviction policy'],
-  ['cache','which can cause a noticeable delay.','cache-stampede','Read more: Cache stampede'],
-  ['cache','or by using write-through.','old-values-in-the-cache','Read more: Old values in the cache'],
-  ['cache','complexity associated with when to update the cache.','old-values-in-the-cache','Read more: Old values in the cache'],
+  ['availability-patterns',"takes over the active's IP address and resumes service.",'agreement-between-servers'],
+  ['availability-patterns','whether the components are in sequence or in parallel.','handling-failures'],
+  ['reverse-proxy-web-server','limit number of connections per client','rate-limiting'],
+  ['database','logic is needed to promote a slave to a master.','agreement-between-servers'],
+  ['database','Like federation, there is no single central master serializing writes, allowing you to write in parallel with increased throughput.','splitting-a-database'],
+  ['database','to help track performance issues.','monitoring'],
+  ['database','Writes could also be slower since the index also needs to be updated.','changing-a-live-database'],
+  ['cache',"keep 'hot' data in RAM.",'cache-eviction-policy'],
+  ['cache','which can cause a noticeable delay.','cache-stampede'],
+  ['cache','or by using write-through.','old-values-in-the-cache'],
+  ['cache','complexity associated with when to update the cache.','old-values-in-the-cache'],
+  ['asynchronism','An application publishes a job to the queue, then notifies the user of job status','outbox'],
+  ['asynchronism','before your tweet is actually delivered to all of your followers.','event-streaming'],
+  ['asynchronism','the possibility of messages being delivered twice.','idempotency'],
+  ['asynchronism','run computationally-intensive jobs in the background.','job-scheduler'],
+  ['asynchronism','[exponential backoff](https://en.wikipedia.org/wiki/Exponential_backoff).','background-job-queue','handling-failures'],
+  ['communication','load balancing, caching, encryption, and compression.','live-updates'],
+  ['communication','*Can be called many times without different outcomes.','idempotency'],
+  ['design-pastebin','we could also take the MD5 hash of randomly-generated data','unique-ids'],
 ];
-const further=(x,slug)=>FURTHER.filter(f=>f[0]===slug).reduce((x,[,end,to,label])=>{
+const further=(x,slug)=>FURTHER.filter(f=>f[0]===slug).reduce((x,[,end,...to])=>{
   if(x.split(end).length!==2)throw new Error(`${slug}: expected this sentence once: ${end}`);
-  return x.replace(end,()=>`${end} <a class="extra" href="${BASE}/more-topics/${to}/">${label}</a>`)},x);
+  return x.replace(end,()=>end+to.map(t=>` <a class="extra" href="${BASE}/more-topics/${t}/">Read more: ${readFileSync(`more/${t}.md`,'utf8').match(/^title: (.+)$/m)[1]}</a>`).join(''))},x);
 const path=(to,from)=>from==='index'?(to==='index'?'./':`${to}/`):to==='index'?'../':`../${to}/`;
 const missing=new Set();
 const anchor=(id,from)=>{

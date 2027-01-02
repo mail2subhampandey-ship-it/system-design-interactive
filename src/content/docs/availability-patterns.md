@@ -8,7 +8,7 @@ There are two complementary patterns to support high availability: **fail-over**
 
 #### Active-passive
 
-With active-passive fail-over, heartbeats are sent between the active and the passive server on standby.  If the heartbeat is interrupted, the passive server takes over the active's IP address and resumes service.
+With active-passive fail-over, heartbeats are sent between the active and the passive server on standby.  If the heartbeat is interrupted, the passive server takes over the active's IP address and resumes service. <a class="extra" href="/system-design-interactive/more-topics/agreement-between-servers/">Read more: Agreement between servers</a>
 
 The length of downtime is determined by whether the passive server is already running in 'hot' standby or whether it needs to start up from 'cold' standby.  Only the active server handles traffic.
 
@@ -60,7 +60,7 @@ Availability is often quantified by uptime (or downtime) as a percentage of time
 
 #### Availability in parallel vs in sequence
 
-If a service consists of multiple components prone to failure, the service's overall availability depends on whether the components are in sequence or in parallel.
+If a service consists of multiple components prone to failure, the service's overall availability depends on whether the components are in sequence or in parallel. <a class="extra" href="/system-design-interactive/more-topics/handling-failures/">Read more: Handling failures</a>
 
 ###### In sequence
 

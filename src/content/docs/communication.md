@@ -10,7 +10,7 @@ title: "Communication"
 
 ### Hypertext transfer protocol (HTTP)
 
-HTTP is a method for encoding and transporting data between a client and a server.  It is a request/response protocol: clients issue requests and servers issue responses with relevant content and completion status info about the request.  HTTP is self-contained, allowing requests and responses to flow through many intermediate routers and servers that perform load balancing, caching, encryption, and compression.
+HTTP is a method for encoding and transporting data between a client and a server.  It is a request/response protocol: clients issue requests and servers issue responses with relevant content and completion status info about the request.  HTTP is self-contained, allowing requests and responses to flow through many intermediate routers and servers that perform load balancing, caching, encryption, and compression. <a class="extra" href="/system-design-interactive/more-topics/live-updates/">Read more: Live updates</a>
 
 A basic HTTP request consists of a verb (method) and a resource (endpoint).  Below are common HTTP verbs:
 
@@ -22,7 +22,7 @@ A basic HTTP request consists of a verb (method) and a resource (endpoint).  Bel
 | PATCH | Partially updates a resource | No | No | Yes if response contains freshness info |
 | DELETE | Deletes a resource | Yes | No | No |
 
-*Can be called many times without different outcomes.
+*Can be called many times without different outcomes. <a class="extra" href="/system-design-interactive/more-topics/idempotency/">Read more: Idempotency</a>
 
 HTTP is an application layer protocol relying on lower-level protocols such as **TCP** and **UDP**.
 

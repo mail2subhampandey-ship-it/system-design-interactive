@@ -33,7 +33,7 @@ The master serves reads and writes, replicating writes to one or more slaves, wh
 
 ##### Disadvantage(s): master-slave replication
 
-* Additional logic is needed to promote a slave to a master.
+* Additional logic is needed to promote a slave to a master. <a class="extra" href="/system-design-interactive/more-topics/agreement-between-servers/">Read more: Agreement between servers</a>
 * See [Disadvantage(s): replication](#disadvantages-replication) for points related to **both** master-slave and master-master.
 
 #### Master-master replication
@@ -97,7 +97,7 @@ Federation (or functional partitioning) splits up databases by function.  For ex
 
 Sharding distributes data across different databases such that each database can only manage a subset of the data.  Taking a users database as an example, as the number of users increases, more shards are added to the cluster.
 
-Similar to the advantages of [federation](#federation), sharding results in less read and write traffic, less replication, and more cache hits.  Index size is also reduced, which generally improves performance with faster queries.  If one shard goes down, the other shards are still operational, although you'll want to add some form of replication to avoid data loss.  Like federation, there is no single central master serializing writes, allowing you to write in parallel with increased throughput.
+Similar to the advantages of [federation](#federation), sharding results in less read and write traffic, less replication, and more cache hits.  Index size is also reduced, which generally improves performance with faster queries.  If one shard goes down, the other shards are still operational, although you'll want to add some form of replication to avoid data loss.  Like federation, there is no single central master serializing writes, allowing you to write in parallel with increased throughput. <a class="extra" href="/system-design-interactive/more-topics/splitting-a-database/">Read more: Splitting a big database</a>
 
 Common ways to shard a table of users is either through the user's last name initial or the user's geographic location.
 
@@ -140,7 +140,7 @@ SQL tuning is a broad topic and many [books](https://www.amazon.com/s/ref=nb_sb_
 It's important to **benchmark** and **profile** to simulate and uncover bottlenecks.
 
 * **Benchmark** - Simulate high-load situations with tools such as [ab](http://httpd.apache.org/docs/2.2/programs/ab.html).
-* **Profile** - Enable tools such as the [slow query log](http://dev.mysql.com/doc/refman/5.7/en/slow-query-log.html) to help track performance issues.
+* **Profile** - Enable tools such as the [slow query log](http://dev.mysql.com/doc/refman/5.7/en/slow-query-log.html) to help track performance issues. <a class="extra" href="/system-design-interactive/more-topics/monitoring/">Read more: Monitoring</a>
 
 Benchmarking and profiling might point you to the following optimizations.
 
@@ -161,7 +161,7 @@ Benchmarking and profiling might point you to the following optimizations.
 * Columns that you are querying (`SELECT`, `GROUP BY`, `ORDER BY`, `JOIN`) could be faster with indices.
 * Indices are usually represented as self-balancing [B-tree](https://en.wikipedia.org/wiki/B-tree) that keeps data sorted and allows searches, sequential access, insertions, and deletions in logarithmic time.
 * Placing an index can keep the data in memory, requiring more space.
-* Writes could also be slower since the index also needs to be updated.
+* Writes could also be slower since the index also needs to be updated. <a class="extra" href="/system-design-interactive/more-topics/changing-a-live-database/">Read more: Changing a live database</a>
 * When loading large amounts of data, it might be faster to disable indices, load the data, then rebuild the indices.
 
 ##### Avoid expensive joins

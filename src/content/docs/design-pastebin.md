@@ -125,7 +125,7 @@ To generate the unique url, we could:
 * Take the [**MD5**](https://en.wikipedia.org/wiki/MD5) hash of the user's ip_address + timestamp
     * MD5 is a widely used hashing function that produces a 128-bit hash value
     * MD5 is uniformly distributed
-    * Alternatively, we could also take the MD5 hash of randomly-generated data
+    * Alternatively, we could also take the MD5 hash of randomly-generated data <a class="extra" href="/system-design-interactive/more-topics/unique-ids/">Read more: Unique IDs</a>
 * [**Base 62**](https://www.kerstner.at/2012/07/shortening-strings-using-base-62-encoding/) encode the MD5 hash
     * Base 62 encodes to `[a-zA-Z0-9]` which works well for urls, eliminating the need for escaping special characters
     * There is only one hash result for the original input and Base 62 is deterministic (no randomness involved)

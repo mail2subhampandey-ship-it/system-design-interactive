@@ -104,9 +104,9 @@ for(const n of notes){
 // The others are copied word for word from an openly licensed source.
 // The file keeps the source's text untouched; only its license comment, its links and its picture are adapted here.
 // A long source ("split") becomes one page per chapter, in the same order, under the page it belongs to ("under").
-const MORE=['event-streaming','use-cases','quick-start','kafka-design','kafka-streams','write-a-streams-app','handling-failures','rate-limiting'];
+const MORE=['event-streaming','kafka-introduction','use-cases','quick-start','kafka-design','kafka-streams','write-a-streams-app','handling-failures','rate-limiting'];
 // Links to parts of the Kafka documentation that have their own page here
-const KAFKA=Object.entries({'/44/getting-started/introduction/':'','/intro':'','/documentation/#semantics':'message-delivery-semantics/','/documentation/#design':'motivation/','/documentation.html#compaction':'log-compaction/','/documentation/streams/':'kafka-streams/','/documentation/streams':'kafka-streams/','/44/streams/tutorial/':'write-a-streams-app/','/44/streams/tutorial':'write-a-streams-app/','/44/streams/':'kafka-streams/'});
+const KAFKA=Object.entries({'/44/getting-started/introduction/':'kafka-introduction/','/intro':'kafka-introduction/','/documentation/#semantics':'message-delivery-semantics/','/documentation/#design':'motivation/','/documentation.html#compaction':'log-compaction/','/documentation/streams/':'kafka-streams/','/documentation/streams':'kafka-streams/','/44/streams/tutorial/':'write-a-streams-app/','/44/streams/tutorial':'write-a-streams-app/','/44/streams/':'kafka-streams/'});
 // The Kafka website's own building blocks: a video gallery, a list of companies and language tabs (the first stays open)
 const blocks=(t,n)=>t.replace(/\{\{< carousel-item title="([^"]+)"[^>]*>\}\}\s*\{\{% youtube "([\w-]+)" %\}\}\s*\{\{< \/carousel-item >\}\}/g,'- [$1](https://www.youtube.com/watch?v=$2)').replace(/\{\{< \/?carousel >\}\}\n/g,'')
   .replace('{{< about/kstreams-users >}}',()=>`<div class="users">\n\n${JSON.parse(readFileSync(`more/${n.users}`,'utf8')).map(u=>`- <a href="${u.link}">${u.name}</a>: ${u.description.replace(/<a href=? ?'([^']+)'[^>]*>/g,'<a href="$1">').replace(/(<br \/>)+/g,' ')}`).join('\n')}\n\n</div>`)
@@ -117,7 +117,7 @@ const more=MORE.flatMap(f=>{
   const [,head,raw]=readFileSync(`more/${f}.md`,'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/),n={read:[],figure:[]};
   for(const l of head.split('\n')){const i=l.indexOf(': '),k=l.slice(0,i),v=l.slice(i+2);if(k==='read'||k==='figure')n[k].push(v.split(k==='read'?' | ':' '));else n[k]=v}
   if(n.own){
-    const slug=`more-topics/${f}`,body=raw.trim().replace(/\]\(guide:([\w-]+)\)/g,(m,id)=>`](${full(id)})`).replace(/\]\(more:([\w-]+)\)/g,(m,o)=>{if(!MORE.includes(o))throw new Error('No such topic: '+o);return`](${BASE}/more-topics/${o}/)`}).replace(/\{\{([\w-]+)\}\}/g,(m,d)=>sketch(d,full));
+    const slug=`more-topics/${f}`,body=raw.trim().replace(/\]\(guide:([\w-]+)\)/g,(m,id)=>`](${full(id)})`).replace(/\]\(more:([\w/-]+)\)/g,(m,o)=>{if(!MORE.includes(o.split('/').pop()))throw new Error('No such topic: '+o);return`](${BASE}/more-topics/${o}/)`}).replace(/\{\{([\w-]+)\}\}/g,(m,d)=>sketch(d,full));
     mkdirSync('src/content/docs/more-topics',{recursive:true});
     writeFileSync(`src/content/docs/${slug}.md`,`---\ntitle: ${JSON.stringify(n.title)}\n---\n\n${body}\n`);
     return[{...n,menu:n.menu??n.title,slug}];

@@ -186,6 +186,10 @@
    "slug": "more-topics/event-streaming"
   },
   {
+   "label": "Apache Kafka: Introduction",
+   "slug": "more-topics/event-streaming/kafka-introduction"
+  },
+  {
    "label": "Use Cases",
    "slug": "more-topics/event-streaming/use-cases"
   },
@@ -260,6 +264,12 @@
    "page": "more-topics/event-streaming",
    "id": "",
    "items": [
+    {
+     "label": "Kafka introduction",
+     "page": "more-topics/event-streaming/kafka-introduction",
+     "id": "",
+     "items": []
+    },
     {
      "label": "Use Cases",
      "page": "more-topics/event-streaming/use-cases",

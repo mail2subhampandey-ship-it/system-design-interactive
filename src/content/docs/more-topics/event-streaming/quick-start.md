@@ -73,7 +73,7 @@ docker run -p 9092:9092 apache/kafka-native:4.4.0
 
 Kafka is a distributed _event streaming platform_ that lets you read, write, store, and process [_events_](https://kafka.apache.org/documentation/#messages) (also called _records_ or _messages_ in the documentation) across many machines. 
 
-Example events are payment transactions, geolocation updates from mobile phones, shipping orders, sensor measurements from IoT devices or medical equipment, and much more. These events are organized and stored in [_topics_](/system-design-interactive/more-topics/event-streaming/#main-concepts-and-terminology). Very simplified, a topic is similar to a folder in a filesystem, and the events are the files in that folder. 
+Example events are payment transactions, geolocation updates from mobile phones, shipping orders, sensor measurements from IoT devices or medical equipment, and much more. These events are organized and stored in [_topics_](/system-design-interactive/more-topics/event-streaming/kafka-introduction/#main-concepts-and-terminology). Very simplified, a topic is similar to a folder in a filesystem, and the events are the files in that folder. 
 
 So before you can write your first events, you must create a topic. Open another terminal session and run: 
 
@@ -81,7 +81,7 @@ So before you can write your first events, you must create a topic. Open another
 bin/kafka-topics.sh --create --topic quickstart-events --bootstrap-server localhost:9092
 ```
 
-All of Kafka's command line tools have additional options: run the `kafka-topics.sh` command without any arguments to display usage information. For example, it can also show you [details such as the partition count](/system-design-interactive/more-topics/event-streaming/#main-concepts-and-terminology) of the new topic: 
+All of Kafka's command line tools have additional options: run the `kafka-topics.sh` command without any arguments to display usage information. For example, it can also show you [details such as the partition count](/system-design-interactive/more-topics/event-streaming/kafka-introduction/#main-concepts-and-terminology) of the new topic: 
 
 ```bash
 bin/kafka-topics.sh --describe --topic quickstart-events --bootstrap-server localhost:9092
@@ -238,6 +238,6 @@ You have successfully finished the Apache Kafka quickstart.
 
 To learn more, we suggest the following next steps:
 
-  * Read through the brief [Introduction](/system-design-interactive/more-topics/event-streaming/) to learn how Kafka works at a high level, its main concepts, and how it compares to other technologies. To understand Kafka in more detail, head over to the [Documentation](https://kafka.apache.org/documentation/). 
+  * Read through the brief [Introduction](/system-design-interactive/more-topics/event-streaming/kafka-introduction/) to learn how Kafka works at a high level, its main concepts, and how it compares to other technologies. To understand Kafka in more detail, head over to the [Documentation](https://kafka.apache.org/documentation/). 
   * Browse through the [Use Cases](https://kafka.apache.org/powered-by) to learn how other users in our world-wide community are getting value out of Kafka. 
   * Join a [local Kafka meetup group](https://kafka.apache.org/events) and [watch talks from Kafka Summit](https://kafka-summit.org/past-events/), the main conference of the Kafka community.

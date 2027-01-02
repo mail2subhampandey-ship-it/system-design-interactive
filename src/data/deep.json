@@ -6,7 +6,7 @@
   "license": "MIT License",
   "licenseUrl": "https://github.com/shieldfy/API-Security-Checklist/blob/master/LICENSE"
  },
- "more-topics/event-streaming": {
+ "more-topics/event-streaming/kafka-introduction": {
   "title": "Introduction",
   "author": "Apache Kafka",
   "source": "https://github.com/apache/kafka/blob/4.4/docs/getting-started/introduction.md",

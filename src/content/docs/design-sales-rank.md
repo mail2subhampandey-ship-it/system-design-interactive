@@ -99,7 +99,7 @@ t5          product4    category1      1        5.00         5            6
 
 The **Sales Rank Service** could use **MapReduce**, using the **Sales API** server log files as input and writing the results to an aggregate table `sales_rank` in a **SQL Database**.  We should discuss the [use cases and tradeoffs between choosing SQL or NoSQL](../database/#sql-or-nosql).
 
-We'll use a multi-step **MapReduce**:
+We'll use a multi-step **MapReduce**: <a class="extra" href="/system-design-interactive/more-topics/mapreduce/">Read more: MapReduce</a>
 
 * **Step 1** - Transform the data to `(category, product_id), sum(quantity)`
 * **Step 2** - Perform a distributed sort

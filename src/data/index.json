@@ -256,6 +256,10 @@
   {
    "label": "Search",
    "slug": "more-topics/search"
+  },
+  {
+   "label": "MapReduce",
+   "slug": "more-topics/mapreduce"
   }
  ],
  "more": [
@@ -370,6 +374,12 @@
   {
    "label": "Search",
    "page": "more-topics/search",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "MapReduce",
+   "page": "more-topics/mapreduce",
    "id": "",
    "items": []
   }

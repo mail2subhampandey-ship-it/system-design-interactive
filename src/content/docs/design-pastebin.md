@@ -222,7 +222,7 @@ Response:
 
 ### Use case: Service tracks analytics of pages
 
-Since realtime analytics are not a requirement, we could simply **MapReduce** the **Web Server** logs to generate hit counts.
+Since realtime analytics are not a requirement, we could simply **MapReduce** the **Web Server** logs to generate hit counts. <a class="extra" href="/system-design-interactive/more-topics/mapreduce/">Read more: MapReduce</a>
 
 **Clarify with your interviewer how much code you are expected to write**.
 

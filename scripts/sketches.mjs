@@ -266,6 +266,15 @@ export const ours={
  boxes:[['u','Ben',48,106,68,48,'user',null,1,17],['p','Program',188,106,100,48,'app',null,1,17],['a','Recipes A',410,34,110,44,'cache',null,1,17],['b','Recipes B',410,106,110,44,'cache',null,1,17],['c','Recipes C',410,178,110,44,'cache',null,1,17]],
  edges:[P('M87 98H133','blue'),P('M133 114H87','green'),P('M196 77C220 42 290 24 350 26','blue'),P('M350 44C300 46 262 62 240 84','green'),P('M243 98H350','blue'),P('M350 114H243','green'),P('M240 128C262 150 300 166 350 168','blue'),P('M350 186C290 188 220 170 196 135','green')],notes:[],
  legend:[['user','Asks one question'],['app','Keeps the 10 best of all'],['cache','Each has a part of the index'],['-blue','The question goes to all'],['-green','Each returns its 10 best']]},
+// MapReduce
+'mapreduce-votes':{w:480,h:212,about:'Town 1 counts 3 lemon and 1 vanilla, town 2 counts 2 and 4, town 3 counts 1 and 2. All lemon numbers go to one place, which gets 6. All vanilla numbers go to another place, which gets 7.',
+ boxes:[['a','Town 1: 3 + 1',82,36,138,46,'app',null,1,17],['b','Town 2: 2 + 4',82,106,138,46,'app',null,1,17],['c','Town 3: 1 + 2',82,176,138,46,'app',null,1,17],['l','Lemon: 6',396,62,116,50,'cache',null,1,17],['v','Vanilla: 7',396,150,116,50,'user',null,1,17]],
+ edges:[P('M156 30C220 28 290 36 333 50','green'),P('M156 98C220 94 290 76 333 62','green'),P('M156 166C220 150 290 100 333 76','green'),P('M156 46C220 62 290 112 333 136','blue'),P('M156 114C220 118 290 136 333 150','blue'),P('M156 182C220 184 290 176 333 164','blue')],notes:[],
+ legend:[['app','Map: lemon + vanilla'],['cache','Reduce: adds up lemon'],['user','Reduce: adds up vanilla'],['-green','Shuffle: lemon'],['-blue','Shuffle: vanilla']]},
+'mapreduce-crash':{w:480,h:212,about:'The program gives town 1 to computer A, town 2 to computer B and town 3 to computer C. Computer B breaks, so computer A also counts town 2.',
+ boxes:[['p','Program',66,106,100,50,'app',null,1,17],['a','A: town 1',262,34,112,46,'new',null,1,17],['b','B: town 2',262,106,112,46,'gone',null,1,17],['c','C: town 3',262,178,112,46,'new',null,1,17],['d','A: town 2',420,106,104,46,'new',null,1,17]],
+ edges:[P('M92 78C120 50 160 36 201 34','blue'),P('M119 106H201','blue'),P('M92 134C120 162 160 176 201 178','blue'),P('M321 34C370 36 404 54 418 78','green')],notes:[],
+ legend:[['app','Gives out the pieces'],['new','Counted'],['gone','Broken: its work is lost'],['-blue','First try'],['-green','A also takes town 2']]},
 // Rate limiting
 'rate-place':{w:480,h:212,about:'A normal user and a broken script both send requests to the rate limiter. The requests of the normal user go on to the servers. The script is over its limit, so the limiter sends its requests back with the answer 429, and they never reach the servers.',
  boxes:[['u','Normal|user',56,52,94,58,'user',null,1,17],['x','Broken|script',56,160,94,58,'gone',null,1,17],['l','Rate|limiter',256,106,104,66,'net',null,1,17],['s','Servers',422,106,98,54,'app',null,1,17]],

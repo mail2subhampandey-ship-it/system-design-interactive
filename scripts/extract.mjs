@@ -42,11 +42,13 @@ const solved=FILES.map(([f,slug,parent])=>{
 for(const parent of new Set(solved.map(p=>p.parent)))pages.splice(pages.findIndex(p=>p.slug===parent)+1,0,...solved.filter(p=>p.parent===parent));
 // Our own notes (notes/*.md) become sub-pages. They are linked from, but not mixed into, the original text.
 const full=id=>{const w=where[id];if(!w)throw new Error('Notes link to a missing section: '+id);return`${BASE}/${w.page==='index'?'':w.page+'/'}${w.id?'#'+w.id:''}`};
-const notes=readdirSync('notes').sort().map(f=>{
-  const [,head,body]=readFileSync('notes/'+f,'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+// Openly licensed resources the original links to (deep/*.md) are copied word for word, with credit, as sub-pages too.
+const notes=['notes','deep'].flatMap(d=>readdirSync(d).sort().map(f=>[d,f])).map(([d,f])=>{
+  const [,head,body]=readFileSync(`${d}/${f}`,'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   const n=Object.fromEntries(head.split('\n').map(l=>{const i=l.indexOf(': ');return[l.slice(0,i),l.slice(i+2).replace(/^"|"$/g,'')]}));
+  if(n.section){const p=pages.find(p=>p.slug===n.parent);n.under=p?.body.find(t=>t.type==='heading'&&text(t)===n.section)?.id}
   if(!where[n.under])throw new Error('Notes belong to a missing section: '+n.under);
-  return{...n,body,slug:`${n.parent}/${f.slice(0,-3)}`};
+  return{...n,body,deep:d==='deep',slug:`${n.parent}/${f.slice(0,-3)}`};
 });
 const extra=id=>notes.filter(n=>n.under===id).map(n=>`<aside class="extra"><a href="${BASE}/${n.slug}/">${n.label}</a> on this site instead of ${n.instead}.</aside>\n\n`).join('');
 const path=(to,from)=>from==='index'?(to==='index'?'./':`${to}/`):to==='index'?'../':`../${to}/`;
@@ -92,9 +94,10 @@ for(const n of notes){
 const tree=l=>l.items.map(i=>{
   const a=i.tokens.find(x=>x.type==='text').tokens.find(x=>x.type==='link'),sub=i.tokens.find(x=>x.type==='list'),w=where[a.href.slice(1)];
   if(!w)throw new Error('Index entry with no section: '+a.href);
-  return{label:a.text,...w,items:[...notes.filter(n=>n.under===a.href.slice(1)).map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),...(sub?tree(sub):[])]};
+  return{label:a.text,...w,items:[...notes.filter(n=>n.deep?n.parent===w.page&&!w.id:n.under===a.href.slice(1)).map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),...(sub?tree(sub):[])]};
 });
 const at=pages.findIndex(p=>p.slug===INDEX),topics=tree(pages[at].body.find(t=>t.type==='list')),inIndex=new Set(topics.map(t=>t.page));
+writeFileSync('src/data/deep.json',JSON.stringify(Object.fromEntries(notes.filter(n=>n.deep).map(({slug,title,author,source,license,licenseUrl})=>[slug,{title,author,source,license,licenseUrl}])),null,1));
 writeFileSync('src/data/index.json',JSON.stringify({
   title:pages[at].title,
   order:pages.map(p=>({label:p.title,slug:p.slug})),

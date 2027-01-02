@@ -780,7 +780,14 @@
    "label": "Security",
    "page": "security",
    "id": "",
-   "items": []
+   "items": [
+    {
+     "label": "API Security Checklist",
+     "page": "security/api-security-checklist",
+     "id": "",
+     "items": []
+    }
+   ]
   },
   {
    "label": "Appendix",

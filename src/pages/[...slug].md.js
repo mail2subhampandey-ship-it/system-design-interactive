@@ -1,5 +1,6 @@
 // A plain Markdown copy of every page, for pasting into an AI assistant: /cache/ has /cache.md
 import {getCollection} from 'astro:content';
+import deep from '../data/deep.json';
 export const getStaticPaths=async()=>(await getCollection('docs')).map(e=>({params:{slug:e.id},props:{title:e.data.title,body:e.body,id:e.id}}));
 export const GET=({props:{title,body,id},site})=>{
   const page=new URL(`${import.meta.env.BASE_URL.replace(/\/?$/,'/')}${id==='index'?'':id+'/'}`,site).href,abs=u=>/^(mailto:|\{)/.test(u)?u:new URL(u,page).href;
@@ -10,6 +11,6 @@ export const GET=({props:{title,body,id},site})=>{
     .replace(/\]\(([^)\s]+)\)/g,(m,u)=>`](${abs(u)})`)
     .replace(/(href|src)="([^"]+)"/g,(m,a,u)=>`${a}="${abs(u)}"`)
     .replace(/<p align="center">\s*([\s\S]*?)<\/p>/g,(m,t)=>t.replace(/<img src="([^"]+)"[^>]*>/g,'![Diagram]($1)').replace(/<a href="([^"]+)">([\s\S]*?)<\/a>/g,'[$2]($1)').replace(/<br\/?>/g,'\n').replace(/<\/?(?:i|strong)>/g,'').replace(/^ +/gm,'').trim())).join('');
-  const credit=id.includes('/')?'Our own notes, based on the work linked below.':'From The System Design Primer by Donne Martin (https://github.com/donnemartin/system-design-primer), CC BY 4.0.';
+  const d=deep[id],credit=d?`${d.title} by ${d.author} (${d.source}), ${d.license}.`:id.includes('/')?'Our own notes, based on the work linked below.':'From The System Design Primer by Donne Martin (https://github.com/donnemartin/system-design-primer), CC BY 4.0.';
   return new Response(`# ${title}\n\nSource: ${page}\n${credit}\n\n${text.trim()}\n`,{headers:{'Content-Type':'text/markdown; charset=utf-8'}});
 };

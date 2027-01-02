@@ -1,0 +1,9 @@
+{
+ "security/api-security-checklist": {
+  "title": "API Security Checklist",
+  "author": "Shieldfy",
+  "source": "https://github.com/shieldfy/API-Security-Checklist",
+  "license": "MIT License",
+  "licenseUrl": "https://github.com/shieldfy/API-Security-Checklist/blob/master/LICENSE"
+ }
+}

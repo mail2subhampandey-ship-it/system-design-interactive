@@ -13,4 +13,4 @@ Feel free to submit pull requests to help:
 
 Content that needs some polishing is placed [under development](../under-development/).
 
-Review the [Contributing Guidelines](https://github.com/donnemartin/system-design-primer/blob/master/CONTRIBUTING.md).
+Review the [Contributing Guidelines](../contributing-guide/).

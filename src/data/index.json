@@ -14,6 +14,14 @@
    "slug": "contributing"
   },
   {
+   "label": "Contributing",
+   "slug": "contributing-guide"
+  },
+  {
+   "label": "Translations",
+   "slug": "translations"
+  },
+  {
    "label": "Index of system design topics",
    "slug": "index-of-system-design-topics"
   },
@@ -34,8 +42,60 @@
    "slug": "design-pastebin"
   },
   {
+   "label": "Design the Twitter timeline and search",
+   "slug": "design-twitter"
+  },
+  {
+   "label": "Design a web crawler",
+   "slug": "design-web-crawler"
+  },
+  {
+   "label": "Design Mint.com",
+   "slug": "design-mint"
+  },
+  {
+   "label": "Design the data structures for a social network",
+   "slug": "design-social-graph"
+  },
+  {
+   "label": "Design a key-value cache to save the results of the most recent web server queries",
+   "slug": "design-query-cache"
+  },
+  {
+   "label": "Design Amazon's sales rank by category feature",
+   "slug": "design-sales-rank"
+  },
+  {
+   "label": "Design a system that scales to millions of users on AWS",
+   "slug": "design-scaling-aws"
+  },
+  {
    "label": "Object-oriented design interview questions with solutions",
    "slug": "object-oriented-design-interview-questions-with-solutions"
+  },
+  {
+   "label": "Design a hash map",
+   "slug": "design-hash-map"
+  },
+  {
+   "label": "Design an LRU cache",
+   "slug": "design-lru-cache"
+  },
+  {
+   "label": "Design a call center",
+   "slug": "design-call-center"
+  },
+  {
+   "label": "Design a deck of cards",
+   "slug": "design-deck-of-cards"
+  },
+  {
+   "label": "Design a parking lot",
+   "slug": "design-parking-lot"
+  },
+  {
+   "label": "Design an online chat",
+   "slug": "design-online-chat"
   },
   {
    "label": "System design topics: start here",
@@ -139,7 +199,20 @@
    "label": "Contributing",
    "page": "contributing",
    "id": "",
-   "items": []
+   "items": [
+    {
+     "label": "Contributing",
+     "page": "contributing-guide",
+     "id": "",
+     "items": []
+    },
+    {
+     "label": "Translations",
+     "page": "translations",
+     "id": "",
+     "items": []
+    }
+   ]
   },
   {
    "label": "Index of system design topics",
@@ -169,6 +242,48 @@
      "page": "design-pastebin",
      "id": "",
      "items": []
+    },
+    {
+     "label": "Design the Twitter timeline and search",
+     "page": "design-twitter",
+     "id": "",
+     "items": []
+    },
+    {
+     "label": "Design a web crawler",
+     "page": "design-web-crawler",
+     "id": "",
+     "items": []
+    },
+    {
+     "label": "Design Mint.com",
+     "page": "design-mint",
+     "id": "",
+     "items": []
+    },
+    {
+     "label": "Design the data structures for a social network",
+     "page": "design-social-graph",
+     "id": "",
+     "items": []
+    },
+    {
+     "label": "Design a key-value cache to save the results of the most recent web server queries",
+     "page": "design-query-cache",
+     "id": "",
+     "items": []
+    },
+    {
+     "label": "Design Amazon's sales rank by category feature",
+     "page": "design-sales-rank",
+     "id": "",
+     "items": []
+    },
+    {
+     "label": "Design a system that scales to millions of users on AWS",
+     "page": "design-scaling-aws",
+     "id": "",
+     "items": []
     }
    ]
   },
@@ -176,7 +291,44 @@
    "label": "Object-oriented design interview questions with solutions",
    "page": "object-oriented-design-interview-questions-with-solutions",
    "id": "",
-   "items": []
+   "items": [
+    {
+     "label": "Design a hash map",
+     "page": "design-hash-map",
+     "id": "",
+     "items": []
+    },
+    {
+     "label": "Design an LRU cache",
+     "page": "design-lru-cache",
+     "id": "",
+     "items": []
+    },
+    {
+     "label": "Design a call center",
+     "page": "design-call-center",
+     "id": "",
+     "items": []
+    },
+    {
+     "label": "Design a deck of cards",
+     "page": "design-deck-of-cards",
+     "id": "",
+     "items": []
+    },
+    {
+     "label": "Design a parking lot",
+     "page": "design-parking-lot",
+     "id": "",
+     "items": []
+    },
+    {
+     "label": "Design an online chat",
+     "page": "design-online-chat",
+     "id": "",
+     "items": []
+    }
+   ]
   }
  ],
  "items": [

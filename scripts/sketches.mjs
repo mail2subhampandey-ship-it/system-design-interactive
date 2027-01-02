@@ -15,6 +15,27 @@ const ringLegend=[['app','A server'],['db2','The place of a key on the circle'],
 const bars=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat();
 
 export const ours={
+// Design an LRU cache, explained
+'lru-read':{w:480,h:226,about:'Before get("cats"), the order from newest to oldest is birds, dogs, cats. Cats is removed from the last place and added at the front, so the order becomes cats, birds, dogs.',
+ boxes:[['a','birds',86,66,120,44,'cache'],['b','dogs',240,66,120,44,'cache'],['c','cats',394,66,120,44,'gone'],['d','cats',86,182,120,44,'new'],['e','birds',240,182,120,44,'cache'],['f','dogs',394,182,120,44,'cache']],
+ edges:[P('M394 90C394 130 86 115 86 156','green')],notes:[['Before get("cats")',26,2],['Newest',62,20],['Oldest',372,20],['After',26,136],['Oldest now',358,206]],
+ legend:[['cache','An answer that keeps its order'],['gone','The place that "cats" leaves'],['new','The place that "cats" moves to'],['-green','"cats" has just been used, so it moves to the front']]},
+'lru-evict':{w:480,h:226,about:'The cache is full with cats, birds and dogs, from newest to oldest. To save fish, dogs is removed from the end. Fish is added at the front, so the order becomes fish, cats, birds.',
+ boxes:[['a','cats',86,66,120,44,'cache'],['b','birds',240,66,120,44,'cache'],['c','dogs',394,66,120,44,'gone'],['d','fish',86,182,120,44,'new'],['e','cats',240,182,120,44,'cache'],['f','birds',394,182,120,44,'cache']],
+ edges:[],notes:[['Before set("fish")',26,2],['Newest',62,20],['Oldest',372,20],['Removed',366,92],['After',26,136],['Oldest now',358,206]],
+ legend:[['cache','An answer that stays in the cache'],['gone','The oldest answer, which is removed'],['new','The new answer, which is added at the front']]},
+'lru-both':{w:480,h:214,about:'A map holds the keys cats, birds and dogs. Each key points to its node in a list. The list starts with a Start bookend, then cats, birds and dogs, and finishes with an End bookend. Neighbours point to each other in both directions.',groups:[['',86,22,308,56]],
+ boxes:[['m1','cats',135,50,74,32,'net',null,1,16],['m2','birds',240,50,74,32,'net',null,1,16],['m3','dogs',345,50,74,32,'net',null,1,16],['s','Start',34,156,56,44,'db2',null,1,16],['a','cats',135,156,74,44,'cache',null,1,17],['b','birds',240,156,74,44,'cache',null,1,17],['c','dogs',345,156,74,44,'cache',null,1,17],['e','End',446,156,56,44,'db2',null,1,16]],
+ edges:[['m1','a',['v'],0,'blue'],['m2','b',['v'],0,'blue'],['m3','c',['v'],0,'blue'],P('M65 156H95',null,4),P('M175 156H200',null,4),P('M280 156H305',null,4),P('M385 156H415',null,4)],notes:[['The map',20,40],['Newest',108,182],['Oldest',322,182]],
+ legend:[['net','A key in the map'],['cache','A node in the list, which holds the results'],['db2','A bookend, which holds no answer'],['-blue','The map points straight to the node'],['-.4','Neighbours know each other']]},
+'lru-unlink':{w:480,h:150,about:'Cats, birds and dogs stand in a line. Birds is taken out. The links between cats and birds and between birds and dogs are removed, and a new link joins cats and dogs.',
+ boxes:[['a','cats',76,112,120,48,'cache'],['b','birds',240,112,120,48,'gone'],['c','dogs',404,112,120,48,'cache']],
+ edges:[P('M139 112H177','red',4),P('M303 112H341','red',4),P('M76 85C110 20 370 20 404 85','green',4)],notes:[['New link',208,8]],
+ legend:[['cache','A node that stays in the list'],['gone','The node that is taken out'],['-red.4','A link that is removed'],['-green.4','The link that is added']]},
+'lru-add':{w:480,h:172,about:'Start and cats were neighbours. Fish is added between them. The link between Start and cats is removed, and new links join Start with fish and fish with cats.',
+ boxes:[['s','Start',76,40,110,48,'db2'],['c','cats',404,40,120,48,'cache'],['f','fish',240,140,120,48,'new']],
+ edges:[P('M134 40H341','red',4),P('M84 67C90 120 130 140 177 140','green',4),P('M396 67C390 120 350 140 303 140','green',4)],notes:[['Old link',210,12]],
+ legend:[['db2','The Start bookend'],['cache','The node that was first until now'],['new','The node that is added at the front'],['-red.4','The link that is removed'],['-green.4','A link that is added']]},
 // Design a hash map, explained
 'hashmap-scan':{w:480,h:160,about:'Four coats hang on one long rail: 10 red coat, 12 black coat, 7 blue jacket and 24 grey coat. Looking for ticket 24, the attendant checks 10, 12 and 7, which are wrong, before reaching 24.',
  boxes:[['q','Ticket 24',60,30,100,36,'user',null,1,16],...[['10|red coat','cache'],['12|black coat','cache'],['7|blue jacket','cache'],['24|grey coat','new']].map(([t,k],i)=>['c'+i,t,60+120*i,128,106,52,k,null,1,15])],

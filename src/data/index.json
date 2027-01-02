@@ -322,7 +322,14 @@
      "label": "Design an LRU cache",
      "page": "design-lru-cache",
      "id": "",
-     "items": []
+     "items": [
+      {
+       "label": "LRU cache explained",
+       "page": "design-lru-cache/lru-cache-explained",
+       "id": "",
+       "items": []
+      }
+     ]
     },
     {
      "label": "Design a call center",

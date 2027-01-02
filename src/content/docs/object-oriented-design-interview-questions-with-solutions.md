@@ -11,7 +11,7 @@ title: "Object-oriented design interview questions with solutions"
 | Question | |
 |---|---|
 | Design a hash map | [Solution](../design-hash-map/) <a class="extra" href="/system-design-interactive/design-hash-map/hash-map-explained/" aria-label="Read the full explanation: Design a hash map: explained">Read the full explanation</a>  |
-| Design a least recently used cache | [Solution](../design-lru-cache/)  |
+| Design a least recently used cache | [Solution](../design-lru-cache/) <a class="extra" href="/system-design-interactive/design-lru-cache/lru-cache-explained/" aria-label="Read the full explanation: Design an LRU cache: explained">Read the full explanation</a>  |
 | Design a call center | [Solution](../design-call-center/)  |
 | Design a deck of cards | [Solution](../design-deck-of-cards/)  |
 | Design a parking lot | [Solution](../design-parking-lot/)  |

@@ -200,6 +200,10 @@
   {
    "label": "Unique IDs",
    "slug": "more-topics/unique-ids"
+  },
+  {
+   "label": "Monitoring",
+   "slug": "more-topics/monitoring"
   }
  ],
  "more": [
@@ -230,6 +234,12 @@
   {
    "label": "Unique IDs",
    "page": "more-topics/unique-ids",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Monitoring",
+   "page": "more-topics/monitoring",
    "id": "",
    "items": []
   }

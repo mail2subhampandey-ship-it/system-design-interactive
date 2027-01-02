@@ -17,6 +17,23 @@ const bars=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat();
 const playing=(id,t,i,y,k)=>[id,t,60+90*i,y,70,54,k,null,1,20];
 const places=(id,y,kinds,texts)=>[...kinds].map((k,i)=>[id+i,texts?texts[i]:String(i+1),38+(kinds.length>6?57.5:80)*i,y,kinds.length>6?50:72,46,{t:'db2',f:'cache',n:'new',u:'user'}[k],null,1,texts?15:17]);
 export const ours={
+// Monitoring
+'mon-flow':{w:480,h:212,about:'The website, the payments service and the database report their numbers to the monitoring system. The dashboard shows them as charts. An alert calls a person.',
+ boxes:[['a','Website',62,40,108,44,'app',null,1,17],['b','Payments',62,106,108,44,'app',null,1,17],['c','Database',62,172,108,44,'app',null,1,17],['m','Monitoring',242,106,116,66,'db',null,1,17],['d','Dashboard',418,54,112,46,'net',null,1,17],['p','A person',418,158,112,46,'user',null,1,17]],
+ edges:[P('M118 40C154 44 156 86 181 92','blue'),P('M118 106H181','blue'),P('M118 172C154 168 156 126 181 120','blue'),P('M302 96C334 90 334 58 359 54','green'),P('M302 116C334 122 334 154 359 158','red')],notes:[],
+ legend:[['app','They measure themselves'],['db','Saves the numbers'],['net','Charts to look at'],['user','Repairs the problem'],['-blue','Numbers, every few seconds'],['-green','Shows everything'],['-red','Alert: only if it’s bad']]},
+'mon-trace':{w:480,h:212,about:'One order takes 2 seconds. Checking the stock takes 0.2 seconds, the payment takes 1.6 seconds, and the email takes 0.1 seconds.',
+ boxes:[['o','2 seconds',306,30,320,30,'net',null,1,17],['s','',170,78,32,30,'new',null,1,17],['p','1.6 seconds',314,126,256,30,'gone',null,1,17],['e','',453.2,174,16,30,'new',null,1,17]],
+ edges:[],notes:[['The whole order',10,22],['Check the stock',10,70],['Payment',10,118],['Email',10,166],['0.2 seconds',196,70],['0.1 seconds',350,166]],
+ legend:[['net','The whole request'],['new','Fast steps'],['gone','The slow step']]},
+'mon-average':{w:480,h:164,about:'Ninety-nine requests take 0.1 seconds each, and one request takes 5 seconds. The average is 0.15 seconds, so it looks almost like the fast requests.',
+ boxes:[['f','',153.1,30,6.2,30,'new',null,1,17],['s','5 seconds',305,80,310,30,'gone',null,1,17],['a','',154.65,130,9.3,30,'cache',null,1,17]],
+ edges:[],notes:[['99 requests',12,22],['1 request',12,72],['The average',12,122],['0.1 seconds',170,22],['0.15 seconds',172,122]],
+ legend:[['new','They are fast'],['gone','It is very slow'],['cache','It looks fast and hides the slow one']]},
+'mon-alert':{w:480,h:212,about:'The processor is 90% busy, but the pages are fast, so this only appears on the dashboard. 5% of the payments fail, so the users have a problem, and the phone rings.',
+ boxes:[['c','Processor|90% busy',66,54,112,58,'app',null,1,17],['u1','Users see|fast pages',240,54,112,58,'new',null,1,17],['d','Dashboard',414,54,112,46,'net',null,1,17],['p','5% of the|payments fail',66,158,116,58,'app',null,1,16],['u2','Users|can’t pay',240,158,112,58,'gone',null,1,17],['t','Phone rings',414,158,112,46,'user',null,1,17]],
+ edges:[P('M124 54H182','blue'),P('M298 54H356','green'),P('M126 158H182','blue'),P('M298 158H356','red')],notes:[],
+ legend:[['app','What we measure'],['new','The users are fine'],['gone','The users have a problem'],['net','Look at it tomorrow'],['user','Somebody acts now'],['-blue','What do the users notice?'],['-green','Can wait'],['-red','Can’t wait']]},
 // Unique IDs
 'id-clash':{w:480,h:212,about:'A customer in Delhi orders through database 1, and a customer in Mumbai orders through database 2. Both databases give out the order number 1004.',
  boxes:[['a','Customer|in Delhi',60,54,100,58,'net',null,1,17],['b','Customer|in Mumbai',60,158,100,58,'net',null,1,17],['d1','Database 1',232,54,112,62,'db',null,1,17],['d2','Database 2',232,158,112,62,'db',null,1,17],['o1','Order|1004',414,54,92,58,'gone',null,1,17],['o2','Order|1004',414,158,92,58,'gone',null,1,17]],

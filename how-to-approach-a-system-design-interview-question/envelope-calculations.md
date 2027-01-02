@@ -48,7 +48,9 @@ Once you can feel these times, several common design choices start to make sense
 
 Now we can return to the two engineers, whose problem is the example in the article. The page shows 30 pictures of 256 KB each, and the pictures are stored on hard disks.
 
-*Diagram: Design 1 loads 30 pictures one after another and takes about 560 milliseconds. Design 2 loads all 30 at once and takes about 18 milliseconds.*
+In the picture, orange is the time a disk spends seeking and blue is the time it spends reading.
+
+*Diagram: Design 1 loads 30 pictures one after another. Each one needs a 10 ms seek and about 8 ms of reading, so the page takes about 560 ms. Design 2 starts all 30 at the same moment, so the page takes about 18 ms.*
 
 **The first design loads the pictures one after another.** The disk has to seek 30 times, and each seek takes 10 ms, so the seeks alone take 300 ms. Reading the 30 pictures at 30 MB a second takes about 256 ms more. Together, the page needs **about 560 ms**, which is more than half a second.
 
@@ -92,7 +94,9 @@ Let's guess that 10 million people use the app every day, and that each of them 
 
 Many people stop here, but the numbers are only useful if you say what they mean. This is the part that the interviewer is waiting for.
 
-*Diagram: Users view photos through a CDN, 6,000 a second, which reads from an object store that grows 550 terabytes a year. Users add photos through web servers, 10 a second, which save the photo in the object store and its details in a database.*
+*Diagram: People look at 6,000 photos a second through a CDN, which reads from an object store that grows by 550 terabytes a year. People add 10 photos a second through web servers, which save the photo in the object store and its details in a database.*
+
+The blue arrows follow somebody who is looking at photos, and the orange arrows follow somebody who is adding one.
 
 - **Ten uploads a second is a small number.** One database can easily record them, so you don't need to split your database yet.
 - **People view 200 photos for every photo they add.** The system spends nearly all its time reading, so your effort should go into [caching](https://mail2subhampandey-ship-it.github.io/system-design-interactive/cache/).

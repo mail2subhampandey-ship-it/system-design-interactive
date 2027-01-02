@@ -309,7 +309,14 @@
      "label": "Design a hash map",
      "page": "design-hash-map",
      "id": "",
-     "items": []
+     "items": [
+      {
+       "label": "Hash map explained",
+       "page": "design-hash-map/hash-map-explained",
+       "id": "",
+       "items": []
+      }
+     ]
     },
     {
      "label": "Design an LRU cache",

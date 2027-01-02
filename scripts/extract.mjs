@@ -62,7 +62,13 @@ const anchor=(id,from)=>{
 };
 const file=(f,from)=>{const s=FILES.find(x=>x[0]===f)?.[1];return s?path(s,from):`${REPO}/${statSync(`${src}/${f}`).isDirectory()?'tree':'blob'}/master/${f}`};
 for(const d of ['src/content/docs','public/images','src/data']){rmSync(d,{recursive:true,force:true});mkdirSync(d,{recursive:true})}
+// Our Java versions of the code (java/<page>.md, in the same order) go in a tab in front of the original Python
+const javaPages=readdirSync('java').map(f=>f.slice(0,-3));
+for(const s of javaPages)if(!pages.some(p=>p.slug===s))throw new Error('Java for a missing page: '+s);
+const tabs=(java,python,n)=>`<div class="langs">\n<div class="lang-tabs" role="group" aria-label="Programming language"><button type="button" data-lang="java" aria-pressed="true">Java</button><button type="button" data-lang="python" aria-pressed="false">Python (original)</button></div>\n\n${java}\n\n${python.trim()}\n\n</div>\n\n`;
 for(const p of pages){
+  const java=javaPages.includes(p.slug)?readFileSync(`java/${p.slug}.md`,'utf8').match(/```java\n[\s\S]*?\n```/g):null,python=p.body.filter(t=>t.type==='code'&&/^python/.test(t.lang??''));
+  if(java&&java.length!==python.length)throw new Error(`${p.slug}: ${python.length} Python examples but ${java.length} in Java`);
   const up=p.slug==='index'?'':'../';
   const image=f=>{copyFileSync(`${src}/images/${f}`,`public/images/${f}`);return f};
   // Solutions load images from imgur and link back to the guide on GitHub
@@ -70,7 +76,7 @@ for(const p of pages){
     .replace(/\]\(http:\/\/i\.imgur\.com\/([^)]+)\)/g,'](images/$1)')
     .replace(/href=(https?:[^\s">]+)/g,'href="$1"')
     .replace(/https:\/\/github\.com\/donnemartin\/system-design-primer#([\w-]+)/g,(m,i)=>anchor(i,p.slug));
-  const body=p.body.map(x=>x.type==='code'?x.raw:beside(local(x.raw)
+  const body=p.body.map(x=>x.type==='code'?(java&&python.includes(x)?tabs(java[python.indexOf(x)],x.raw):x.raw):beside(local(x.raw)
     .replace(/\]\(#([^)\s]+)\)/g,(m,i)=>`](${anchor(i,p.slug)})`)
     .replace(/href="?#([^"\s>]+)"?/g,(m,i)=>`href="${anchor(i,p.slug)}"`)
     .replace(/href=(https?:[^\s">]+)/g,'href="$1"') // bare href values confuse the Markdown processor
@@ -102,10 +108,13 @@ const tree=l=>l.items.map(i=>{
 });
 const at=pages.findIndex(p=>p.slug===INDEX),topics=tree(pages[at].body.find(t=>t.type==='list')),inIndex=new Set(topics.map(t=>t.page));
 writeFileSync('src/data/deep.json',JSON.stringify(Object.fromEntries(notes.filter(n=>n.deep).map(({slug,title,author,source,license,licenseUrl,changes})=>[slug,{title,author,source,license,licenseUrl,changes}])),null,1));
+writeFileSync('src/data/java.json',JSON.stringify(javaPages));
+// Short exercises that have a full explanation link to it from the top of the page
+writeFileSync('src/data/explained.json',JSON.stringify(Object.fromEntries(notes.filter(n=>n.parent===n.under&&solved.some(s=>s.slug===n.parent)).map(n=>[n.parent,{href:`${BASE}/${n.slug}/`,label:n.button}]))));
 writeFileSync('src/data/index.json',JSON.stringify({
   title:pages[at].title,
   order:pages.map(p=>({label:p.title,slug:p.slug})),
-  guide:pages.filter(p=>!p.solution&&!inIndex.has(p.slug)).map(p=>({label:p.title,page:p.slug,id:'',items:[...notes.filter(n=>n.parent===p.slug).map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),...solved.filter(s=>s.parent===p.slug).map(s=>({label:s.title,page:s.slug,id:'',items:[]}))]})),
+  guide:pages.filter(p=>!p.solution&&!inIndex.has(p.slug)).map(p=>({label:p.title,page:p.slug,id:'',items:[...notes.filter(n=>n.parent===p.slug).map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),...solved.filter(s=>s.parent===p.slug).map(s=>({label:s.title,page:s.slug,id:'',items:notes.filter(n=>n.parent===s.slug).map(n=>({label:n.menu,page:n.slug,id:'',items:[]}))}))]})),
   items:topics
 },null,1)+'\n');
 const menu=readFileSync('src/data/index.json','utf8');

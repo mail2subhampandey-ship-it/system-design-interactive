@@ -36,3 +36,11 @@ h1,h2,h3,h4,h5{font-family:"Inter Tight",Inter,system-ui,sans-serif}
 .sl-markdown-content a.extra{display:inline-block;margin-inline-start:.15rem;padding:.1rem .6rem;border-radius:6px;background:var(--menu-on);font-size:.875em;font-weight:600;line-height:1.6;text-decoration:none;white-space:nowrap}.sl-markdown-content a.extra:hover{text-decoration:underline}
 /* Checklists */
 .sl-markdown-content li:has(>input[type=checkbox]){list-style:none}.sl-markdown-content ul:has(>li>input[type=checkbox]){padding-inline-start:.25rem}
+/* Java and Python tabs. Without JavaScript, both versions are shown */
+.lang-tabs{display:flex;gap:.4rem;margin-bottom:.5rem}.lang-tabs button{margin:0!important;padding:.35rem .9rem;min-height:2.25rem;border:1px solid var(--sl-color-gray-4);border-radius:6px;background:transparent;color:var(--sl-color-text);font:inherit;font-size:.9rem;cursor:pointer}
+.lang-tabs button[aria-pressed=true]{background:var(--menu-on);border-color:transparent;color:var(--sl-color-accent-high);font-weight:600}.lang-tabs button:focus-visible{outline:3px solid var(--sl-color-text-accent);outline-offset:2px}
+.langs .expressive-code{margin-top:0!important}
+@media(scripting:none){.lang-tabs{display:none}.langs .expressive-code+.expressive-code{margin-top:1rem!important}}
+@media(scripting:enabled){.langs:not([data-show=python]) .expressive-code:has([data-language=python]),.langs[data-show=python] .expressive-code:has([data-language=java]){display:none}}
+/* Show code exactly as it is typed: != and -> stay two characters */
+:is(code,pre,.expressive-code *){font-variant-ligatures:none!important}

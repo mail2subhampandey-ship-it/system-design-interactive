@@ -86,6 +86,24 @@ The application is responsible for reading and writing from storage.  The cache 
 * Add entry to cache
 * Return entry
 
+<div class="langs">
+<div class="lang-tabs" role="group" aria-label="Programming language"><button type="button" data-lang="java" aria-pressed="true">Java</button><button type="button" data-lang="python" aria-pressed="false">Python (original)</button></div>
+
+```java
+User getUser(long userId) {
+    String key = "user." + userId;
+    String saved = cache.get(key);
+    if (saved != null) {
+        return gson.fromJson(saved, User.class);
+    }
+    User user = db.query("SELECT * FROM users WHERE user_id = ?", userId);
+    if (user != null) {
+        cache.set(key, gson.toJson(user));
+    }
+    return user;
+}
+```
+
 ```python
 def get_user(self, user_id):
     user = cache.get("user.{0}", user_id)
@@ -96,6 +114,10 @@ def get_user(self, user_id):
             cache.set(key, json.dumps(user))
     return user
 ```
+
+</div>
+
+
 
 [Memcached](https://memcached.org/) is generally used in this manner.
 
@@ -123,17 +145,42 @@ The application uses the cache as the main data store, reading and writing data 
 
 Application code:
 
+<div class="langs">
+<div class="lang-tabs" role="group" aria-label="Programming language"><button type="button" data-lang="java" aria-pressed="true">Java</button><button type="button" data-lang="python" aria-pressed="false">Python (original)</button></div>
+
+```java
+setUser(12345, Map.of("foo", "bar"));
+```
+
 ```python
 set_user(12345, {"foo":"bar"})
 ```
 
+</div>
+
+
+
 Cache code:
+
+<div class="langs">
+<div class="lang-tabs" role="group" aria-label="Programming language"><button type="button" data-lang="java" aria-pressed="true">Java</button><button type="button" data-lang="python" aria-pressed="false">Python (original)</button></div>
+
+```java
+void setUser(long userId, Map<String, String> values) {
+    User user = db.query("UPDATE Users WHERE id = ?", userId, values);
+    cache.set(userId, user);
+}
+```
 
 ```python
 def set_user(user_id, values):
     user = db.query("UPDATE Users WHERE id = {0}", user_id, values)
     cache.set(user_id, user)
 ```
+
+</div>
+
+
 
 Write-through is a slow overall operation due to the write operation, but subsequent reads of just written data are fast.  Users are generally more tolerant of latency when updating data than reading data.  Data in the cache is not stale.
 

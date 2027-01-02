@@ -7,10 +7,40 @@ const pt=(a,r=118,cx=240,cy=215)=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*
 const arc=(a,b,c,s)=>{const[p,q]=[pt(a),pt(b)];return P(`M${p[0]} ${p[1]}A118 118 0 0 1 ${q[0]} ${q[1]}`,c,s)};
 const on=(id,t,a,k,w=58,h=46)=>{const[x,y]=pt(a);return[id,t,x,y,w,h,k]};
 const spot=(id,t,a)=>{const[x,y]=pt(a);return chip(id,t,x,y,'db2')};
+// Hash map: a column of buckets with the coats in each one
+const coat=(id,t,x,y,k='cache')=>[id,t,x,y,122,32,k,null,1,15];
+const rails=(hot)=>[0,1,2,3,4].map(i=>['b'+i,'Bucket '+i,166,26+44*i,92,34,hot===i?'net':'app',null,1,16]);
+const row=i=>26+44*i;
 const ringLegend=[['app','A server'],['db2','The place of a key on the circle'],['cache','A key that is stored on the server next to it'],['-blue','The key walks clockwise to its server']];
 const bars=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat();
 
 export const ours={
+// Design a hash map, explained
+'hashmap-scan':{w:480,h:160,about:'Four coats hang on one long rail: 10 red coat, 12 black coat, 7 blue jacket and 24 grey coat. Looking for ticket 24, the attendant checks 10, 12 and 7, which are wrong, before reaching 24.',
+ boxes:[['q','Ticket 24',60,30,100,36,'user',null,1,16],...[['10|red coat','cache'],['12|black coat','cache'],['7|blue jacket','cache'],['24|grey coat','new']].map(([t,k],i)=>['c'+i,t,60+120*i,128,106,52,k,null,1,15])],
+ edges:[P('M60 50V99','blue'),...[0,1,2].map(i=>P(`M${60+120*i} 100C${75+120*i} 72 ${165+120*i} 72 ${178+120*i} 99`,'blue'))],notes:[['No',110,54],['No',232,54],['No',352,54],['Yes',436,76]],
+ legend:[['user','The ticket we are looking for'],['cache','A coat that had to be checked first'],['new','The coat we wanted'],['-blue','The next place to look']]},
+'hashmap-buckets':{w:480,h:228,about:'Five buckets, numbered 0 to 4. Ticket 24 divided by 5 leaves 4, so it goes straight to bucket 4, which holds the grey coat. Bucket 0 holds 10 red coat, and bucket 2 holds 12 black coat. Buckets 1 and 3 are empty.',
+ boxes:[...rails(4),['q','24',40,row(2),64,40,'user'],coat('i0','10: red coat',292,row(0)),coat('i2','12: black coat',292,row(2)),coat('i4','24: grey coat',292,row(4),'new')],
+ edges:[P('M58 136C70 180 85 202 117 202','blue'),P('M213 26H228'),P('M213 114H228'),P('M213 202H228','blue')],notes:[['24 ÷ 5 leaves 4',4,206]],
+ legend:[['user','The key we are looking for'],['app','A bucket that we never have to open'],['net','The bucket that the key points to'],['cache','A pair stored in another bucket'],['new','The pair we wanted'],['-blue','The way to the value'],['-','What the bucket holds']]},
+'hashmap-collision':{w:480,h:228,about:'Ticket 7 divided by 5 leaves 2, so it goes to bucket 2, which already holds 12 black coat. The new pair, 7 blue jacket, is added after it in the same bucket.',
+ boxes:[...rails(2),['q','7',40,row(2),64,40,'user'],coat('i0','10: red coat',292,row(0)),coat('i2','12: black coat',284,row(2)),coat('n','7: blue jacket',416,row(2),'new'),coat('i4','24: grey coat',292,row(4))],
+ edges:[P('M73 114H117','blue'),P('M213 26H228'),P('M213 114H220'),P('M346 114H352',null,3),P('M213 202H228')],notes:[['7 ÷ 5|leaves 2',8,152]],
+ legend:[['user','The new key'],['app','A bucket that nothing happens to'],['net','The bucket that both keys want'],['cache','A pair that was already there'],['new','The pair that is added'],['-blue','The hash function chooses the bucket'],['-','What the bucket holds']]},
+'hashmap-get':{w:480,h:228,about:'get(7) goes to bucket 2. The first item there has key 12, which is not the one we want. The second item has key 7, so its value, the blue jacket, is returned.',
+ boxes:[...rails(2),['q','get(7)',40,row(2),72,40,'user',null,1,17],coat('i0','10: red coat',292,row(0)),coat('i2','12: black coat',284,row(2)),coat('n','7: blue jacket',416,row(2),'new'),coat('i4','24: grey coat',292,row(4))],
+ edges:[P('M77 114H117','blue'),P('M213 26H228'),P('M213 114H220','blue'),P('M284 97C296 74 400 74 414 95','blue'),P('M213 202H228')],notes:[['1',92,90],['2. Not 12',252,134],['3. Yes, 7',386,134]],
+ legend:[['user','What we ask for'],['app','A bucket that is never opened'],['net','The bucket we look in'],['cache','A pair with a different key'],['new','The pair that we return'],['-blue','Each step of the search'],['-','What the bucket holds']]},
+'hashmap-remove':{w:480,h:228,about:'remove(12) goes to bucket 2 and removes 12 black coat. The pair 7 blue jacket stays in the same bucket, and the other buckets do not change.',
+ boxes:[...rails(2),['q','remove(12)',50,row(2),96,40,'user',null,1,15],coat('i0','10: red coat',292,row(0)),coat('i2','12: black coat',284,row(2),'gone'),coat('n','7: blue jacket',416,row(2)),coat('i4','24: grey coat',292,row(4))],
+ edges:[P('M99 114H117','blue'),P('M213 26H228'),P('M213 114H220','blue'),P('M346 114H352',null,3),P('M213 202H228')],notes:[['Removed',252,134],['Stays',396,134]],
+ legend:[['user','What we ask for'],['app','A bucket that is never opened'],['net','The bucket we look in'],['gone','The pair that is removed'],['cache','A pair that stays where it is'],['-blue','The way to the pair'],['-','What the bucket holds']]},
+'hashmap-resize':{w:480,h:400,about:'With 5 buckets, bucket 2 holds both 12 and 7. After growing to 10 buckets, 7 is removed from bucket 2 and added to bucket 7. Keys 10, 12 and 24 stay in buckets 0, 2 and 4.',
+ boxes:[...[0,1,2,3,4].map(i=>['a'+i,String(i),45,46+36*i,44,30,'app',null,1,16]),...Array.from({length:10},(_,i)=>['c'+i,String(i),285,46+36*i,44,30,i>4?'new':'app',null,1,16]),
+  chip('k0','10',106,46),chip('k2','12',106,118),chip('k7','7',176,118,'gone'),chip('k4','24',106,190),chip('m0','10',346,46),chip('m2','12',346,118),chip('m4','24',346,190),chip('m7','7',346,298,'new')],
+ edges:[P('M178 134C185 230 190 298 261 298','green')],notes:[['5 buckets',22,8],['10 buckets',262,8],['7 ÷ 10|leaves 7',390,280]],
+ legend:[['app','A bucket that was already there'],['cache','A key that stays in the same bucket'],['gone','The key that is removed from bucket 2'],['new','The new buckets, and the key that is added to one of them'],['-green','Key 7 moves']]},
 // Consistent hashing
 'hash-mod':{w:480,h:308,about:'With 4 servers, server 0 holds keys 20 and 24, server 1 holds 21 and 25, server 2 holds 22 and 26, and server 3 holds 23 and 27. After a fifth server joins, keys 24, 25, 26 and 27 are removed from their old servers and added to servers 4, 0, 1 and 2.',
  boxes:[...[0,1,2,3].flatMap(i=>[['s'+i,'Server '+i,52+94*i,52,84,34,'app',null,1,16],chip('k'+i,'Key '+(20+i),52+94*i,92),chip('g'+i,'Key '+(24+i),52+94*i,126,'gone')]),

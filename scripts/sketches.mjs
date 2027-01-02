@@ -17,6 +17,23 @@ const bars=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat();
 const playing=(id,t,i,y,k)=>[id,t,60+90*i,y,70,54,k,null,1,20];
 const places=(id,y,kinds,texts)=>[...kinds].map((k,i)=>[id+i,texts?texts[i]:String(i+1),38+(kinds.length>6?57.5:80)*i,y,kinds.length>6?50:72,46,{t:'db2',f:'cache',n:'new',u:'user'}[k],null,1,texts?15:17]);
 export const ours={
+// Unique IDs
+'id-clash':{w:480,h:212,about:'A customer in Delhi orders through database 1, and a customer in Mumbai orders through database 2. Both databases give out the order number 1004.',
+ boxes:[['a','Customer|in Delhi',60,54,100,58,'net',null,1,17],['b','Customer|in Mumbai',60,158,100,58,'net',null,1,17],['d1','Database 1',232,54,112,62,'db',null,1,17],['d2','Database 2',232,158,112,62,'db',null,1,17],['o1','Order|1004',414,54,92,58,'gone',null,1,17],['o2','Order|1004',414,158,92,58,'gone',null,1,17]],
+ edges:[P('M112 54H174','blue'),P('M112 158H174','blue'),P('M290 54H366','red'),P('M290 158H366','red')],notes:[],
+ legend:[['net','The customers'],['db','Each database counts by itself'],['gone','The same number twice'],['-blue','Places an order'],['-red','Gives the next number']]},
+'id-ranges':{w:480,h:212,about:'The counter gives the numbers 1 to 1,000 to server 1 and the numbers 1,001 to 2,000 to server 2. Each server creates its IDs from its own numbers.',
+ boxes:[['c','Counter',58,106,96,54,'db',null,1,17],['s1','Server 1',240,52,104,46,'app',null,1,17],['s2','Server 2',240,160,104,46,'app',null,1,17],['i1','1, 2, 3 …',414,52,100,46,'new',null,1,17],['i2','1001, 1002 …',414,160,116,46,'new',null,1,16]],
+ edges:[P('M108 94C140 84 140 56 186 52','blue'),P('M108 118C140 128 140 156 186 160','blue'),P('M294 52H362','green'),P('M294 160H354','green')],notes:[['1 to 1,000',84,40],['1,001 to 2,000',60,182]],
+ legend:[['db','The only shared part'],['app','The servers'],['new','The new IDs'],['-blue','Hands out a range, rarely'],['-green','Uses its own numbers']]},
+'id-index':{w:480,h:236,about:'In the first list, the new random ID must go into the middle, between the other IDs. In the second list, the new ID starts with the time and goes to the end.',
+ boxes:[['1c…62','1c…',40,62,50,40,'cache',null,1,15],['4f…62','4f…',98,62,50,40,'cache',null,1,15],['7b…62','7b…',156,62,50,40,'new',null,1,15],['a2…62','a2…',214,62,50,40,'cache',null,1,15],['e9…62','e9…',272,62,50,40,'cache',null,1,15],['n1','New ID',418,62,92,44,'app',null,1,17],['10:01172','10:01',40,172,50,40,'cache',null,1,15],['10:02172','10:02',98,172,50,40,'cache',null,1,15],['10:03172','10:03',156,172,50,40,'cache',null,1,15],['10:04172','10:04',214,172,50,40,'cache',null,1,15],['10:05172','10:05',272,172,50,40,'new',null,1,15],['n2','New ID',418,172,92,44,'app',null,1,17]],
+ edges:[P('M370 52C330 8 156 2 156 38','red'),P('M370 172H301','green')],notes:[['Random IDs',16,100],['IDs that start with the time',16,210]],
+ legend:[['cache','IDs that are already in the index'],['app','Arrives now'],['new','Its place in the list'],['-red','Goes somewhere in the middle'],['-green','Goes to the end']]},
+'id-snowflake':{w:480,h:150,about:'The three parts of a Snowflake ID, from left to right: 41 bits for the time, 10 bits for the machine, and 12 bits for the counter.',
+ boxes:[['t','Time|41 bits',130,76,236,70,'net',null,1,18],['m','Machine|10 bits',302,76,100,70,'cache',null,1,17],['c','Counter|12 bits',412,76,112,70,'new',null,1,17]],
+ edges:[],notes:[['First',16,20],['Last',432,20]],
+ legend:[['net','When was it created?'],['cache','Which machine created it?'],['new','Which one in this millisecond?']]},
 // Live updates
 'live-polling':{w:480,h:236,about:'Ben asks the server three times, with 10 seconds between the questions. Twice the server answers that nothing is new. The third time it answers with the message.',
  boxes:[['b','Ben’s|phone',56,118,92,216,'net',null,1,17],['s','Server',424,118,92,216,'app',null,1,17]],

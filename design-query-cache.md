@@ -1,7 +1,7 @@
 # Design a key-value cache to save the results of the most recent web server queries
 
 Source: https://mail2subhampandey-ship-it.github.io/system-design-interactive/design-query-cache/
-From The System Design Primer by Donne Martin (https://github.com/donnemartin/system-design-primer), CC BY 4.0.
+From The System Design Primer by Donne Martin (https://github.com/donnemartin/system-design-primer), CC BY 4.0. The Java code is our own translation of the original Python.
 
 *Note: This document links directly to relevant areas found in the [system design topics](https://mail2subhampandey-ship-it.github.io/system-design-interactive/index-of-system-design-topics/) to avoid duplication.  Refer to the linked content for general talking points, tradeoffs, and alternatives.*
 
@@ -100,6 +100,34 @@ The cache can use a doubly-linked list: new items will be added to the head whil
 
 **Query API Server** implementation:
 
+```java
+abstract class QueryApi {
+    private final Cache memoryCache;
+    private final ReverseIndexService reverseIndexService;
+
+    QueryApi(Cache memoryCache, ReverseIndexService reverseIndexService) {
+        this.memoryCache = memoryCache;
+        this.reverseIndexService = reverseIndexService;
+    }
+
+    /**
+     * Remove markup, break text into terms, deal with typos,
+     * normalize capitalization, convert to use boolean operations.
+     */
+    abstract String parseQuery(String query);
+
+    String processQuery(String query) {
+        query = parseQuery(query);
+        String results = memoryCache.get(query);
+        if (results == null) {
+            results = reverseIndexService.processSearch(query);
+            memoryCache.set(results, query);
+        }
+        return results;
+    }
+}
+```
+
 ```python
 class QueryApi(object):
 
@@ -122,7 +150,21 @@ class QueryApi(object):
         return results
 ```
 
+
+
 **Node** implementation:
+
+```java
+class Node {
+    final String query;
+    String results;
+
+    Node(String query, String results) {
+        this.query = query;
+        this.results = results;
+    }
+}
+```
 
 ```python
 class Node(object):
@@ -132,7 +174,28 @@ class Node(object):
         self.results = results
 ```
 
+
+
 **LinkedList** implementation:
+
+```java
+class LinkedList {
+    Node head;
+    Node tail;
+
+    void moveToFront(Node node) {
+        // ...
+    }
+
+    void appendToFront(Node node) {
+        // ...
+    }
+
+    void removeFromTail() {
+        // ...
+    }
+}
+```
 
 ```python
 class LinkedList(object):
@@ -151,7 +214,65 @@ class LinkedList(object):
         ...
 ```
 
+
+
 **Cache** implementation:
+
+```java
+class Cache {
+    private final int maxSize;
+    private int size = 0;
+    private final Map<String, Node> lookup = new HashMap<>();  // key: query, value: node
+    private final LinkedList linkedList = new LinkedList();
+
+    Cache(int maxSize) {
+        this.maxSize = maxSize;
+    }
+
+    /**
+     * Get the stored query result from the cache.
+     *
+     * Accessing a node updates its position to the front of the LRU list.
+     */
+    String get(String query) {
+        Node node = lookup.get(query);
+        if (node == null) {
+            return null;
+        }
+        linkedList.moveToFront(node);
+        return node.results;
+    }
+
+    /**
+     * Set the result for the given query key in the cache.
+     *
+     * When updating an entry, updates its position to the front of the LRU list.
+     * If the entry is new and the cache is at capacity, removes the oldest entry
+     * before the new entry is added.
+     */
+    void set(String results, String query) {
+        Node node = lookup.get(query);
+        if (node != null) {
+            // Key exists in cache, update the value
+            node.results = results;
+            linkedList.moveToFront(node);
+        } else {
+            // Key does not exist in cache
+            if (size == maxSize) {
+                // Remove the oldest entry from the linked list and lookup
+                lookup.remove(linkedList.tail.query);
+                linkedList.removeFromTail();
+            } else {
+                size++;
+            }
+            // Add the new key and value
+            Node newNode = new Node(query, results);
+            linkedList.appendToFront(newNode);
+            lookup.put(query, newNode);
+        }
+    }
+}
+```
 
 ```python
 class Cache(object):
@@ -198,6 +319,8 @@ class Cache(object):
             self.linked_list.append_to_front(new_node)
             self.lookup[query] = new_node
 ```
+
+
 
 #### When to update the cache
 

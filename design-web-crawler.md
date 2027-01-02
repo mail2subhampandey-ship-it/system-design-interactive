@@ -1,7 +1,7 @@
 # Design a web crawler
 
 Source: https://mail2subhampandey-ship-it.github.io/system-design-interactive/design-web-crawler/
-From The System Design Primer by Donne Martin (https://github.com/donnemartin/system-design-primer), CC BY 4.0.
+From The System Design Primer by Donne Martin (https://github.com/donnemartin/system-design-primer), CC BY 4.0. The Java code is our own translation of the original Python.
 
 *Note: This document links directly to relevant areas found in the [system design topics](https://mail2subhampandey-ship-it.github.io/system-design-interactive/index-of-system-design-topics/) to avoid duplication.  Refer to the linked content for general talking points, tradeoffs, and alternatives.*
 
@@ -103,6 +103,35 @@ We could store `links_to_crawl` and `crawled_links` in a key-value **NoSQL Datab
 
 `PagesDataStore` is an abstraction within the **Crawler Service** that uses the **NoSQL Database**:
 
+```java
+abstract class PagesDataStore {
+    protected final Database db;
+    // ...
+
+    PagesDataStore(Database db) {
+        this.db = db;
+    }
+
+    /** Add the given link to `links_to_crawl`. */
+    abstract void addLinkToCrawl(String url);
+
+    /** Remove the given link from `links_to_crawl`. */
+    abstract void removeLinkToCrawl(String url);
+
+    /** Reduce the priority of a link in `links_to_crawl` to avoid cycles. */
+    abstract void reducePriorityLinkToCrawl(String url);
+
+    /** Return the highest priority link in `links_to_crawl`. */
+    abstract Page extractMaxPriorityPage();
+
+    /** Add the given link to `crawled_links`. */
+    abstract void insertCrawledLink(String url, String signature);
+
+    /** Determine if we've already crawled a page matching the given signature */
+    abstract boolean crawledSimilar(String signature);
+}
+```
+
 ```python
 class PagesDataStore(object):
 
@@ -135,7 +164,25 @@ class PagesDataStore(object):
         ...
 ```
 
+
+
 `Page` is an abstraction within the **Crawler Service** that encapsulates a page, its contents, child urls, and signature:
+
+```java
+class Page {
+    final String url;
+    final String contents;
+    final List<String> childUrls;
+    String signature;
+
+    Page(String url, String contents, List<String> childUrls, String signature) {
+        this.url = url;
+        this.contents = contents;
+        this.childUrls = childUrls;
+        this.signature = signature;
+    }
+}
+```
 
 ```python
 class Page(object):
@@ -147,7 +194,49 @@ class Page(object):
         self.signature = signature
 ```
 
+
+
 `Crawler` is the main class within **Crawler Service**, composed of `Page` and `PagesDataStore`.
+
+```java
+abstract class Crawler {
+    private final PagesDataStore dataStore;
+    private final Queue<Page> reverseIndexQueue;
+    private final Queue<Page> docIndexQueue;
+
+    Crawler(PagesDataStore dataStore, Queue<Page> reverseIndexQueue, Queue<Page> docIndexQueue) {
+        this.dataStore = dataStore;
+        this.reverseIndexQueue = reverseIndexQueue;
+        this.docIndexQueue = docIndexQueue;
+    }
+
+    /** Create signature based on url and contents. */
+    abstract String createSignature(Page page);
+
+    void crawlPage(Page page) {
+        for (String url : page.childUrls) {
+            dataStore.addLinkToCrawl(url);
+        }
+        page.signature = createSignature(page);
+        dataStore.removeLinkToCrawl(page.url);
+        dataStore.insertCrawledLink(page.url, page.signature);
+    }
+
+    void crawl() {
+        while (true) {
+            Page page = dataStore.extractMaxPriorityPage();
+            if (page == null) {
+                break;
+            }
+            if (dataStore.crawledSimilar(page.signature)) {
+                dataStore.reducePriorityLinkToCrawl(page.url);
+            } else {
+                crawlPage(page);
+            }
+        }
+    }
+}
+```
 
 ```python
 class Crawler(object):
@@ -179,6 +268,8 @@ class Crawler(object):
                 self.crawl_page(page)
 ```
 
+
+
 ### Handling duplicates
 
 We need to be careful the web crawler doesn't get stuck in an infinite loop, which happens when the graph contains a cycle.
@@ -189,6 +280,23 @@ We'll want to remove duplicate urls:
 
 * For smaller lists we could use something like `sort | unique`
 * With 1 billion links to crawl, we could use **MapReduce** to output only entries that have a frequency of 1
+
+```java
+// emit(key, value) does what yield does in the Python version
+class RemoveDuplicateUrls extends MapReduceJob {
+
+    void mapper(String line) {
+        emit(line, 1);
+    }
+
+    void reducer(String key, List<Integer> values) {
+        int total = values.stream().mapToInt(Integer::intValue).sum();
+        if (total == 1) {
+            emit(key, total);
+        }
+    }
+}
+```
 
 ```python
 class RemoveDuplicateUrls(MRJob):
@@ -201,6 +309,8 @@ class RemoveDuplicateUrls(MRJob):
         if total == 1:
             yield key, total
 ```
+
+
 
 Detecting duplicate content is more complex.  We could generate a signature based on the contents of the page and compare those two signatures for similarity.  Some potential algorithms are [Jaccard index](https://en.wikipedia.org/wiki/Jaccard_index) and [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity).
 

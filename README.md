@@ -26,6 +26,6 @@ Don't edit `src/content/docs`, `src/data` or `public/images` by hand: the script
 
 [The System Design Primer](https://github.com/donnemartin/system-design-primer) is by Donne Martin, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The text is unchanged, some diagrams are redrawn with the same content, and the page layout is new. Diagram sources are linked below each diagram where the original gives one. Not endorsed by the author.
 
-The "Event streaming" page is from the [Apache Kafka](https://kafka.apache.org) documentation, © The Apache Software Foundation, under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+The "Event streaming" pages are from the [Apache Kafka](https://kafka.apache.org) documentation, © The Apache Software Foundation, under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
 Everything else in this project is also licensed under CC BY 4.0. See [LICENSE.txt](LICENSE.txt).

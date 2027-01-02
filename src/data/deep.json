@@ -9,10 +9,109 @@
  "more-topics/event-streaming": {
   "title": "Introduction",
   "author": "Apache Kafka",
-  "source": "https://github.com/apache/kafka/blob/trunk/docs/getting-started/introduction.md",
+  "source": "https://github.com/apache/kafka/blob/4.4/docs/getting-started/introduction.md",
   "license": "Apache License 2.0",
   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
   "changes": "Text unchanged; the picture is redrawn with the same content. The \"Read more\" list is ours.",
+  "more": true
+ },
+ "more-topics/event-streaming/motivation": {
+  "title": "Design: Motivation",
+  "author": "Apache Kafka",
+  "source": "https://github.com/apache/kafka/blob/4.4/docs/design/design.md#motivation",
+  "license": "Apache License 2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Text unchanged.",
+  "more": true
+ },
+ "more-topics/event-streaming/persistence": {
+  "title": "Design: Persistence",
+  "author": "Apache Kafka",
+  "source": "https://github.com/apache/kafka/blob/4.4/docs/design/design.md#persistence",
+  "license": "Apache License 2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Text unchanged.",
+  "more": true
+ },
+ "more-topics/event-streaming/efficiency": {
+  "title": "Design: Efficiency",
+  "author": "Apache Kafka",
+  "source": "https://github.com/apache/kafka/blob/4.4/docs/design/design.md#efficiency",
+  "license": "Apache License 2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Text unchanged.",
+  "more": true
+ },
+ "more-topics/event-streaming/the-producer": {
+  "title": "Design: The Producer",
+  "author": "Apache Kafka",
+  "source": "https://github.com/apache/kafka/blob/4.4/docs/design/design.md#the-producer",
+  "license": "Apache License 2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Text unchanged.",
+  "more": true
+ },
+ "more-topics/event-streaming/the-consumer": {
+  "title": "Design: The Consumer",
+  "author": "Apache Kafka",
+  "source": "https://github.com/apache/kafka/blob/4.4/docs/design/design.md#the-consumer",
+  "license": "Apache License 2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Text unchanged.",
+  "more": true
+ },
+ "more-topics/event-streaming/message-delivery-semantics": {
+  "title": "Design: Message Delivery Semantics",
+  "author": "Apache Kafka",
+  "source": "https://github.com/apache/kafka/blob/4.4/docs/design/design.md#message-delivery-semantics",
+  "license": "Apache License 2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Text unchanged. The \"Read more\" list is ours.",
+  "more": true
+ },
+ "more-topics/event-streaming/using-transactions": {
+  "title": "Design: Using Transactions",
+  "author": "Apache Kafka",
+  "source": "https://github.com/apache/kafka/blob/4.4/docs/design/design.md#using-transactions",
+  "license": "Apache License 2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Text unchanged.",
+  "more": true
+ },
+ "more-topics/event-streaming/the-share-consumer": {
+  "title": "Design: The Share Consumer",
+  "author": "Apache Kafka",
+  "source": "https://github.com/apache/kafka/blob/4.4/docs/design/design.md#the-share-consumer",
+  "license": "Apache License 2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Text unchanged.",
+  "more": true
+ },
+ "more-topics/event-streaming/replication": {
+  "title": "Design: Replication",
+  "author": "Apache Kafka",
+  "source": "https://github.com/apache/kafka/blob/4.4/docs/design/design.md#replication",
+  "license": "Apache License 2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Text unchanged. The \"Read more\" list is ours.",
+  "more": true
+ },
+ "more-topics/event-streaming/log-compaction": {
+  "title": "Design: Log Compaction",
+  "author": "Apache Kafka",
+  "source": "https://github.com/apache/kafka/blob/4.4/docs/design/design.md#log-compaction",
+  "license": "Apache License 2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Text unchanged; the pictures are redrawn with the same content.",
+  "more": true
+ },
+ "more-topics/event-streaming/quotas": {
+  "title": "Design: Quotas",
+  "author": "Apache Kafka",
+  "source": "https://github.com/apache/kafka/blob/4.4/docs/design/design.md#quotas",
+  "license": "Apache License 2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Text unchanged.",
   "more": true
  }
 }

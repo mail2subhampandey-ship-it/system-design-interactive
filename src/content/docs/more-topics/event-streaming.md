@@ -2,7 +2,7 @@
 title: "Event streaming"
 ---
 
-<p class="source">Copied word for word from <a href="https://github.com/apache/kafka/blob/trunk/docs/getting-started/introduction.md">Introduction</a> in the official Apache Kafka documentation. © The Apache Software Foundation, <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
+<p class="source">Copied word for word from <a href="https://github.com/apache/kafka/blob/4.4/docs/getting-started/introduction.md">Introduction</a> in the official Apache Kafka 4.4 documentation. © The Apache Software Foundation, <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
 
 ## What is event streaming?
 

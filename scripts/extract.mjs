@@ -102,16 +102,23 @@ for(const n of notes){
 }
 // More topics the original doesn't cover (more/*.md): each page is copied word for word from an openly licensed source.
 // The file keeps the source's text untouched; only its license comment, its links and its picture are adapted here.
-const MORE=['event-streaming'];
-const more=MORE.map(f=>{
-  const [,head,raw]=readFileSync(`more/${f}.md`,'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/),n={read:[]};
-  for(const l of head.split('\n')){const i=l.indexOf(': '),k=l.slice(0,i),v=l.slice(i+2);if(k==='read')n.read.push(v.split(' | '));else n[k]=v}
-  let body=raw.replace(/<!--[\s\S]*?-->/,'').trim();
-  if(n.figure){const[img,name]=n.figure.split(' ');if(!body.includes(`![](${img}) `))throw new Error('No such picture in '+f);body=body.replace(`![](${img}) `,()=>readFileSync(`more/figures/${name}.html`,'utf8').trim()+'\n\n')}
-  body=body.replace(/\]\(\/(?!\/)/g,`](${n.site}/`);
-  const slug=`more-topics/${f}`;mkdirSync('src/content/docs/more-topics',{recursive:true});
-  writeFileSync(`src/content/docs/${slug}.md`,`---\ntitle: ${JSON.stringify(n.title)}\n---\n\n<p class="source">Copied word for word from <a href="${n.source}">${n.original}</a> in the official ${n.author} documentation. © ${n.owner}, <a href="${n.licenseUrl}">${n.license}</a>.</p>\n\n${body}\n\n<section class="read-more">\n\n## Read more\n\nThese articles are free to read, and you don't need to log in.\n\n${n.read.map(([u,t,a])=>`- [${t}](${u}) by ${a}`).join('\n')}\n\n</section>\n`);
-  return{...n,slug,changes:'Text unchanged; the picture is redrawn with the same content. The "Read more" list is ours.'};
+// A long source ("split") becomes one page per chapter, in the same order, under the page it belongs to ("under").
+const MORE=['event-streaming','kafka-design'];
+const more=MORE.flatMap(f=>{
+  const [,head,raw]=readFileSync(`more/${f}.md`,'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/),n={read:[],figure:[]};
+  for(const l of head.split('\n')){const i=l.indexOf(': '),k=l.slice(0,i),v=l.slice(i+2);if(k==='read'||k==='figure')n[k].push(v.split(k==='read'?' | ':' '));else n[k]=v}
+  let text=raw.replace(/<!--[\s\S]*?-->/,'').trim();
+  for(const[img,name]of n.figure){const old=new RegExp(`!\\[\\]\\(${img.replace(/[.{}]/g,'\\$&')}\\) ?`);if(!old.test(text))throw new Error('No such picture in '+f);text=text.replace(old,()=>readFileSync(`more/figures/${name}.html`,'utf8').trim()+'\n\n')}
+  text=text.replaceAll('/{version}/',`/${n.versionPath}/`).replace(/\]\(\/(?!\/)/g,`](${n.site}/`);
+  const parts=n.split?text.split(/^## /m).filter(x=>x.trim()).map(x=>{const[t,...rest]=x.split('\n');return{title:t.trim(),body:rest.join('\n').replace(/^###/gm,'##').trim()}}):[{title:n.title,body:text}];
+  for(const[c]of n.read)if(c!=='*'&&!parts.some(p=>p.title===c))throw new Error(`No chapter "${c}" in ${f}`);
+  return parts.map(({title,body})=>{
+    const id=new Slugger().slug(title),slug=n.split?`more-topics/${n.under}/${id}`:`more-topics/${f}`,source=n.split?`${n.source}#${id}`:n.source,original=n.split?`${n.original}: ${title}`:n.original;
+    const read=n.read.filter(([c])=>c==='*'||c===title),pictures=(body.match(/<figure class="sketch">/g)??[]).length;
+    mkdirSync(`src/content/docs/${slug.split('/').slice(0,-1).join('/')}`,{recursive:true});
+    writeFileSync(`src/content/docs/${slug}.md`,`---\ntitle: ${JSON.stringify(title)}\n---\n\n<p class="source">Copied word for word from <a href="${source}">${original}</a> in the official ${n.author} ${n.version} documentation. © ${n.owner}, <a href="${n.licenseUrl}">${n.license}</a>.</p>\n\n${body}\n${read.length?`\n<section class="read-more">\n\n## Read more\n\n${read.length>1?'These articles are':'This article is'} free to read, and you don't need to log in.\n\n${read.map(([,u,t,a])=>`- [${t}](${u}) by ${a}`).join('\n')}\n\n</section>\n`:''}`);
+    return{...n,title,menu:n.menu??title,original,source,slug,under:n.under&&`more-topics/${n.under}`,changes:`Text unchanged${pictures?`; the ${pictures>1?'pictures are':'picture is'} redrawn with the same content`:''}.${read.length?' The "Read more" list is ours.':''}`};
+  });
 });
 // Notes sit under their section in the menu, or under the whole topic when the index doesn't list that section
 const indexed=new Set([...JSON.stringify(pages.find(p=>p.slug===INDEX).body.find(t=>t.type==='list')).matchAll(/"href":"#([^"]+)"/g)].map(m=>m[1]));
@@ -128,7 +135,7 @@ writeFileSync('src/data/explained.json',JSON.stringify(Object.fromEntries(notes.
 writeFileSync('src/data/index.json',JSON.stringify({
   title:pages[at].title,
   order:[...pages,...more].map(p=>({label:p.title,slug:p.slug})),
-  more:more.map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),
+  more:more.filter(n=>!n.under).map(n=>({label:n.menu,page:n.slug,id:'',items:more.filter(c=>c.under===n.slug).map(c=>({label:c.menu,page:c.slug,id:'',items:[]}))})),
   guide:pages.filter(p=>!p.solution&&!inIndex.has(p.slug)).map(p=>({label:p.title,page:p.slug,id:'',items:[...notes.filter(n=>n.parent===p.slug).map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),...solved.filter(s=>s.parent===p.slug).map(s=>({label:s.title,page:s.slug,id:'',items:notes.filter(n=>n.parent===s.slug).map(n=>({label:n.menu,page:n.slug,id:'',items:[]}))}))]})),
   items:topics
 },null,1)+'\n');

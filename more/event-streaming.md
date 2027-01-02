@@ -3,14 +3,15 @@ title: Event streaming
 menu: Event streaming
 original: Introduction
 author: Apache Kafka
-source: https://github.com/apache/kafka/blob/trunk/docs/getting-started/introduction.md
+version: 4.4
+source: https://github.com/apache/kafka/blob/4.4/docs/getting-started/introduction.md
 site: https://kafka.apache.org
 owner: The Apache Software Foundation
 license: Apache License 2.0
 licenseUrl: https://www.apache.org/licenses/LICENSE-2.0
 figure: /images/streams-and-tables-p1_p4.png kafka-partitions
-read: https://martinfowler.com/articles/201701-event-driven.html | What do you mean by “Event-Driven”? | Martin Fowler
-read: https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber | Publisher-Subscriber pattern | Microsoft
+read: * | https://martinfowler.com/articles/201701-event-driven.html | What do you mean by “Event-Driven”? | Martin Fowler
+read: * | https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber | Publisher-Subscriber pattern | Microsoft
 ---
 
 <!--

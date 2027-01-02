@@ -17,6 +17,23 @@ const bars=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat();
 const playing=(id,t,i,y,k)=>[id,t,60+90*i,y,70,54,k,null,1,20];
 const places=(id,y,kinds,texts)=>[...kinds].map((k,i)=>[id+i,texts?texts[i]:String(i+1),38+(kinds.length>6?57.5:80)*i,y,kinds.length>6?50:72,46,{t:'db2',f:'cache',n:'new',u:'user'}[k],null,1,texts?15:17]);
 export const ours={
+// Cache eviction policy
+'evict-full':{w:480,h:196,about:'The cache has three places, and all of them are taken: Weather, Sports and Recipe. The new article, Election, wants to come in, so one of the three has to leave. The database keeps all the articles.',
+ boxes:[['n','Election',62,48,96,46,'new',null,1,17],['a','Weather',222,48,92,46,'cache',null,1,17],['b','Sports',320,48,92,46,'cache',null,1,17],['c','Recipe',418,48,92,46,'cache',null,1,17],['d','Database: all articles',320,154,220,58,'db',null,1,17]],
+ edges:[P('M112 48H172','green'),P('M320 73V121','red',2)],notes:[['Who has to leave?',334,92]],
+ legend:[['new','The new article'],['cache','The cache: it is full'],['db','Nothing is lost here'],['-green','Wants to come in'],['-red.2','Only the copy leaves']]},
+'evict-rules':{w:480,h:196,about:'Each rule removes a different article. FIFO removes Weather, which was added first. LRU removes Sports, which nobody has read for the longest time. LFU removes Recipe, which was read least often.',
+ boxes:[['Weather36','Weather',210,36,92,40,'gone',null,1,17],['Sports36','Sports',314,36,92,40,'cache',null,1,17],['Recipe36','Recipe',418,36,92,40,'cache',null,1,17],['Weather98','Weather',210,98,92,40,'cache',null,1,17],['Sports98','Sports',314,98,92,40,'gone',null,1,17],['Recipe98','Recipe',418,98,92,40,'cache',null,1,17],['Weather160','Weather',210,160,92,40,'cache',null,1,17],['Sports160','Sports',314,160,92,40,'cache',null,1,17],['Recipe160','Recipe',418,160,92,40,'gone',null,1,17]],
+ edges:[],notes:[['FIFO: added',12,16],['first',12,38],['LRU: unread',12,78],['the longest',12,100],['LFU: read',12,140],['least often',12,162]],
+ legend:[['cache','Stays in the cache'],['gone','Has to leave']]},
+'evict-scan':{w:480,h:212,about:'Before the night, the cache holds Election, Weather, Sports and Traffic, which many people read. A program reads four old articles once. With LRU, the old articles push out all the popular ones.',
+ boxes:[['p0','Election',186,46,76,44,'cache',null,1,15],['p1','Weather',270,46,76,44,'cache',null,1,15],['p2','Sports',354,46,76,44,'cache',null,1,15],['p3','Traffic',438,46,76,44,'cache',null,1,15],['o0','Old 1',186,166,76,44,'gone',null,1,15],['o1','Old 2',270,166,76,44,'gone',null,1,15],['o2','Old 3',354,166,76,44,'gone',null,1,15],['o3','Old 4',438,166,76,44,'gone',null,1,15]],
+ edges:[P('M312 72V140','red')],notes:[['In the evening',12,38],['In the morning',12,158],['At night, a program',150,84],['reads the archive',150,106]],
+ legend:[['cache','Popular: many people read them'],['gone','Read once and never again'],['-red','LRU replaces everything']]},
+'evict-ttl':{w:480,h:212,about:'There are two ways out of the cache. An entry is evicted because there is no space for a new one. An entry expires because its time is up, even if there is enough space.',
+ boxes:[['c','Cache',74,106,112,70,'cache',null,1,18],['e','Evicted|no space',396,50,132,60,'gone',null,1,17],['x','Expired|time is up',396,162,132,60,'user',null,1,17]],
+ edges:[P('M132 94C200 84 240 54 327 50','red'),P('M132 118C200 128 240 158 327 162','orange')],notes:[['Keeps it small',176,36],['Keeps it fresh',176,160]],
+ legend:[['cache','Holds the copies'],['gone','A new entry needs the place'],['user','For example, after 5 minutes'],['-red','The policy chooses it'],['-orange','The clock decides']]},
 // Agreement between servers
 'agree-split':{w:480,h:212,about:'The connection between Server A and Server B is broken. Anna takes out 80 euros through Server A, and Ben takes out 80 euros through Server B. Both servers believe that they are the leader, and both say yes.',
  boxes:[['a','Anna',54,48,84,46,'net',null,1,17],['b','Ben',54,164,84,46,'net',null,1,17],['s1','Server A|“I’m the leader”',330,48,148,58,'user',null,1,16],['s2','Server B|“I’m the leader”',330,164,148,58,'user',null,1,16]],

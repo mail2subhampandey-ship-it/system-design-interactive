@@ -208,6 +208,10 @@
   {
    "label": "Agreement between servers",
    "slug": "more-topics/agreement-between-servers"
+  },
+  {
+   "label": "Cache eviction policy",
+   "slug": "more-topics/cache-eviction-policy"
   }
  ],
  "more": [
@@ -250,6 +254,12 @@
   {
    "label": "Agreement between servers",
    "page": "more-topics/agreement-between-servers",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Cache eviction policy",
+   "page": "more-topics/cache-eviction-policy",
    "id": "",
    "items": []
   }

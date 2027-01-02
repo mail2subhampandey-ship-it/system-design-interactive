@@ -354,7 +354,14 @@
      "label": "Step 2: Review the scalability article",
      "page": "system-design-topics-start-here",
      "id": "step-2-review-the-scalability-article",
-     "items": []
+     "items": [
+      {
+       "label": "Article notes",
+       "page": "system-design-topics-start-here/scalability-articles",
+       "id": "",
+       "items": []
+      }
+     ]
     },
     {
      "label": "Next steps",

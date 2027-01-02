@@ -1,7 +1,7 @@
 ---
 title: "Scalability video lecture: notes"
 prev: {"link":"/system-design-interactive/system-design-topics-start-here/","label":"System design topics: start here"}
-next: {"link":"/system-design-interactive/performance-vs-scalability/","label":"Performance vs scalability"}
+next: {"link":"/system-design-interactive/system-design-topics-start-here/scalability-articles/","label":"Scalability articles: notes"}
 ---
 
 These notes follow David Malan's [Scalability Lecture at Harvard](https://www.youtube.com/watch?v=-W9F__D3oY4) (CS75, summer 2012) in the order he teaches it, rewritten in plain words. Times like [7:15](https://www.youtube.com/watch?v=-W9F__D3oY4&t=435s) open the video at that point.

@@ -15,6 +15,6 @@ title: "Object-oriented design interview questions with solutions"
 | Design a call center | [Solution](../design-call-center/) <a class="extra" href="/system-design-interactive/design-call-center/call-center-explained/" aria-label="Read the full explanation: Design a call center: explained">Read the full explanation</a>  |
 | Design a deck of cards | [Solution](../design-deck-of-cards/) <a class="extra" href="/system-design-interactive/design-deck-of-cards/deck-of-cards-explained/" aria-label="Read the full explanation: Design a deck of cards: explained">Read the full explanation</a>  |
 | Design a parking lot | [Solution](../design-parking-lot/) <a class="extra" href="/system-design-interactive/design-parking-lot/parking-lot-explained/" aria-label="Read the full explanation: Design a parking lot: explained">Read the full explanation</a>  |
-| Design a chat server | [Solution](../design-online-chat/)  |
+| Design a chat server | [Solution](../design-online-chat/) <a class="extra" href="/system-design-interactive/design-online-chat/online-chat-explained/" aria-label="Read the full explanation: Design an online chat: explained">Read the full explanation</a>  |
 | Design a circular array | [Contribute](../contributing/)  |
 | Add an object-oriented design question | [Contribute](../contributing/) |

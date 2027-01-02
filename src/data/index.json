@@ -374,7 +374,14 @@
      "label": "Design an online chat",
      "page": "design-online-chat",
      "id": "",
-     "items": []
+     "items": [
+      {
+       "label": "Online chat explained",
+       "page": "design-online-chat/online-chat-explained",
+       "id": "",
+       "items": []
+      }
+     ]
     }
    ]
   }

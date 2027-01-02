@@ -17,6 +17,23 @@ const bars=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat();
 const playing=(id,t,i,y,k)=>[id,t,60+90*i,y,70,54,k,null,1,20];
 const places=(id,y,kinds,texts)=>[...kinds].map((k,i)=>[id+i,texts?texts[i]:String(i+1),38+(kinds.length>6?57.5:80)*i,y,kinds.length>6?50:72,46,{t:'db2',f:'cache',n:'new',u:'user'}[k],null,1,texts?15:17]);
 export const ours={
+// Design an online chat, explained
+'chat-classes':{w:480,h:180,about:'A UserService looks after Users. A User takes part in Chats, and a Chat contains Messages. PrivateChat and GroupChat are two kinds of Chat.',
+ boxes:[['s','UserService',64,42,116,46,'net',null,1,17],['u','User',188,42,70,46,'user',null,1,17],['c','Chat',292,42,70,46,'app',null,1,17],['m','Message',422,42,96,46,'cache',null,1,17],['p','PrivateChat',222,148,116,42,'db2',null,1,16],['g','GroupChat',362,148,116,42,'db2',null,1,16]],
+ edges:[P('M125 42H150','blue'),P('M226 42H254','green',4),P('M330 42H371','blue'),P('M222 126C222 95 265 95 278 68',null,2),P('M362 126C362 95 319 95 306 68',null,2)],notes:[],
+ legend:[['net','Looks after all the users'],['user','A person'],['app','What both kinds of chats share'],['cache','One piece of text'],['db2','The two kinds of chats'],['-blue','Contains many of these'],['-green.4','Each one knows the other'],['-.2','Is a kind of']]},
+'chat-friends':{w:480,h:196,about:'After Ana sends a request, neither has a new friend, and Ana is added to the requests of Maya. After Maya approves, Ana is removed from the requests, Maya is added to the friends of Ana, and Ana is added to the friends of Maya.',
+ boxes:[['a1','Nobody',80,76,140,42,'app',null,1,16],['b1','Nobody',240,76,140,42,'app',null,1,16],['c1','Ana',400,76,140,42,'new',null,1,16],['a2','Maya',80,166,140,42,'new',null,1,16],['b2','Ana',240,166,140,42,'new',null,1,16],['c2','Ana',400,166,140,42,'gone',null,1,16]],
+ edges:[],notes:[["Ana's friends",34,4],["Maya's friends",188,4],["Maya's requests",344,4],['1. Ana sends a request',10,32],['2. Maya approves it',10,122]],
+ legend:[['app','Nothing is stored here yet'],['new','A name that is added'],['gone','A name that is removed']]},
+'chat-shared':{w:480,h:206,about:'In the wrong way, Ana has one chat with the message Hello, and Maya has another chat with the message Hi, Ana. In the right way, both Ana and Maya point to the same chat, which holds both messages.',
+ boxes:[['a','Ana',44,62,72,42,'user',null,1,17],['x','Hello!',172,62,110,46,'gone',null,1,16],['y','Hi, Ana!',308,62,110,46,'gone',null,1,16],['b','Maya',436,62,72,42,'user',null,1,17],['a2','Ana',44,166,72,42,'user',null,1,17],['c','Hello!|Hi, Ana!',240,166,150,58,'new',null,1,16],['b2','Maya',436,166,72,42,'user',null,1,17]],
+ edges:[P('M83 62H114','red'),P('M397 62H366','red'),P('M83 166H162','green'),P('M397 166H318','green')],notes:[['Two chats: neither sees what the other wrote',8,8],['One chat: both see everything',8,108]],
+ legend:[['user','A person'],['gone','Two separate chats, which is wrong'],['new','One chat for both, which is right'],['-red','Each has a different chat'],['-green','Both have the same chat']]},
+'chat-history':{w:480,h:214,about:'A group has five messages. Leo joins after the third one. In the first way, Leo can read all five messages. In the second way, Leo can read only messages 4 and 5, which were written after he joined.',
+ boxes:[...[0,1,2,3,4].map(i=>['a'+i,String(i+1),52+92*i+(i>2?8:0),62,76,42,'new',null,1,17]),...[0,1,2,3,4].map(i=>['b'+i,String(i+1),52+92*i+(i>2?8:0),172,76,42,i>2?'new':'db2',null,1,17])],
+ edges:[P('M286 34V90','blue',3),P('M286 144V200','blue',3)],notes:[['Leo reads everything, as in our code',8,8],['Leo reads only what comes after he joined',8,112]],
+ legend:[['new','A message that Leo can read'],['db2','A message that is hidden from Leo'],['-blue.3','The moment when Leo joins']]},
 // Design a parking lot, explained
 'parking-fit':{w:480,h:222,about:'A motorcycle fits in motorcycle, compact and large spots. A car fits in compact and large spots, but not in motorcycle spots. A bus fits only in large spots, and needs five in a row.',
  boxes:[['m','Motorcycle',64,60,112,42,'net',null,1,16],['c','Car',64,122,112,42,'net',null,1,16],['b','Bus',64,184,112,42,'net',null,1,16],...[['mm','Yes',0,0],['mc','Yes',1,0],['ml','Yes',2,0],['cm','No',0,1],['cc','Yes',1,1],['cl','Yes',2,1],['bm','No',0,2],['bc','No',1,2]].map(([i,t,x,y])=>[i,t,190+110*x,60+62*y,96,42,t==='Yes'?'new':'gone',null,1,16]),['bl','5 in a row',410,184,96,42,'cache',null,1,16]],

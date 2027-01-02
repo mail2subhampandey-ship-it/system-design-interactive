@@ -13,7 +13,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:22rem minmax(0,1fr)}
 .task h2,.out h2{margin:1.5rem 0 .5rem;font:700 1.05rem/1.35 "Inter Tight",Inter,sans-serif}.task h2:first-child{margin-top:0}
 blockquote{margin:0;padding:.75rem 1rem;border-radius:6px;background:var(--on);font-weight:600}
 .task p{margin:.4rem 0}.task ul{margin:.6rem 0;padding-left:1.2rem}.task li+li{margin-top:.35rem}code{font:.9em "JetBrains Mono",monospace}
-details{border-bottom:1px solid var(--line)}summary{padding:.5rem 0;cursor:pointer}details p{margin:0 0 .7rem 1.1rem;color:var(--soft)}
+details{border-bottom:1px solid var(--line)}summary{padding:.5rem 0;cursor:pointer}details ul{margin:0 0 .7rem;color:var(--soft)}details p{margin:0 0 .7rem 1.1rem;color:var(--soft)}
 .steps{list-style:none;margin:0;padding:0}.steps li{display:grid;grid-template-columns:4.6rem 1fr;gap:.5rem;padding:.4rem .5rem;border-radius:6px;margin:0!important}.steps b{font-weight:600;color:var(--soft)}.steps [aria-current]{background:var(--on)}
 .work{min-width:0;min-height:0;display:flex;flex-direction:column}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.5rem .75rem;border-bottom:1px solid var(--line)}.files{display:flex;gap:.35rem;margin-right:auto}.files button{border-color:transparent;font-family:"JetBrains Mono",monospace;font-size:.85rem}.files [aria-pressed=true]{background:var(--on)}

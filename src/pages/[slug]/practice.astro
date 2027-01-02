@@ -30,6 +30,7 @@ const base=import.meta.env.BASE_URL.replace(/\/?$/,'/'),code=p.kind==='code';
   <h2>Questions you could ask</h2>
   <p>Think of your own questions first. Then open one to see the answer.</p>
   {p.questions.map(([q,a]:string[])=><details><summary>{q}</summary><p>{a}</p></details>)}
+  {p.numbers&&<><h2>Your rough numbers</h2><p>Calculate them yourself first, from the answers above.</p><details><summary>Check your rough numbers</summary><ul>{p.numbers.map((w:string)=><li>{w}</li>)}</ul></details></>}
   <h2>How to use 45 minutes</h2>
   <ol class="steps">{p.steps.map(([a,b,t]:any)=><li data-from={a} data-to={b}><b>{`${a} to ${b}`}</b><span>{t}</span></li>)}</ol>
   <h2>What they may ask next</h2>

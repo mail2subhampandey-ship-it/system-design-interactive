@@ -228,6 +228,10 @@
   {
    "label": "Splitting a big database",
    "slug": "more-topics/splitting-a-database"
+  },
+  {
+   "label": "Changing a live database",
+   "slug": "more-topics/changing-a-live-database"
   }
  ],
  "more": [
@@ -300,6 +304,12 @@
   {
    "label": "Splitting a big database",
    "page": "more-topics/splitting-a-database",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Changing a live database",
+   "page": "more-topics/changing-a-live-database",
    "id": "",
    "items": []
   }

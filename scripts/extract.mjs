@@ -64,6 +64,7 @@ const FURTHER=[
   ['database','Like federation, there is no single central master serializing writes, allowing you to write in parallel with increased throughput.','splitting-a-database'],
   ['database','to help track performance issues.','monitoring'],
   ['database','Writes could also be slower since the index also needs to be updated.','changing-a-live-database'],
+  ['database',"Frequently accessed ('hot') tables",'distributed-counter'],
   ['cache',"keep 'hot' data in RAM.",'cache-eviction-policy'],
   ['cache','which can cause a noticeable delay.','cache-stampede'],
   ['cache','or by using write-through.','old-values-in-the-cache'],
@@ -126,7 +127,7 @@ for(const n of notes){
   writeFileSync(`src/content/docs/${n.slug}.md`,`---\ntitle: ${JSON.stringify(n.title)}\nprev: ${link(n.parent)}\nnext: ${link(n.next)}\n---\n${body}`);
 }
 // More topics the original doesn't cover (more/*.md): each page explains one idea in our words and links to the official documents
-const MORE=['event-streaming','handling-failures','idempotency','outbox','rate-limiting','live-updates','unique-ids','monitoring','agreement-between-servers','cache-eviction-policy','cache-stampede','old-values-in-the-cache','splitting-a-database','changing-a-live-database','job-scheduler','background-job-queue'];
+const MORE=['event-streaming','handling-failures','idempotency','outbox','rate-limiting','live-updates','unique-ids','monitoring','agreement-between-servers','cache-eviction-policy','cache-stampede','old-values-in-the-cache','splitting-a-database','changing-a-live-database','job-scheduler','background-job-queue','distributed-counter'];
 const more=MORE.map(f=>{
   const [,title,raw]=readFileSync(`more/${f}.md`,'utf8').match(/^---\ntitle: (.+)\n---\n([\s\S]*)$/),slug=`more-topics/${f}`;
   const body=raw.trim().replace(/\]\(guide:([\w-]+)\)/g,(m,id)=>`](${full(id)})`)

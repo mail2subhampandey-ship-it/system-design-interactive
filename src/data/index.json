@@ -244,6 +244,10 @@
   {
    "label": "Background job queue",
    "slug": "more-topics/background-job-queue"
+  },
+  {
+   "label": "Distributed counter",
+   "slug": "more-topics/distributed-counter"
   }
  ],
  "more": [
@@ -340,6 +344,12 @@
   {
    "label": "Background job queue",
    "page": "more-topics/background-job-queue",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Distributed counter",
+   "page": "more-topics/distributed-counter",
    "id": "",
    "items": []
   }

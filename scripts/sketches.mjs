@@ -239,6 +239,15 @@ export const ours={
  boxes:[['a','1. Ticket 7,|reads 10',128,40,104,56,'cache',null,1,17],['c','3. Ticket 7:|refused',292,40,106,56,'gone',null,1,17],['d','4. Ticket 8,|saves 12',416,40,108,56,'net',null,1,17],['b','2. Changes it to 12,|cancels ticket 7',212,128,180,56,'new',null,1,17]],
  edges:[P('M183 40H235','gray',1),P('M76 182H468','gray')],notes:[['Readers',2,40],['Shop',2,128],['Time',2,182]],
  legend:[['cache','Anna may save a value'],['new','The ticket is no longer valid'],['gone','The old 10 stays out'],['net','The next reader saves the new price'],['-gray.1','Anna’s request is slow'],['-gray','Time']]},
+// Distributed counter
+'counter-slots':{w:480,h:212,about:'Many people like the video. Each like goes to a random slot. The slots hold 301, 298 and 305 likes. A small program adds them up and shows 904.',
+ boxes:[['u','Likes',54,106,80,48,'user',null,1,17],['a','Slot 1: 301',216,34,112,56,'db',null,1,17],['b','Slot 2: 298',216,106,112,56,'db',null,1,17],['c','Slot 3: 305',216,178,112,56,'db',null,1,17],['s','904 likes',410,106,104,52,'new',null,1,17]],
+ edges:[P('M99 92C120 64 134 46 154 40','blue'),P('M99 106H154','blue'),P('M99 120C120 148 134 166 154 172','blue'),P('M276 40C316 48 340 64 356 84','green'),P('M276 106H352','green'),P('M276 172C316 164 340 148 356 128','green')],notes:[],
+ legend:[['user','Many people at the same time'],['db','Each slot holds a part of the number'],['new','The sum, which everybody sees'],['-blue','Each like goes to a random slot'],['-green','Added up every few seconds']]},
+'counter-batch':{w:480,h:212,about:'Server 1 collects 850 likes and server 2 collects 720 likes in one second. Each server then sends only one message to the database.',
+ boxes:[['a','850 likes',62,48,100,44,'user',null,1,17],['b','720 likes',62,164,100,44,'user',null,1,17],['s','Server 1',230,48,92,48,'app',null,1,17],['t','Server 2',230,164,92,48,'app',null,1,17],['d','Counter',418,106,96,58,'db',null,1,17]],
+ edges:[P('M117 48H179','gray'),P('M117 164H179','gray'),P('M281 48C324 50 352 64 372 84','green'),P('M281 164C324 162 352 148 372 128','green')],notes:[['+850',318,34],['+720',318,182]],
+ legend:[['user','What happens in one second'],['app','Counts in its own memory'],['db','Gets 2 changes instead of 1,570'],['-gray','Every single like'],['-green','One message per second']]},
 // Rate limiting
 'rate-place':{w:480,h:212,about:'A normal user and a broken script both send requests to the rate limiter. The requests of the normal user go on to the servers. The script is over its limit, so the limiter sends its requests back with the answer 429, and they never reach the servers.',
  boxes:[['u','Normal|user',56,52,94,58,'user',null,1,17],['x','Broken|script',56,160,94,58,'gone',null,1,17],['l','Rate|limiter',256,106,104,66,'net',null,1,17],['s','Servers',422,106,98,54,'app',null,1,17]],

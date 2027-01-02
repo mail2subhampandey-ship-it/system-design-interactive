@@ -316,7 +316,7 @@ Sample data well-suited for NoSQL:
 * Rapid ingest of clickstream and log data
 * Leaderboard or scoring data
 * Temporary data, such as a shopping cart
-* Frequently accessed ('hot') tables
+* Frequently accessed ('hot') tables <a class="extra" href="/system-design-interactive/more-topics/distributed-counter/">Read more: Distributed counter</a>
 * Metadata/lookup tables
 
 ##### Source(s) and further reading: SQL or NoSQL

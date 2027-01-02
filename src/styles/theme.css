@@ -22,3 +22,5 @@ h1,h2,h3,h4,h5{font-family:"Inter Tight",Inter,system-ui,sans-serif}
 .sl-markdown-content .extra{margin-block:1.25rem;padding:.8rem 1rem;border-radius:6px;background:var(--menu-on)}.sl-markdown-content .extra a{font-weight:600}
 /* Checklists */
 .sl-markdown-content li:has(>input[type=checkbox]){list-style:none}.sl-markdown-content ul:has(>li>input[type=checkbox]){padding-inline-start:.25rem}
+/* Wide tables scroll instead of squeezing */
+.sl-markdown-content .wide{overflow-x:auto}.sl-markdown-content .wide table{display:table;width:max-content;max-width:none}.sl-markdown-content .wide :is(td,th){border:1px solid var(--sl-color-hairline);padding:.35rem .6rem;max-width:22rem}.sl-markdown-content .wide caption{text-align:start;font-weight:600;padding-block:.4rem}

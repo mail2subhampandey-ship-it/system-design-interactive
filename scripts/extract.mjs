@@ -97,7 +97,7 @@ const tree=l=>l.items.map(i=>{
   return{label:a.text,...w,items:[...notes.filter(n=>n.deep?n.parent===w.page&&!w.id:n.under===a.href.slice(1)).map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),...(sub?tree(sub):[])]};
 });
 const at=pages.findIndex(p=>p.slug===INDEX),topics=tree(pages[at].body.find(t=>t.type==='list')),inIndex=new Set(topics.map(t=>t.page));
-writeFileSync('src/data/deep.json',JSON.stringify(Object.fromEntries(notes.filter(n=>n.deep).map(({slug,title,author,source,license,licenseUrl})=>[slug,{title,author,source,license,licenseUrl}])),null,1));
+writeFileSync('src/data/deep.json',JSON.stringify(Object.fromEntries(notes.filter(n=>n.deep).map(({slug,title,author,source,license,licenseUrl,changes})=>[slug,{title,author,source,license,licenseUrl,changes}])),null,1));
 writeFileSync('src/data/index.json',JSON.stringify({
   title:pages[at].title,
   order:pages.map(p=>({label:p.title,slug:p.slug})),

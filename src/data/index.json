@@ -463,7 +463,14 @@
    "label": "Domain name system",
    "page": "domain-name-system",
    "id": "",
-   "items": []
+   "items": [
+    {
+     "label": "Wikipedia article",
+     "page": "domain-name-system/wikipedia-domain-name-system",
+     "id": "",
+     "items": []
+    }
+   ]
   },
   {
    "label": "Content delivery network",

@@ -3,9 +3,8 @@ title: "Scalability articles: notes"
 parent: system-design-topics-start-here
 next: performance-vs-scalability
 under: step-2-review-the-scalability-article
-label: Read the notes on all four articles
-instead: reading the articles
 menu: Article notes
+beside: https://web.archive.org/web/20221030091841/http://www.lecloud.net/tagged/scalability/chrono https://web.archive.org/web/20220530193911/https://www.lecloud.net/post/7295452622/scalability-for-dummies-part-1-clones#part-1-clones https://web.archive.org/web/20220602114024/https://www.lecloud.net/post/7994751381/scalability-for-dummies-part-2-database#part-2-databases https://web.archive.org/web/20230126233752/https://www.lecloud.net/post/9246290032/scalability-for-dummies-part-3-cache#part-3-caches https://web.archive.org/web/20220926171507/https://www.lecloud.net/post/9699762917/scalability-for-dummies-part-4-asynchronism#part-4-asynchronism
 ---
 
 These notes follow Sebastian Kreutzberger's four-part series "Scalability for Dummies" (2011) in the order he wrote it, rewritten in plain words. The originals: [clones](https://web.archive.org/web/20220530193911/https://www.lecloud.net/post/7295452622/scalability-for-dummies-part-1-clones), [databases](https://web.archive.org/web/20220602114024/https://www.lecloud.net/post/7994751381/scalability-for-dummies-part-2-database), [caches](https://web.archive.org/web/20230126233752/https://www.lecloud.net/post/9246290032/scalability-for-dummies-part-3-cache) and [asynchronism](https://web.archive.org/web/20220926171507/https://www.lecloud.net/post/9699762917/scalability-for-dummies-part-4-asynchronism).

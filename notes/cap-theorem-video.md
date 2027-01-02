@@ -3,10 +3,9 @@ title: "The CAP theorem video: notes"
 parent: availability-vs-consistency
 section: Source(s) and further reading
 next: consistency-patterns
-label: Read the notes on "The CAP theorem" video
-instead: watching it
 menu: CAP video notes
 video: k-Yaq8AHlFA
+beside: https://www.youtube.com/watch?v=k-Yaq8AHlFA
 ---
 
 These notes follow the video [The CAP theorem](https://www.youtube.com/watch?v=k-Yaq8AHlFA) (7 minutes) in its own order, rewritten in plain words. Times like [t 0:35] open the video at that point.

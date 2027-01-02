@@ -33,8 +33,4 @@ AP is a good choice if the business needs to allow for [eventual consistency](..
 * [CAP theorem revisited](https://robertgreiner.com/cap-theorem-revisited/)
 * [A plain english introduction to CAP theorem](http://ksat.me/a-plain-english-introduction-to-cap-theorem)
 * [CAP FAQ](https://github.com/henryr/cap-faq)
-* [The CAP theorem](https://www.youtube.com/watch?v=k-Yaq8AHlFA)
-
-
-
-<aside class="extra"><a href="/system-design-interactive/availability-vs-consistency/cap-theorem-video/">Read the notes on "The CAP theorem" video</a> on this site instead of watching it.</aside>
+* [The CAP theorem](https://www.youtube.com/watch?v=k-Yaq8AHlFA) <a class="extra" href="/system-design-interactive/availability-vs-consistency/cap-theorem-video/" aria-label="Read our notes: The CAP theorem video">Read our notes</a>

@@ -13,10 +13,6 @@ Security is a broad topic.  Unless you have considerable experience, a security 
 
 ### Source(s) and further reading
 
-* [API security checklist](https://github.com/shieldfy/API-Security-Checklist)
+* [API security checklist](https://github.com/shieldfy/API-Security-Checklist) <a class="extra" href="/system-design-interactive/security/api-security-checklist/" aria-label="Read it on this site: API Security Checklist">Read it on this site</a>
 * [Security guide for developers](https://github.com/FallibleInc/security-guide-for-developers)
 * [OWASP top ten](https://www.owasp.org/index.php/OWASP_Top_Ten_Cheat_Sheet)
-
-
-
-<aside class="extra"><a href="/system-design-interactive/security/api-security-checklist/">Go deeper: read the full API Security Checklist</a> on this site instead of opening GitHub.</aside>

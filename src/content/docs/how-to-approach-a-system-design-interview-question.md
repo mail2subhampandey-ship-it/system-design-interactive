@@ -66,9 +66,5 @@ Check out the following links to get a better idea of what to expect:
 
 * [How to ace a systems design interview](https://web.archive.org/web/20210505130322/https://www.palantir.com/2011/10/how-to-rock-a-systems-design-interview/)
 * [The system design interview](http://www.hiredintech.com/system-design)
-* [Intro to Architecture and Systems Design Interviews](https://www.youtube.com/watch?v=ZgdS0EUmn70)
+* [Intro to Architecture and Systems Design Interviews](https://www.youtube.com/watch?v=ZgdS0EUmn70) <a class="extra" href="/system-design-interactive/how-to-approach-a-system-design-interview-question/architecture-interview-video/" aria-label="Read our notes: Intro to architecture and systems design interviews">Read our notes</a>
 * [System design template](https://leetcode.com/discuss/career/229177/My-System-Design-Template)
-
-
-
-<aside class="extra"><a href="/system-design-interactive/how-to-approach-a-system-design-interview-question/architecture-interview-video/">Read the notes on the "Intro to Architecture and Systems Design Interviews" video</a> on this site instead of watching it.</aside>

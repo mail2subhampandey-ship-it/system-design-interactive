@@ -85,7 +85,7 @@ Federation (or functional partitioning) splits up databases by function.  For ex
 
 ##### Source(s) and further reading: federation
 
-* [Scaling up to your first 10 million users](https://www.youtube.com/watch?v=kKjm4ehYiMs)
+* [Scaling up to your first 10 million users](https://www.youtube.com/watch?v=kKjm4ehYiMs) <a class="extra" href="/system-design-interactive/database/scaling-to-10-million-users/" aria-label="Read our notes: Scaling up to your first 10 million users">Read our notes</a>
 
 #### Sharding
 
@@ -278,7 +278,7 @@ Graphs databases offer high performance for data models with complex relationshi
 
 * [Explanation of base terminology](http://stackoverflow.com/questions/3342497/explanation-of-base-terminology)
 * [NoSQL databases a survey and decision guidance](https://medium.com/baqend-blog/nosql-databases-a-survey-and-decision-guidance-ea7823a822d#.wskogqenq)
-* [Scalability](https://web.archive.org/web/20220602114024/https://www.lecloud.net/post/7994751381/scalability-for-dummies-part-2-database)
+* [Scalability](https://web.archive.org/web/20220602114024/https://www.lecloud.net/post/7994751381/scalability-for-dummies-part-2-database) <a class="extra" href="/system-design-interactive/system-design-topics-start-here/scalability-articles/#part-2-databases" aria-label="Read our notes: Scalability articles">Read our notes</a>
 * [Introduction to NoSQL](https://www.youtube.com/watch?v=qI_g07C_Q5I)
 * [NoSQL patterns](http://horicky.blogspot.com/2009/11/nosql-patterns.html)
 
@@ -321,9 +321,5 @@ Sample data well-suited for NoSQL:
 
 ##### Source(s) and further reading: SQL or NoSQL
 
-* [Scaling up to your first 10 million users](https://www.youtube.com/watch?v=kKjm4ehYiMs)
+* [Scaling up to your first 10 million users](https://www.youtube.com/watch?v=kKjm4ehYiMs) <a class="extra" href="/system-design-interactive/database/scaling-to-10-million-users/" aria-label="Read our notes: Scaling up to your first 10 million users">Read our notes</a>
 * [SQL vs NoSQL differences](https://www.sitepoint.com/sql-vs-nosql-differences/)
-
-
-
-<aside class="extra"><a href="/system-design-interactive/database/scaling-to-10-million-users/">Read the notes on the "Scaling up to your first 10 million users" talk</a> on this site instead of watching it.</aside>

@@ -3,10 +3,9 @@ title: "Intro to architecture and systems design interviews: notes"
 parent: how-to-approach-a-system-design-interview-question
 section: Source(s) and further reading
 next: system-design-interview-questions-with-solutions
-label: Read the notes on the "Intro to Architecture and Systems Design Interviews" video
-instead: watching it
 menu: Interview video notes
 video: ZgdS0EUmn70
+beside: https://www.youtube.com/watch?v=ZgdS0EUmn70
 ---
 
 These notes follow Jackson Gabbard's [Intro to Architecture and Systems Design Interviews](https://www.youtube.com/watch?v=ZgdS0EUmn70) (49 minutes) in the order he explains it, rewritten in plain words. He interviewed people at Facebook. Times like [t 6:40] open the video at that point.

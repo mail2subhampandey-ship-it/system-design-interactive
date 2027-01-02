@@ -19,6 +19,6 @@ h1,h2,h3,h4,h5{font-family:"Inter Tight",Inter,system-ui,sans-serif}
 .diagram .mark,.diagram .break{fill:none;stroke:#e0523c;stroke-width:3;stroke-linecap:round}.diagram .box .marktext{fill:#e0523c}:root[data-theme=dark] .diagram .box .marktext{fill:#ff8c7a}
 .diagram a:is(:hover,:focus-visible) text{text-decoration:underline}.diagram a:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
 .diagram.active :is(.edge,.box):not(.on){opacity:.28}.diagram .edge.on{stroke:#e0523c;stroke-width:3}
-.sl-markdown-content .extra{margin-block:1.25rem;padding:.8rem 1rem;border-radius:6px;background:var(--menu-on)}.sl-markdown-content .extra a{font-weight:600}
+.sl-markdown-content a.extra{display:inline-block;margin-inline-start:.15rem;padding:.1rem .6rem;border-radius:6px;background:var(--menu-on);font-size:.875em;font-weight:600;line-height:1.6;text-decoration:none;white-space:nowrap}.sl-markdown-content a.extra:hover{text-decoration:underline}
 /* Checklists */
 .sl-markdown-content li:has(>input[type=checkbox]){list-style:none}.sl-markdown-content ul:has(>li>input[type=checkbox]){padding-inline-start:.25rem}

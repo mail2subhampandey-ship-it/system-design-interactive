@@ -3,10 +3,9 @@ title: "Transactions across data centers: notes"
 parent: consistency-patterns
 section: Source(s) and further reading
 next: availability-patterns
-label: Read the notes on the "Transactions across data centers" talk
-instead: watching it
 menu: Data center talk notes
 video: srOgpXECblk
+beside: http://snarfed.org/transactions_across_datacenters_io.html
 ---
 
 These notes follow Ryan Barrett's talk [Transactions Across Datacenters](https://www.youtube.com/watch?v=srOgpXECblk) (Google I/O 2009, 1 hour) in the order he gives it, rewritten in plain words. He led the database behind Google App Engine. Times like [t 5:12] open the video at that point.

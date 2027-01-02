@@ -3,13 +3,13 @@ title: "API Security Checklist"
 parent: security
 section: Source(s) and further reading
 next: appendix
-label: Go deeper: read the full API Security Checklist
-instead: opening GitHub
 menu: API Security Checklist
 author: Shieldfy
 source: https://github.com/shieldfy/API-Security-Checklist
 license: MIT License
 licenseUrl: https://github.com/shieldfy/API-Security-Checklist/blob/master/LICENSE
+beside: https://github.com/shieldfy/API-Security-Checklist
+button: Read it on this site
 ---
 
 

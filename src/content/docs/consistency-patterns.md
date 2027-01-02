@@ -24,8 +24,4 @@ This approach is seen in file systems and RDBMSes.  Strong consistency works wel
 
 ### Source(s) and further reading
 
-* [Transactions across data centers](http://snarfed.org/transactions_across_datacenters_io.html)
-
-
-
-<aside class="extra"><a href="/system-design-interactive/consistency-patterns/transactions-across-data-centers/">Read the notes on the "Transactions across data centers" talk</a> on this site instead of watching it.</aside>
+* [Transactions across data centers](http://snarfed.org/transactions_across_datacenters_io.html) <a class="extra" href="/system-design-interactive/consistency-patterns/transactions-across-data-centers/" aria-label="Read our notes: Transactions across data centers">Read our notes</a>

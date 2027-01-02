@@ -7,7 +7,7 @@ export const GET=({props:{title,body,id},site})=>{
   // Leave code blocks alone
   const text=body.split(/(^ *```[\s\S]*?^ *```)/m).map((s,i)=>i%2?s:s
     .replace(/<svg class="diagram"[^>]*aria-label="([^"]*)"[\s\S]*?<\/svg>/g,(m,a)=>`*Diagram: ${a}*`)
-    .replace(/<aside class="extra">[\s\S]*?<\/aside>\n*/g,'')
+    .replace(/ ?<a class="extra"[^>]*>[^<]*<\/a>/g,'')
     .replace(/\]\(([^)\s]+)\)/g,(m,u)=>`](${abs(u)})`)
     .replace(/(href|src)="([^"]+)"/g,(m,a,u)=>`${a}="${abs(u)}"`)
     .replace(/<p align="center">\s*([\s\S]*?)<\/p>/g,(m,t)=>t.replace(/<img src="([^"]+)"[^>]*>/g,'![Diagram]($1)').replace(/<a href="([^"]+)">([\s\S]*?)<\/a>/g,'[$2]($1)').replace(/<br\/?>/g,'\n').replace(/<\/?(?:i|strong)>/g,'').replace(/^ +/gm,'').trim())).join('');

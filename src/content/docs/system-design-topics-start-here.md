@@ -8,7 +8,7 @@ First, you'll need a basic understanding of common principles, learning about wh
 
 ### Step 1: Review the scalability video lecture
 
-[Scalability Lecture at Harvard](https://www.youtube.com/watch?v=-W9F__D3oY4)
+[Scalability Lecture at Harvard](https://www.youtube.com/watch?v=-W9F__D3oY4) <a class="extra" href="/system-design-interactive/system-design-topics-start-here/scalability-video-lecture/" aria-label="Read our notes: Scalability video lecture">Read our notes</a>
 
 * Topics covered:
     * Vertical scaling
@@ -18,19 +18,15 @@ First, you'll need a basic understanding of common principles, learning about wh
     * Database replication
     * Database partitioning
 
-<aside class="extra"><a href="/system-design-interactive/system-design-topics-start-here/scalability-video-lecture/">Read the lecture notes</a> on this site instead of watching the video.</aside>
-
 ### Step 2: Review the scalability article
 
-[Scalability](https://web.archive.org/web/20221030091841/http://www.lecloud.net/tagged/scalability/chrono)
+[Scalability](https://web.archive.org/web/20221030091841/http://www.lecloud.net/tagged/scalability/chrono) <a class="extra" href="/system-design-interactive/system-design-topics-start-here/scalability-articles/" aria-label="Read our notes: Scalability articles">Read our notes</a>
 
 * Topics covered:
-    * [Clones](https://web.archive.org/web/20220530193911/https://www.lecloud.net/post/7295452622/scalability-for-dummies-part-1-clones)
-    * [Databases](https://web.archive.org/web/20220602114024/https://www.lecloud.net/post/7994751381/scalability-for-dummies-part-2-database)
-    * [Caches](https://web.archive.org/web/20230126233752/https://www.lecloud.net/post/9246290032/scalability-for-dummies-part-3-cache)
-    * [Asynchronism](https://web.archive.org/web/20220926171507/https://www.lecloud.net/post/9699762917/scalability-for-dummies-part-4-asynchronism)
-
-<aside class="extra"><a href="/system-design-interactive/system-design-topics-start-here/scalability-articles/">Read the notes on all four articles</a> on this site instead of reading the articles.</aside>
+    * [Clones](https://web.archive.org/web/20220530193911/https://www.lecloud.net/post/7295452622/scalability-for-dummies-part-1-clones) <a class="extra" href="/system-design-interactive/system-design-topics-start-here/scalability-articles/#part-1-clones" aria-label="Read our notes: Scalability articles">Read our notes</a>
+    * [Databases](https://web.archive.org/web/20220602114024/https://www.lecloud.net/post/7994751381/scalability-for-dummies-part-2-database) <a class="extra" href="/system-design-interactive/system-design-topics-start-here/scalability-articles/#part-2-databases" aria-label="Read our notes: Scalability articles">Read our notes</a>
+    * [Caches](https://web.archive.org/web/20230126233752/https://www.lecloud.net/post/9246290032/scalability-for-dummies-part-3-cache) <a class="extra" href="/system-design-interactive/system-design-topics-start-here/scalability-articles/#part-3-caches" aria-label="Read our notes: Scalability articles">Read our notes</a>
+    * [Asynchronism](https://web.archive.org/web/20220926171507/https://www.lecloud.net/post/9699762917/scalability-for-dummies-part-4-asynchronism) <a class="extra" href="/system-design-interactive/system-design-topics-start-here/scalability-articles/#part-4-asynchronism" aria-label="Read our notes: Scalability articles">Read our notes</a>
 
 ### Next steps
 

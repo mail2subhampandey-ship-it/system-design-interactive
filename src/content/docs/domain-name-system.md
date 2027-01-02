@@ -34,10 +34,6 @@ Services such as [CloudFlare](https://www.cloudflare.com/dns/) and [Route 53](ht
 
 ### Source(s) and further reading
 
-* [DNS architecture](https://technet.microsoft.com/en-us/library/dd197427(v=ws.10).aspx)
-* [Wikipedia](https://en.wikipedia.org/wiki/Domain_Name_System)
+* [DNS architecture](https://technet.microsoft.com/en-us/library/dd197427(v=ws.10).aspx) <a class="extra" href="/system-design-interactive/domain-name-system/dns-architecture/" aria-label="Read our notes: DNS architecture">Read our notes</a>
+* [Wikipedia](https://en.wikipedia.org/wiki/Domain_Name_System) <a class="extra" href="/system-design-interactive/domain-name-system/dns-architecture/" aria-label="Read our notes: DNS architecture">Read our notes</a>
 * [DNS articles](https://support.dnsimple.com/categories/dns/)
-
-
-
-<aside class="extra"><a href="/system-design-interactive/domain-name-system/dns-architecture/">Go deeper: read the DNS architecture notes</a> on this site instead of the long articles above.</aside>

@@ -51,7 +51,9 @@ const notes=['notes','deep'].flatMap(d=>readdirSync(d).sort().map(f=>[d,f])).map
   if(!where[n.under])throw new Error('Notes belong to a missing section: '+n.under);
   return{...n,body,deep:d==='deep',slug:`${n.parent}/${f.slice(0,-3)}`};
 });
-const extra=id=>notes.filter(n=>n.under===id).map(n=>`<aside class="extra"><a href="${BASE}/${n.slug}/">${n.label}</a> on this site instead of ${n.instead}.</aside>\n\n`).join('');
+// Each original link our notes cover ("beside" in the notes) gets a button next to it, so readers can choose either one
+const buttons=notes.flatMap(n=>n.beside.split(' ').map(b=>{const[url,at]=b.split('#');return{url,n,at:at?'#'+at:'',used:0}}));
+const beside=x=>{for(const b of buttons)x=x.replaceAll(`](${b.url})`,m=>{b.used++;return`${m} <a class="extra" href="${BASE}/${b.n.slug}/${b.at}" aria-label="${b.n.button??'Read our notes'}: ${b.n.title.replace(/: notes$/,'')}">${b.n.button??'Read our notes'}</a>`});return x};
 const path=(to,from)=>from==='index'?(to==='index'?'./':`${to}/`):to==='index'?'../':`../${to}/`;
 const missing=new Set();
 const anchor=(id,from)=>{
@@ -68,9 +70,7 @@ for(const p of pages){
     .replace(/\]\(http:\/\/i\.imgur\.com\/([^)]+)\)/g,'](images/$1)')
     .replace(/href=(https?:[^\s">]+)/g,'href="$1"')
     .replace(/https:\/\/github\.com\/donnemartin\/system-design-primer#([\w-]+)/g,(m,i)=>anchor(i,p.slug));
-  // A link to our notes goes at the end of the section it belongs to
-  let open='';const end=()=>{const e=extra(open);open='';return e};
-  const body=p.body.map(x=>(x.type==='heading'?end():'')+(x.type==='heading'&&(open=x.id),x.type==='code'?x.raw:local(x.raw)
+  const body=p.body.map(x=>x.type==='code'?x.raw:beside(local(x.raw)
     .replace(/\]\(#([^)\s]+)\)/g,(m,i)=>`](${anchor(i,p.slug)})`)
     .replace(/href="?#([^"\s>]+)"?/g,(m,i)=>`href="${anchor(i,p.slug)}"`)
     .replace(/href=(https?:[^\s">]+)/g,'href="$1"') // bare href values confuse the Markdown processor
@@ -79,9 +79,10 @@ for(const p of pages){
     .replace(/src="images\/([^"]+)"/g,(m,f)=>`src="${up}images/${image(f)}" alt="Diagram or illustration"`)
     .replace(/\]\(images\/([^)\s]+)\)/g,(m,f)=>`](${BASE}/images/${image(f)})`)
     .replace(/\]\((?!https?:|#|\.\.?\/|images\/|mailto:)([^)\s]+\.(?:md|ipynb|py))\)/g,(m,f)=>`](${file(f,p.slug)})`)
-    .replace(/\]\(\.\.\/(\w+\/README\.md)\)/g,(m,f)=>p.solution?`](${file('solutions/system_design/'+f,p.slug)})`:m))).join('')+'\n\n'+end();
+    .replace(/\]\(\.\.\/(\w+\/README\.md)\)/g,(m,f)=>p.solution?`](${file('solutions/system_design/'+f,p.slug)})`:m))).join('');
   writeFileSync(`src/content/docs/${p.slug}.md`,`---\ntitle: ${JSON.stringify(p.title)}\n---\n\n${body.trim()}\n`);
 }
+for(const b of buttons)if(!b.used)throw new Error('The guide has no such link: '+b.url);
 for(const n of notes){
   const secs=t=>t.split(':').reduce((a,b)=>a*60+ +b,0);
   const body=n.body.replace(/\[t ([\d:]+)\]/g,(m,t)=>`[${t}](https://www.youtube.com/watch?v=${n.video}&t=${secs(t)}s)`)

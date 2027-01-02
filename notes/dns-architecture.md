@@ -3,9 +3,8 @@ title: "DNS architecture: notes"
 parent: domain-name-system
 section: Source(s) and further reading
 next: content-delivery-network
-label: Go deeper: read the DNS architecture notes
-instead: the long articles above
 menu: DNS architecture notes
+beside: https://technet.microsoft.com/en-us/library/dd197427(v=ws.10).aspx https://en.wikipedia.org/wiki/Domain_Name_System
 ---
 
 These notes explain how DNS is built and what happens in a lookup, in plain words. They are adapted from the Wikipedia article [Domain Name System](https://en.wikipedia.org/w/index.php?title=Domain_Name_System&oldid=1393871993) by its contributors, shortened and rewritten, and are shared under the same licence, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

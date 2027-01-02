@@ -3,10 +3,9 @@ title: "Scaling up to your first 10 million users: notes"
 parent: database
 section: Source(s) and further reading: SQL or NoSQL
 next: cache
-label: Read the notes on the "Scaling up to your first 10 million users" talk
-instead: watching it
 menu: 10 million users talk notes
 video: kKjm4ehYiMs
+beside: https://www.youtube.com/watch?v=kKjm4ehYiMs
 ---
 
 These notes follow Brian Farnhill and Hong Pham's talk [Scaling up to your first 10 million users](https://www.youtube.com/watch?v=kKjm4ehYiMs) (AWS re:Invent 2019, 56 minutes) in the order they give it, rewritten in plain words. Times like [t 9:26] open the video at that point.

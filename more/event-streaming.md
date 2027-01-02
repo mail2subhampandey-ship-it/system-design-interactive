@@ -1,9 +1,8 @@
 ---
 title: Event streaming
-own: yes
 ---
 
-<p class="source">This explanation is in our own words. It's based on the <a href="https://github.com/apache/kafka/blob/4.4/docs/getting-started/introduction.md">Apache Kafka documentation</a> and articles by <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven">Microsoft</a> and <a href="https://martinfowler.com/articles/201701-event-driven.html">Martin Fowler</a>. The food delivery app is our own example.</p>
+<p class="source">This explanation is in our own words. It's based on the <a href="https://kafka.apache.org/44/getting-started/introduction/">Apache Kafka documentation</a> and articles by <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven">Microsoft</a> and <a href="https://martinfowler.com/articles/201701-event-driven.html">Martin Fowler</a>. The food delivery app is our own example.</p>
 
 Imagine an app for ordering food. When a customer places an order, the kitchen must start cooking, a driver must be found, and the customer must get an email. Later, the finance team also wants to count every order, and then somebody asks for a live map.
 
@@ -103,12 +102,15 @@ If several services need the same information, you can suggest a stream. The int
 
 ## Build it yourself
 
-Event streaming is the idea, and the tools below put it into practice. Kafka is the best known of them.
+Event streaming is the idea, and the tools below put it into practice. Kafka is the best known of them, and its official documentation is free.
 
 | What you want to do | Where to look |
 |---|---|
-| Understand Kafka | [Kafka's introduction](more:event-streaming/kafka-introduction) on this site, copied from the official documentation |
-| Start Kafka and send your first events | [Kafka's quick start](more:event-streaming/quick-start) on this site |
+| Understand Kafka | [Kafka: Introduction](https://kafka.apache.org/44/getting-started/introduction/) |
+| Know when to use Kafka | [Kafka: Use Cases](https://kafka.apache.org/44/getting-started/uses/) |
+| Install Kafka and send your first events | [Kafka: Quick Start](https://kafka.apache.org/44/getting-started/quickstart/) |
+| Learn how Kafka works inside | [Kafka: Design](https://kafka.apache.org/44/design/design/) |
+| Process events with a Java program | [Kafka Streams: tutorial](https://kafka.apache.org/44/streams/tutorial/) |
 | Use Kafka in a Spring Boot program | [Spring for Apache Kafka](https://github.com/spring-projects/spring-kafka) |
 | Look at another tool with the same purpose | [Apache Pulsar](https://github.com/apache/pulsar) |
 | Use a small stream if you already have Redis | [Redis Streams](https://github.com/redis/docs/blob/main/content/develop/data-types/streams/_index.md) |
@@ -117,7 +119,7 @@ Event streaming is the idea, and the tools below put it into practice. Kafka is 
 
 All of these are free to read, and you don't need to log in.
 
-- [Introduction to Apache Kafka](https://github.com/apache/kafka/blob/4.4/docs/getting-started/introduction.md), the official documentation
+- [Introduction to Apache Kafka](https://kafka.apache.org/44/getting-started/introduction/), the official documentation
 - [Event-driven architecture style](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven) by Microsoft
 - [Publisher-Subscriber pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber) by Microsoft
 - [Idempotent Consumer pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/idempotent-consumer) by Microsoft, about events that arrive twice

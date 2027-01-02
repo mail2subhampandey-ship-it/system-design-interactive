@@ -1,6 +1,5 @@
 ---
 title: Rate limiting
-own: yes
 ---
 
 <p class="source">This explanation is in our own words. It's based on articles by <a href="https://stripe.com/blog/rate-limiters">Stripe</a>, <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/throttling">Microsoft</a> and <a href="https://sre.google/sre-book/handling-overload/">Google</a>. The ticket website and its numbers are our own example.</p>

@@ -1,6 +1,5 @@
 ---
 title: Handling failures
-own: yes
 ---
 
 <p class="source">This explanation is in our own words. It's based on articles by <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker">Microsoft</a>, <a href="https://sre.google/sre-book/addressing-cascading-failures/">Google</a>, <a href="https://martinfowler.com/bliki/CircuitBreaker.html">Martin Fowler</a> and <a href="https://stripe.com/blog/idempotency">Stripe</a>. The shop and its numbers are our own example.</p>

@@ -8,7 +8,7 @@ export const GET=({props:{title,body,id},site})=>{
   // Leave code blocks alone
   const text=body.replace(/<div class="langs">\n.*\n\n([\s\S]*?)\n\n<\/div>/g,'$1').split(/(^ *```[\s\S]*?^ *```)/m).map((s,i)=>i%2?s:s
     .replace(/<svg class="diagram"[^>]*aria-label="([^"]*)"[\s\S]*?<\/svg>/g,(m,a)=>`*Diagram: ${a}*`)
-    .replace(/<p class="source">.*<\/p>\n|<\/?section[^>]*>\n/g,'') // the credit is at the top already
+    .replace(/<p class="source">.*<\/p>\n/g,'') // the credit is at the top already
     .replace(/<figure class="sketch"><div>|<\/div><\/figure>/g,'').replace(/<ul class="legend">[\s\S]*?<\/ul>/g,'')
     .replace(/ ?<a class="extra"[^>]*>[^<]*<\/a>/g,'')
     .replace(/\]\(([^)\s]+)\)/g,(m,u)=>`](${abs(u)})`)

@@ -100,44 +100,16 @@ for(const n of notes){
   mkdirSync(`src/content/docs/${n.parent}`,{recursive:true});
   writeFileSync(`src/content/docs/${n.slug}.md`,`---\ntitle: ${JSON.stringify(n.title)}\nprev: ${link(n.parent)}\nnext: ${link(n.next)}\n---\n${body}`);
 }
-// More topics the original doesn't cover (more/*.md). A page marked "own" explains the idea in our words and links to the official documents.
-// The others are copied word for word from an openly licensed source.
-// The file keeps the source's text untouched; only its license comment, its links and its picture are adapted here.
-// A long source ("split") becomes one page per chapter, in the same order, under the page it belongs to ("under").
-const MORE=['event-streaming','kafka-introduction','use-cases','quick-start','kafka-design','kafka-streams','write-a-streams-app','handling-failures','rate-limiting'];
-// Links to parts of the Kafka documentation that have their own page here
-const KAFKA=Object.entries({'/44/getting-started/introduction/':'kafka-introduction/','/intro':'kafka-introduction/','/documentation/#semantics':'message-delivery-semantics/','/documentation/#design':'motivation/','/documentation.html#compaction':'log-compaction/','/documentation/streams/':'kafka-streams/','/documentation/streams':'kafka-streams/','/44/streams/tutorial/':'write-a-streams-app/','/44/streams/tutorial':'write-a-streams-app/','/44/streams/':'kafka-streams/'});
-// The Kafka website's own building blocks: a video gallery, a list of companies and language tabs (the first stays open)
-const blocks=(t,n)=>t.replace(/\{\{< carousel-item title="([^"]+)"[^>]*>\}\}\s*\{\{% youtube "([\w-]+)" %\}\}\s*\{\{< \/carousel-item >\}\}/g,'- [$1](https://www.youtube.com/watch?v=$2)').replace(/\{\{< \/?carousel >\}\}\n/g,'')
-  .replace('{{< about/kstreams-users >}}',()=>`<div class="users">\n\n${JSON.parse(readFileSync(`more/${n.users}`,'utf8')).map(u=>`- <a href="${u.link}">${u.name}</a>: ${u.description.replace(/<a href=? ?'([^']+)'[^>]*>/g,'<a href="$1">').replace(/(<br \/>)+/g,' ')}`).join('\n')}\n\n</div>`)
-  .replace(/\{\{< tabpane >\}\}\n([\s\S]*?)\{\{< \/tabpane >\}\}/g,(m,x)=>[...x.matchAll(/\{\{% tab header="([^"]+)" %\}\}\n([\s\S]*?)\n\{\{% \/tab %\}\}/g)].map(([,h,c],i)=>i?`<details>\n<summary>${h}</summary>\n\n${c}\n\n</details>`:c).join('\n\n'));
-// Code that is only indented gets a language, so it is coloured like the rest
-const fence=t=>t.replace(/(?<=\n[ ]*\n)(?: {4}.*\n|[ ]*\n)* {4}\S.*(?:\n(?: {4}.*|[ ]*(?=\n)))*/g,c=>{const code=c.replace(/^ {4}/gm,'').replace(/^(?:[ ]*\n)+|\s+$/g,'');return`\`\`\`${code.startsWith('$ ')?'console':'java'}\n${code}\n\`\`\`\n`});
-const more=MORE.flatMap(f=>{
-  const [,head,raw]=readFileSync(`more/${f}.md`,'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/),n={read:[],figure:[]};
-  for(const l of head.split('\n')){const i=l.indexOf(': '),k=l.slice(0,i),v=l.slice(i+2);if(k==='read'||k==='figure')n[k].push(v.split(k==='read'?' | ':' '));else n[k]=v}
-  if(n.own){
-    const slug=`more-topics/${f}`,body=raw.trim().replace(/\]\(guide:([\w-]+)\)/g,(m,id)=>`](${full(id)})`).replace(/\]\(more:([\w/-]+)\)/g,(m,o)=>{if(!MORE.includes(o.split('/').pop()))throw new Error('No such topic: '+o);return`](${BASE}/more-topics/${o}/)`}).replace(/\{\{([\w-]+)\}\}/g,(m,d)=>sketch(d,full));
-    mkdirSync('src/content/docs/more-topics',{recursive:true});
-    writeFileSync(`src/content/docs/${slug}.md`,`---\ntitle: ${JSON.stringify(n.title)}\n---\n\n${body}\n`);
-    return[{...n,menu:n.menu??n.title,slug}];
-  }
-  let text=raw.replace(/<!--[\s\S]*?-->/,'').trim();
-  for(const[img,name]of n.figure){const old=new RegExp(`!\\[\\]\\(${img.replace(/[.{}]/g,'\\$&')}\\) ?`);if(!old.test(text))throw new Error('No such picture in '+f);text=text.replace(old,()=>readFileSync(`more/figures/${name}.html`,'utf8').trim()+'\n\n')}
-  text=blocks(text,n).replace(/^# .*\n/,'').replace(/^[\u00a0 ]*\u00a0[\u00a0 ]*$/gm,'');
-  if(n.code)text=fence(text).replace(/^###/gm,'##');
-  text=text.replaceAll('/{version}/',`/${n.versionPath}/`).replace(/\]\(\/(?!\/)/g,`](${n.site}/`)
-    .replace(/\]\(https:\/\/kafka\.apache\.org([^)]*)\)/g,(m,u)=>{const own=KAFKA.find(([a])=>a===u||a+'#main-concepts-and-terminology'===u);return own?`](${BASE}/more-topics/event-streaming/${own[1]}${u.includes('#main')?'#main-concepts-and-terminology':''})`:m});
-  if(/\{\{|!\[\]/.test(text))throw new Error('Something of the Kafka website is left in '+f);
-  const parts=n.split?text.split(/^## /m).filter(x=>x.trim()).map(x=>{const[t,...rest]=x.split('\n');return{title:t.trim(),body:rest.join('\n').replace(/^###/gm,'##').trim()}}):[{title:n.title,body:text}];
-  for(const[c]of n.read)if(c!=='*'&&!parts.some(p=>p.title===c))throw new Error(`No chapter "${c}" in ${f}`);
-  return parts.map(({title,body})=>{
-    const id=new Slugger().slug(title),slug=`more-topics/${n.under?n.under+'/':''}${n.split?id:f}`,source=n.split?`${n.source}#${id}`:n.source,original=n.split?`${n.original}: ${title}`:n.original;
-    const read=n.read.filter(([c])=>c==='*'||c===title),pictures=(body.match(/<figure class="sketch">/g)??[]).length;
-    mkdirSync(`src/content/docs/${slug.split('/').slice(0,-1).join('/')}`,{recursive:true});
-    writeFileSync(`src/content/docs/${slug}.md`,`---\ntitle: ${JSON.stringify(title)}\n---\n\n<p class="source">Copied word for word from <a href="${source}">${original}</a> in the official ${n.author} ${n.version} documentation. © ${n.owner}, <a href="${n.licenseUrl}">${n.license}</a>.${n.note?`<br><strong>Our note:</strong> ${n.note}`:''}</p>\n\n${body}\n${read.length?`\n<section class="read-more">\n\n## Read more\n\n${read.length>1?'These articles are':'This article is'} free to read, and you don't need to log in.\n\n${read.map(([,u,t,a])=>`- [${t}](${u}) by ${a}`).join('\n')}\n\n</section>\n`:''}`);
-    return{...n,title,menu:n.menu??title,original,source,slug,under:n.under&&`more-topics/${n.under}`,changes:`Text unchanged${pictures?`; the ${pictures>1?'pictures are':'picture is'} redrawn with the same content`:''}${n.users?'; company names replace their logos':''}.${n.note?' The note at the top is ours.':''}${read.length?' The "Read more" list is ours.':''}`};
-  });
+// More topics the original doesn't cover (more/*.md): each page explains one idea in our words and links to the official documents
+const MORE=['event-streaming','handling-failures','rate-limiting'];
+const more=MORE.map(f=>{
+  const [,title,raw]=readFileSync(`more/${f}.md`,'utf8').match(/^---\ntitle: (.+)\n---\n([\s\S]*)$/),slug=`more-topics/${f}`;
+  const body=raw.trim().replace(/\]\(guide:([\w-]+)\)/g,(m,id)=>`](${full(id)})`)
+    .replace(/\]\(more:([\w-]+)\)/g,(m,o)=>{if(!MORE.includes(o))throw new Error('No such topic: '+o);return`](${BASE}/more-topics/${o}/)`})
+    .replace(/\{\{([\w-]+)\}\}/g,(m,d)=>sketch(d,full));
+  mkdirSync('src/content/docs/more-topics',{recursive:true});
+  writeFileSync(`src/content/docs/${slug}.md`,`---\ntitle: ${JSON.stringify(title)}\n---\n\n${body}\n`);
+  return{title,slug};
 });
 // Notes sit under their section in the menu, or under the whole topic when the index doesn't list that section
 const indexed=new Set([...JSON.stringify(pages.find(p=>p.slug===INDEX).body.find(t=>t.type==='list')).matchAll(/"href":"#([^"]+)"/g)].map(m=>m[1]));
@@ -147,14 +119,14 @@ const tree=l=>l.items.map(i=>{
   return{label:a.text,...w,items:[...notes.filter(n=>indexed.has(n.under)?n.under===a.href.slice(1):n.parent===w.page&&!w.id).map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),...(sub?tree(sub):[])]};
 });
 const at=pages.findIndex(p=>p.slug===INDEX),topics=tree(pages[at].body.find(t=>t.type==='list')),inIndex=new Set(topics.map(t=>t.page));
-writeFileSync('src/data/deep.json',JSON.stringify(Object.fromEntries([...notes.filter(n=>n.deep),...more.filter(n=>!n.own).map(n=>({...n,title:n.original,more:true}))].map(({slug,title,author,source,license,licenseUrl,changes,more})=>[slug,{title,author,source,license,licenseUrl,changes,more}])),null,1));
+writeFileSync('src/data/deep.json',JSON.stringify(Object.fromEntries(notes.filter(n=>n.deep).map(({slug,title,author,source,license,licenseUrl,changes})=>[slug,{title,author,source,license,licenseUrl,changes}])),null,1));
 writeFileSync('src/data/java.json',JSON.stringify(javaPages));
 // Short exercises that have a full explanation link to it from the top of the page
 writeFileSync('src/data/explained.json',JSON.stringify(Object.fromEntries(notes.filter(n=>n.parent===n.under&&solved.some(s=>s.slug===n.parent)).map(n=>[n.parent,{href:`${BASE}/${n.slug}/`,label:n.button}]))));
 writeFileSync('src/data/index.json',JSON.stringify({
   title:pages[at].title,
   order:[...pages,...more].map(p=>({label:p.title,slug:p.slug})),
-  more:more.filter(n=>!n.under).map(n=>({label:n.menu,page:n.slug,id:'',items:more.filter(c=>c.under===n.slug).map(c=>({label:c.menu,page:c.slug,id:'',items:[]}))})),
+  more:more.map(n=>({label:n.title,page:n.slug,id:'',items:[]})),
   guide:pages.filter(p=>!p.solution&&!inIndex.has(p.slug)).map(p=>({label:p.title,page:p.slug,id:'',items:[...notes.filter(n=>n.parent===p.slug).map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),...solved.filter(s=>s.parent===p.slug).map(s=>({label:s.title,page:s.slug,id:'',items:notes.filter(n=>n.parent===s.slug).map(n=>({label:n.menu,page:n.slug,id:'',items:[]}))}))]})),
   items:topics
 },null,1)+'\n');

@@ -361,7 +361,14 @@
      "label": "Design a parking lot",
      "page": "design-parking-lot",
      "id": "",
-     "items": []
+     "items": [
+      {
+       "label": "Parking lot explained",
+       "page": "design-parking-lot/parking-lot-explained",
+       "id": "",
+       "items": []
+      }
+     ]
     },
     {
      "label": "Design an online chat",

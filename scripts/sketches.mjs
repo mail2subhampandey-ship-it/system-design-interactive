@@ -15,7 +15,26 @@ const ringLegend=[['app','A server'],['db2','The place of a key on the circle'],
 const bars=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat();
 
 const playing=(id,t,i,y,k)=>[id,t,60+90*i,y,70,54,k,null,1,20];
+const places=(id,y,kinds,texts)=>[...kinds].map((k,i)=>[id+i,texts?texts[i]:String(i+1),38+(kinds.length>6?57.5:80)*i,y,kinds.length>6?50:72,46,{t:'db2',f:'cache',n:'new',u:'user'}[k],null,1,texts?15:17]);
 export const ours={
+// Design a parking lot, explained
+'parking-fit':{w:480,h:222,about:'A motorcycle fits in motorcycle, compact and large spots. A car fits in compact and large spots, but not in motorcycle spots. A bus fits only in large spots, and needs five in a row.',
+ boxes:[['m','Motorcycle',64,60,112,42,'net',null,1,16],['c','Car',64,122,112,42,'net',null,1,16],['b','Bus',64,184,112,42,'net',null,1,16],...[['mm','Yes',0,0],['mc','Yes',1,0],['ml','Yes',2,0],['cm','No',0,1],['cc','Yes',1,1],['cl','Yes',2,1],['bm','No',0,2],['bc','No',1,2]].map(([i,t,x,y])=>[i,t,190+110*x,60+62*y,96,42,t==='Yes'?'new':'gone',null,1,16]),['bl','5 in a row',410,184,96,42,'cache',null,1,16]],
+ edges:[],notes:[['Size of the spot:',8,10],['Motorcycle',150,10],['Compact',270,10],['Large',390,10]],
+ legend:[['net','A vehicle'],['new','It fits in one spot'],['cache','It fits, but it needs several spots'],['gone','The spot is too small']]},
+'parking-classes':{w:480,h:280,about:'A ParkingLot contains Levels, and a Level contains ParkingSpots. A Vehicle stands on one or more ParkingSpots. Motorcycle, Car and Bus are three kinds of Vehicle.',
+ boxes:[['p','ParkingLot',66,42,112,46,'net',null,1,17],['l','Level',224,42,88,46,'net',null,1,17],['s','ParkingSpot',392,42,128,46,'net',null,1,17],['v','Vehicle',392,142,104,46,'app',null,1,17],['m','Motorcycle',258,246,112,42,'cache',null,1,16],['c','Car',362,246,72,42,'cache',null,1,16],['b','Bus',440,246,66,42,'cache',null,1,16]],
+ edges:[P('M125 42H177','blue'),P('M271 42H325','blue'),P('M392 117V68','green'),P('M258 224C258 190 340 200 362 168',null,2),P('M368 224L382 168',null,2),P('M440 224L414 168',null,2)],
+ notes:[['Stands on|one or more',300,78]],
+ legend:[['net','The parts of the building'],['app','What all vehicles have in common'],['cache','The three kinds of vehicles'],['-blue','Contains several of these'],['-green','A vehicle takes spots'],['-.2','Is a kind of']]},
+'parking-row':{w:480,h:210,about:'Row 1 has eight large spots. Spots 3 and 8 are taken. Spots 1, 2, 4, 5, 6 and 7 are free, but at most four are next to each other. In row 2, spots 1 and 7 are taken, and spots 2 to 6 are free and next to each other, so the bus parks there. Spot 8 is also free.',
+ boxes:[...places('a',60,'fftfffft'),...places('b',164,'tnnnnntf')],edges:[],
+ notes:[['Row 1: at most four free spots are together',12,8],['Row 2: five free spots are together',12,112]],
+ legend:[['db2','A spot that is taken'],['cache','A free spot that does not help the bus'],['new','The five spots that the bus takes']]},
+'parking-choice':{w:480,h:210,about:'A row has five large spots and one motorcycle spot. If the motorcycle takes the first free spot, only four large spots are left together, and the bus cannot park. If the motorcycle takes the small spot at the end, all five large spots stay free for the bus.',
+ boxes:[...places('a',60,'ufffff',['Bike','Large','Large','Large','Large','Small']),...places('b',164,'nnnnnu',['Large','Large','Large','Large','Large','Bike'])],edges:[],
+ notes:[['The first free spot: a bus can no longer park',4,8],['The smallest spot that fits: a bus can still park',4,112]],
+ legend:[['user','The spot that the motorcycle takes'],['cache','A free spot that is no use to a bus'],['new','Five free spots for a bus']]},
 // Design a deck of cards, explained
 'cards-classes':{w:480,h:220,about:'The general classes are Deck, Card and Hand. A Deck holds cards, and a Hand holds cards. BlackjackCard is a kind of Card, and BlackjackHand is a kind of Hand.',
  boxes:[['d','Deck',62,62,92,46,'net',null,1,18],['c','Card',230,62,92,46,'net',null,1,18],['h','Hand',398,62,92,46,'net',null,1,18],['bc','BlackjackCard',230,176,142,44,'cache',null,1,16],['bh','BlackjackHand',398,176,142,44,'cache',null,1,16]],

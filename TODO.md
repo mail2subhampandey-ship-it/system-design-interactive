@@ -28,7 +28,7 @@ A daily job suggests one topic from here, or a newer one it finds. Nothing is bu
 | 8 | Old values in the cache | The cache shows an old value after an update | [Facebook](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf) | done (`more/old-values-in-the-cache.md`) |
 | 9 | Distributed counter | Count views or likes when millions arrive together | [Google](https://firebase.google.com/docs/firestore/solutions/counters), [Amazon](https://aws.amazon.com/blogs/database/implement-resource-counters-with-amazon-dynamodb/), [Facebook](https://engineering.fb.com/2018/12/13/data-infrastructure/hyperloglog/) | done (`more/distributed-counter.md`) |
 | 10 | Storing millions of orders | New orders must be fast, and old ones must stay available | [Grab](https://engineering.grab.com/how-we-store-millions-orders) | done (`more/storing-millions-of-orders.md`) |
-| 11 | Releasing a change safely (canary release) | One small change reaches everybody at once and breaks the website | [Grab](https://engineering.grab.com/canary-rollout), [Cloudflare](https://blog.cloudflare.com/18-november-2025-outage/), [Google](https://sre.google/workbook/canarying-releases/), [Danilo Sato, outside engineer](https://martinfowler.com/bliki/CanaryRelease.html) | waiting |
+| 11 | Releasing a change safely (canary release) | One small change reaches everybody at once and breaks the website | [Grab](https://engineering.grab.com/canary-rollout), [Cloudflare](https://blog.cloudflare.com/18-november-2025-outage/), [Google](https://sre.google/workbook/canarying-releases/), [Danilo Sato, outside engineer](https://martinfowler.com/bliki/CanaryRelease.html) | later |
 
 ## Separate guide: Java and Spring Boot
 

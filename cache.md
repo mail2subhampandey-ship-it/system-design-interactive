@@ -1,7 +1,7 @@
 # Cache
 
 Source: https://mail2subhampandey-ship-it.github.io/system-design-interactive/cache/
-From The System Design Primer by Donne Martin (https://github.com/donnemartin/system-design-primer), CC BY 4.0.
+From The System Design Primer by Donne Martin (https://github.com/donnemartin/system-design-primer), CC BY 4.0. The Java code is our own translation of the original Python.
 
 *Diagram: The Client sends a request to the Dispatcher. The Dispatcher looks in the Cache; if the result is there it goes back to the Client, otherwise the request goes to a Worker in the Worker Pool and the result is stored in the Cache. Each Worker has its own storage.*
 
@@ -85,6 +85,21 @@ The application is responsible for reading and writing from storage.  The cache 
 * Add entry to cache
 * Return entry
 
+```java
+User getUser(long userId) {
+    String key = "user." + userId;
+    String saved = cache.get(key);
+    if (saved != null) {
+        return gson.fromJson(saved, User.class);
+    }
+    User user = db.query("SELECT * FROM users WHERE user_id = ?", userId);
+    if (user != null) {
+        cache.set(key, gson.toJson(user));
+    }
+    return user;
+}
+```
+
 ```python
 def get_user(self, user_id):
     user = cache.get("user.{0}", user_id)
@@ -95,6 +110,8 @@ def get_user(self, user_id):
             cache.set(key, json.dumps(user))
     return user
 ```
+
+
 
 [Memcached](https://memcached.org/) is generally used in this manner.
 
@@ -121,17 +138,32 @@ The application uses the cache as the main data store, reading and writing data 
 
 Application code:
 
+```java
+setUser(12345, Map.of("foo", "bar"));
+```
+
 ```python
 set_user(12345, {"foo":"bar"})
 ```
 
+
+
 Cache code:
+
+```java
+void setUser(long userId, Map<String, String> values) {
+    User user = db.query("UPDATE Users WHERE id = ?", userId, values);
+    cache.set(userId, user);
+}
+```
 
 ```python
 def set_user(user_id, values):
     user = db.query("UPDATE Users WHERE id = {0}", user_id, values)
     cache.set(user_id, user)
 ```
+
+
 
 Write-through is a slow overall operation due to the write operation, but subsequent reads of just written data are fast.  Users are generally more tolerant of latency when updating data than reading data.  Data in the cache is not stale.
 

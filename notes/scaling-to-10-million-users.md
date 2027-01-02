@@ -8,214 +8,218 @@ video: kKjm4ehYiMs
 beside: https://www.youtube.com/watch?v=kKjm4ehYiMs
 ---
 
-These notes follow Brian Farnhill and Hong Pham's talk [Scaling up to your first 10 million users](https://www.youtube.com/watch?v=kKjm4ehYiMs) (AWS re:Invent 2019, 56 minutes) in the order they give it, rewritten in plain words. Times like [t 9:26] open the video at that point.
+You have an idea for an app, and you're sure that millions of people will love it. Should you build it for millions of people from the first day? It feels like the responsible thing to do, but two engineers from Amazon will tell you that it's a mistake.
 
-They work for Amazon, so the examples use AWS products. The ideas work on any cloud, so each product is explained by what it does.
+Brian Farnhill and Hong Pham explain why in their talk [Scaling up to your first 10 million users](https://www.youtube.com/watch?v=kKjm4ehYiMs) (AWS re:Invent 2019, 56 minutes). These notes follow the talk in the order they give it, rewritten in plain words. Times like [t 9:26] open the video at that point. Because they work for Amazon, they use AWS products in their examples, but the ideas work on any cloud. We describe each product by what it does.
 
-**The talk in one idea:** start simple. Measure, find the slowest part, fix only that, and repeat. You don't need the final design on day one.
+Their advice is to **start simple and fix one thing at a time**. You measure your system, find the slowest part, fix only that part, and then measure again. You don't need the final design on the first day.
 
 ## The whole journey
 
-| Users | What you add | Why |
-|---|---|---|
-| **1** | One web server, one separate database | The simplest thing that works |
-| **100+** | A managed database and a managed sign-in service | Less routine work for you |
-| **1,000+** | A second web server, a load balancer, a standby database | One failure no longer takes you down |
-| **10,000+** | Read replicas, a CDN, file storage, a cache, some NoSQL | Move work away from the web servers and database |
-| **500,000+** | Auto scaling, automation, monitoring | Match the traffic without doing it by hand |
-| **1 million+** | Separate services joined by queues | Scale each part on its own |
-| **5 to 10 million** | Split the database | One main database can no longer take all the writes |
+This table shows the road ahead. Don't worry if some of the words are new, because each step is explained below.
 
-The user numbers are rough guides. What you measure matters more.
+| Users | What you add | Why you add it |
+|---|---|---|
+| **1** | You have one web server and a separate database. | This is the simplest thing that works. |
+| **100+** | You add a managed database and a managed sign-in service. | They take routine work off your hands. |
+| **1,000+** | You add a second web server, a load balancer and a standby database. | One failure no longer takes you down. |
+| **10,000+** | You add read replicas, a CDN, file storage, a cache and some NoSQL. | They take work away from the web servers and the database. |
+| **500,000+** | You add auto scaling, automation and monitoring. | The system follows the traffic without anybody doing it by hand. |
+| **1 million+** | You split the app into services that are joined by queues. | Each part can now grow on its own. |
+| **5 to 10 million** | You split the database. | One main database can no longer take all the writes. |
+
+The numbers of users are only rough guides. What you measure in your own system matters more.
 
 ## Before you start
 
-[t 1:53] Most people search for "scaling" and find auto scaling first. They say that is the wrong place to begin, because other changes help more at the start.
+[t 1:53] When people search for "scaling", the first thing they usually find is auto scaling, which adds servers for you automatically. The speakers say that this is the wrong place to begin, because other changes help much more at the start.
 
-**Three ideas to keep in mind:**
+They ask you to keep three ideas in mind.
 
-- [t 5:22] **Most decisions can be reversed.** Jeff Bezos calls them two-way doors: if it doesn't work, walk back out. So try something and learn from it.
-- [t 6:10] **Work in a loop.** Build, measure, learn, and build again.
-- [t 7:15] **Avoid work that adds nothing for your users,** such as updating database servers by hand. Let a managed service do it.
+- [t 5:22] **Most decisions can be reversed.** Jeff Bezos compares them to two-way doors, because if you don't like what you find, you can walk back out. So try something, and learn from it.
+- [t 6:10] **You should work in a loop.** You build something, you measure it, you learn from it, and then you build again.
+- [t 7:15] **You should avoid work that adds nothing for your users.** Updating database servers by hand is a good example, and a managed service can do it for you.
 
-[t 7:47] They also warn about **yak shaving**: you set out to fix one slow page, notice another problem, then another, and end up far from where you started. When that happens, stop and ask what you were trying to do.
+[t 7:47] They also warn you about something called **yak shaving**. You set out to fix one slow page, but on the way you notice another problem, and then another one. After a while, you're far away from where you started. When this happens, stop and ask yourself what you were trying to do in the first place.
 
 ## One user
 
-[t 9:26] The smallest sensible design has a web server and a database on separate machines.
+[t 9:26] The smallest sensible design has a web server and a database on two separate machines.
 
 {{scale-start}}
 
 ### Which database?
 
-[t 12:55] **Start with SQL.** It is well known, there are plenty of tools and people who know it, and the ways to scale it are clear. They say you won't break it in your first few million users, unless you're doing something very unusual.
+[t 12:55] Their advice is to **start with SQL**. It is well known, there are plenty of tools for it and plenty of people who know it, and the ways to scale it are clear. They say that you won't break it with your first few million users, unless you're doing something very unusual.
 
-You may need [NoSQL](guide:nosql) early if you have:
+There are a few situations in which you may need [NoSQL](guide:nosql) early on.
 
-- More than about 5 TB of data in the first year, **and** work that depends heavily on that data
-- A need for very fast responses
-- Thousands of new records every second
-- Data that really doesn't fit into tables
+- You expect more than about 5 TB of data in the first year, **and** your work depends heavily on that data.
+- You need very fast responses.
+- You have to save thousands of new records every second.
+- Your data really doesn't fit into tables.
 
-"It's easier for the developers" doesn't count as a need.
+They don't accept "it's easier for the developers" as one of these reasons.
 
 ### Run it yourself, or have it managed?
 
-[t 10:31] On your own server you can change anything, but backups, updates and failures are your job. A managed database does those for you. Their advice is to choose managed when you can.
+[t 10:31] If you install the database on your own server, you can change anything you like, but the backups, the updates and the failures are your job. A managed database does all of that for you. Their advice is to choose the managed one whenever you can.
 
 ## Over 100 users
 
-[t 14:34] People now need accounts. Nobody tells a friend about an app because its sign-in page is wonderful. So use a ready-made sign-in service, and spend your time on what makes the app special.
+[t 14:34] Your first hundred users need accounts, so somebody has to build a sign-in page. But think about it from the user's side. Nobody has ever told a friend about an app because its sign-in page was wonderful. So use a ready-made sign-in service, and spend your own time on the thing that makes your app special.
 
-Move the database to a managed one too.
+This is also a good moment to move your database to a managed one, if you haven't done so already.
 
 ## Over 1,000 users
 
-[t 17:16] There are two ways to handle more load:
+[t 17:16] Your single web server is now getting busy, and there are two ways to give it some help. You can buy a bigger machine, which is called vertical scaling, or you can add more machines, which is called horizontal scaling.
 
-| | Vertical: a bigger machine | Horizontal: more machines |
+| | A bigger machine | More machines |
 |---|---|---|
-| **Good** | Very simple | Can keep growing |
-| **Bad** | There is a limit, and double the size doesn't give double the work | You need a load balancer |
-| **If one fails** | With 2 large machines, you lose 50% | With 10 small machines, you lose 10% |
-| **Choose it when** | You need a quick fix, or pay for software per server | You need to survive failures |
+| **What is good about it?** | It is very simple. | It can keep growing. |
+| **What is bad about it?** | There is a limit, and a machine of twice the size doesn't do twice the work. | You need a load balancer. |
+| **What happens if one machine fails?** | With 2 large machines, you lose 50% of your capacity. | With 10 small machines, you lose only 10%. |
+| **When should you choose it?** | You need a quick fix, or you pay for your software per server. | You need to survive failures. |
 
-[t 18:54] Now add a second web server in another **availability zone**. That is a separate data center, or group of them, in the same region. A [load balancer](guide:load-balancer) shares the traffic, and the database gets a standby copy that takes over if the main one fails.
+[t 18:54] At this point, they choose more machines. You add a second web server in another **availability zone**, which is a separate data center, or a group of them, in the same region. A [load balancer](guide:load-balancer) shares the traffic between the two servers. The database gets a standby copy, which takes over if the main one fails.
 
 {{scale-two}}
 
+Everything that is green in this picture is new. If the whole of zone A goes dark, zone B still has a web server and a copy of the data.
+
 ## Over 10,000 users
 
-[t 20:50] More web servers are easy to add. The database is now the busy part, so give it less to do.
+[t 20:50] Adding web servers is easy now, so they are no longer the problem. The database is the busy part, because every web server keeps asking it questions. The way to help it is to give it less to do, and there are four good ways.
 
-1. [t 21:05] **Read replicas.** Most pages only read data. Send those reads to copies, so the main database has more room for writes.
-2. [t 21:53] **File storage and a CDN.** Move images, CSS and JavaScript off the web servers. A [CDN](guide:content-delivery-network) serves them from a place near the user. It can also speed up pages that change, by using a faster route to your servers.
-3. [t 24:07] **A cache.** A slow database query can take hundreds of milliseconds. Keep its answer in [memory](guide:cache), and the next one takes a few milliseconds.
-4. [t 25:29] **Some NoSQL.** Move only the data that suits it, such as extra details about items. Keep the SQL database for the rest.
+1. [t 21:05] **You can add read replicas.** Most pages only read data and never change it. If you send those reads to copies of the database, the main one has more room for writes.
+2. [t 21:53] **You can add file storage and a CDN.** Your web servers shouldn't spend their time sending images, CSS and JavaScript. A [CDN](guide:content-delivery-network) can send them from a place that is close to the user. It can even speed up pages that change, because it knows a faster route to your servers.
+3. [t 24:07] **You can add a cache.** A slow database query can take hundreds of milliseconds. If you keep its answer in [memory](guide:cache), the next person gets it in a few milliseconds.
+4. [t 25:29] **You can add some NoSQL.** You only move the data that suits it, such as extra details about your items, and you keep the SQL database for everything else.
 
 {{scale-many}}
+
+Look at how many blue arrows there are, and how few of them still go to the main database. Almost all the reading now happens somewhere else, and the main database is free to handle the writes, which are shown in orange.
 
 ## Over 500,000 users
 
 ### Auto scaling
 
-[t 27:04] The web servers now do little work and keep no important data, so it's easy to add and remove them. This is the right time for auto scaling.
+[t 27:04] Your web servers now do little work, and they don't keep any important data, so it's easy to add and remove them. This is the right time for auto scaling.
 
-Traffic rises by day and falls at night, and some days are far busier. In Amazon's own example, having enough servers all month for the busiest days of November would leave **76% of that capacity unused**.
+Traffic rises during the day and falls at night, and some days are much busier than others. The speakers give an example from Amazon itself. If Amazon kept enough servers running all month for the busiest days of November, **76% of that capacity would be unused**.
 
-With auto scaling, you set three things:
-
-- The smallest and largest number of servers
-- What to watch, such as how busy they are
-- When to add or remove some
-
-It also replaces servers that stop working.
+To set up auto scaling, you decide three things. You choose the smallest and the largest number of servers that you want. You choose what to watch, such as how busy the servers are. And you choose when servers should be added or removed. The system then follows the traffic by itself, and it also replaces servers that stop working.
 
 ### Automate the routine work
 
-[t 29:52] People make mistakes, especially when repeating a task. Automate:
+[t 29:52] People make mistakes, especially when they have to repeat the same task many times. This is why the speakers want you to automate as much as you can.
 
-- **Everyday tasks:** updates, scheduled jobs, and turning off test servers at the weekend
-- **Creating servers and networks:** describe them in code (infrastructure as code), so you can build the same setup again
-- **Releases:** saving code starts a build, then the tests, then the release
+- **You can automate everyday tasks.** These include updates, scheduled jobs, and turning off your test servers at the weekend.
+- **You can automate the creation of servers and networks.** If you describe them in code, you can build exactly the same setup again whenever you need it. This is called infrastructure as code.
+- **You can automate your releases.** When somebody saves new code, it's built, tested and released without any manual steps.
 
-Keep passwords and keys in a service made for secrets, not in your code.
+They also remind you to keep your passwords and keys in a service that is made for secrets, and never in your code.
 
 ### See what is happening
 
-[t 35:37] Watch more than one level:
+[t 35:37] With so many servers, you can't look at each of them yourself, so you need good monitoring. You should watch more than one level, because each level answers a different question.
 
-| Level | Example | What it tells you |
+| Level | An example | The question it answers |
 |---|---|---|
-| **One server** | Its CPU is 70% busy | Is this machine all right? |
-| **All servers** | 90% of them are at 70% or less (the "P90") | What is normal, and what stands out? |
-| **Users** | How long a page takes to load, how many errors people see | Are users happy? |
+| **One server** | Its processor is 70% busy. | Is this machine all right? |
+| **All servers** | 90% of them are at 70% or less, which is called the "P90". | What is normal, and which server stands out? |
+| **Your users** | You see how long a page takes to load and how many errors people get. | Are the users happy? |
 
-Collect logs from every server in one place, and set alerts for anything unusual.
+You should also collect the logs from every server in one place, and set an alert for anything unusual.
 
 ## Over 1 million users
 
-[t 39:10] So far the whole app is one program, a **monolith**. Now split it into services that do one job each. This is called service-oriented architecture, and the guide covers [microservices](guide:microservices).
+[t 39:10] Until now, your whole app has been one big program, which is called a **monolith**. Now it's time to split it into services that do one job each. This is called service-oriented architecture, and the guide covers a form of it under [microservices](guide:microservices).
 
-Each service can then be changed and scaled on its own. They can also run in different ways: on a server, in a container, or as a small function that runs only when it's needed.
+Once they are separate, each service can be changed and scaled without touching the others. They can even run in different ways. One service may run on a server, another in a container, and a third as a small function that only runs when somebody needs it.
 
 ### Loose coupling
 
-[t 42:44] One service shouldn't need to know how another one works inside. Put a [queue](guide:message-queues) between them:
+[t 42:44] The services shouldn't depend on each other too closely, and one service shouldn't need to know how another one works inside. A good way to keep them apart is to put a [queue](guide:message-queues) between them.
 
 {{scale-queue}}
 
-The web server adds a job and carries on. If the worker is slow or down, the jobs wait and nothing is lost. If there are many jobs, add more workers.
+The web server adds a job to the queue and immediately carries on with its own work. If the worker is slow, or even down, the jobs simply wait in the queue, and nothing is lost. If there are too many jobs, you add more workers.
 
 ### Finding problems
 
-[t 46:38] A request now passes through many services, so it's harder to see which one is slow. **Distributed tracing** follows one request through all of them and shows the time spent in each.
+[t 46:38] Splitting the app has one disadvantage. A single request now travels through many services, so it's harder to see which of them is slow. **Distributed tracing** solves this by following one request through all the services and showing you how much time it spent in each.
 
 ## 5 to 10 million users
 
-[t 48:31] The web servers scale well by now. The next limit is writing to the main database. There are three ways forward:
+[t 48:31] Your web servers now scale well, so the next limit is the number of writes that your main database can take. Read replicas can't help you here, because every write still has to go to the main database. You have to split it.
 
 {{scale-split}}
 
-| Way | What you do | Good | Bad |
-|---|---|---|---|
-| [Federation](guide:federation) | One database for each subject | Simple to start | One subject can still grow too big |
-| [Sharding](guide:sharding) | Spread the same table over many databases | You can keep adding more | Your app must know where each row lives |
-| **Move some data to NoSQL** | Take out tables that don't need SQL | Each part scales in its own way | One more kind of database to run |
+There are three ways to do this, and the colours in the picture show the difference between the first two. In the top row, every database has a different colour, because each one holds a different subject. In the bottom row, all of them have the same colour, because they all hold a piece of the same table.
 
-Try federation or moving some data first. Sharding is the most work.
+| Way | What you do | What is good about it | What is bad about it |
+|---|---|---|---|
+| [Federation](guide:federation) | You use one database for each subject. | It is simple to start with. | One subject can still grow too big. |
+| [Sharding](guide:sharding) | You spread the same table over many databases. | You can keep adding more databases. | Your app has to know where each row lives. |
+| **Moving some data to NoSQL** | You take out the tables that don't need SQL. | Each part can scale in its own way. | You have one more kind of database to run. |
+
+It makes sense to try federation first, or to move some of the data. Sharding is the most work, so it should come last.
 
 ## Beyond 10 million
 
-[t 53:25] From here, it depends on your own system:
-
-- Examine every part in detail and tune it
-- Run in several regions of the world, not only several zones
-- Build your own tools, but only where ready-made ones don't fit
+[t 53:25] From here on, there is no general recipe, because everything depends on your own system. You will have to look at every part in detail and tune it. You may want to run in several regions of the world, and not only in several zones. You may even build your own tools, but only where the ready-made ones don't fit.
 
 ## Their main advice
 
-[t 50:43] They end with these points:
+[t 50:43] They finish with a list of advice that you can use as a checklist.
 
 1. Use more than one availability zone.
 2. Use services that scale by themselves.
 3. Have a spare at every layer.
 4. Start with SQL.
-5. Cache data, both inside your system and at the edge.
+5. Cache your data, both inside your system and close to your users.
 6. Automate as much as you can.
-7. Measure, monitor and keep logs. You can't fix what you can't see.
+7. Measure, monitor and keep logs, because you can't fix what you can't see.
 8. Split the system into services.
 9. Use auto scaling when you're ready for it.
 10. Don't build what already exists.
-11. Move to NoSQL if and when it makes sense.
+11. Move to NoSQL if it makes sense, and when it makes sense.
 
 ## What has changed since 2019
 
-These points aren't from the talk:
+These points aren't from the talk.
 
-- **Some products they mention have closed,** including AWS OpsWorks, CodeStar and the QLDB database. Check that a product is still offered before you plan around it.
-- **The Network Load Balancer works at layer 4,** not layer 3 as the talk says. This matters if an interviewer asks about [layer 4 and layer 7](guide:layer-4-load-balancing).
-- **Read replicas can be slightly behind.** Someone who has just saved something may not see it at once if you read it from a copy. Read from the main database in that case.
+- **Some of the products they mention have closed.** These include AWS OpsWorks, CodeStar and the QLDB database. Check that a product is still offered before you plan around it.
+- **The Network Load Balancer works at layer 4**, and not at layer 3 as the talk says. This matters if an interviewer asks you about [layer 4 and layer 7](guide:layer-4-load-balancing).
+- **Read replicas can be slightly behind.** If somebody has just saved something and you read it from a copy, they may not see their own change. In that case, you should read from the main database.
 
 ## Use this in an interview
 
-Don't draw the 10 million user design first. Draw the simple one, say what would break next, and fix that. This is also how the guide's [AWS solution](guide:design-scaling-aws) works.
+Don't begin your interview by drawing the design for 10 million users. Draw the simple one first, say what would break next, and then fix that. The interviewer can then see that every part has a reason. The guide's own [AWS solution](guide:design-scaling-aws) works in the same way.
 
 ## Check yourself
 
+Try to answer these in your own words before you open the answers.
+
 1. Why isn't auto scaling the first step?
-2. Your site is slow, and the database is busy mostly with reads. Name three things to try.
-3. You run 4 equal servers and one fails. How much capacity is left? What if you had 20?
+2. Your site is slow, and the database is busy mostly with reads. Can you name three things to try?
+3. You run 4 equal servers and one of them fails. How much capacity is left? What if you had 20 servers?
 4. What is the difference between federation and sharding?
-5. What happens to new jobs if a worker behind a queue stops for ten minutes?
+5. What happens to new jobs if the worker behind a queue stops for ten minutes?
 
 <details>
-<summary>Answers to questions 2, 3 and 5</summary>
+<summary>Show the answers</summary>
 
-**Question 2:** read replicas, a cache, and a CDN for pages or files that many people share. Improving the slowest queries is also a good answer.
+**Question 1:** Other changes help much more at the start. Auto scaling also works best once your web servers do little work and keep no important data.
 
-**Question 3:** 75% with 4 servers, and 95% with 20.
+**Question 2:** You could try read replicas, a cache, and a CDN for the pages and files that many people share. Improving the slowest queries is also a good answer.
 
-**Question 5:** they wait in the queue. When the worker returns, it works through them, so they finish late but aren't lost.
+**Question 3:** With 4 servers, you have 75% left. With 20 servers, you have 95% left.
+
+**Question 4:** Federation gives each subject its own database. Sharding takes one table and spreads its rows over many databases.
+
+**Question 5:** They wait in the queue. When the worker comes back, it works through them, so they finish late but they aren't lost.
 
 </details>

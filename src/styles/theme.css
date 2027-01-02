@@ -10,13 +10,27 @@ h1,h2,h3,h4,h5{font-family:"Inter Tight",Inter,system-ui,sans-serif}
 .sl-markdown-content p[align=center]{text-align:center;font-size:.9rem}
 @media(max-width:50rem){.site-title{font-size:1rem}.sl-markdown-content :is(th,td){padding-inline:.35rem}.sl-markdown-content table{font-size:.85rem}}
 /* Redrawn diagrams */
-.diagram{--l:#4a5563;--e:#6b6a65;--t:#1f1f1d;--net:#dfe9f4;--app:#fff;--user:#fbdccb;--cache:#fbe7a8;--db:#e8e4da;display:block;width:100%;height:auto;margin:0 auto;font-family:Inter,system-ui,sans-serif;font-weight:600}
-:root[data-theme=dark] .diagram{--l:#9fb0c3;--e:#b0afaa;--t:#f1f0ec;--net:#33455a;--app:#2b2c30;--user:#7a4633;--cache:#675520;--db:#43444a}
+.diagram,.swatch{--new:#d2f0da;--new-l:#1f8a4c;--gone:#fde0db;--gone-l:#cf3b26;--blue:#2468b8;--orange:#c2610c;--purple:#7a4bd0;--l:#4a5563;--e:#6b6a65;--t:#1f1f1d;--net:#dfe9f4;--app:#fff;--user:#fbdccb;--cache:#fbe7a8;--db:#e8e4da}
+.diagram{display:block;width:100%;height:auto;margin:0 auto;font-family:Inter,system-ui,sans-serif;font-weight:600}
+:root[data-theme=dark] :is(.diagram,.swatch){--new:#1f4d33;--new-l:#6fd39a;--gone:#5a2a24;--gone-l:#ff8c7a;--blue:#7db2ff;--orange:#ffab6b;--purple:#c3a8ff;--l:#9fb0c3;--e:#b0afaa;--t:#f1f0ec;--net:#33455a;--app:#2b2c30;--user:#7a4633;--cache:#675520;--db:#43444a}
 .diagram .box{stroke:var(--l);stroke-width:2;text-decoration:none}.diagram .box text{fill:var(--t);stroke:none}
 .diagram .net{fill:var(--net)}.diagram .app{fill:var(--app)}.diagram .user{fill:var(--user)}.diagram .cache{fill:var(--cache)}.diagram .db,.diagram .db2{fill:var(--db)}.diagram .lid{fill:none}
 .diagram .group{fill:none;stroke:var(--e);stroke-width:1.5;stroke-dasharray:7 6}.diagram .small{fill:var(--sl-color-gray-2)}.diagram .strong{fill:var(--sl-color-white)}
 .diagram .edge{fill:none;stroke:var(--e);stroke-width:2}.diagram .dash{stroke-dasharray:7 6}.diagram .head{fill:var(--e)}
 .diagram .mark,.diagram .break{fill:none;stroke:#e0523c;stroke-width:3;stroke-linecap:round}.diagram .box .marktext{fill:#e0523c}:root[data-theme=dark] .diagram .box .marktext{fill:#ff8c7a}
+/* Colours with a fixed meaning: green is added, red and dashed is removed or broken */
+:is(.diagram,.swatch) .box{stroke:var(--l);stroke-width:2}.swatch .net{fill:var(--net)}.swatch .app{fill:var(--app)}.swatch .user{fill:var(--user)}.swatch .cache{fill:var(--cache)}.swatch .db,.swatch .db2{fill:var(--db)}
+:is(.diagram,.swatch) .box.new{fill:var(--new);stroke:var(--new-l);stroke-width:2.5}:is(.diagram,.swatch) .box.gone{fill:var(--gone);stroke:var(--gone-l);stroke-width:2.5;stroke-dasharray:6 4}
+.diagram .lid{fill:none}.swatch .edge{fill:none;stroke:var(--e);stroke-width:2}.swatch .dash{stroke-dasharray:6 4}.swatch .head{fill:var(--e)}
+:is(.diagram,.swatch) .edge.c-blue{stroke:var(--blue)}:is(.diagram,.swatch) .edge.c-orange{stroke:var(--orange)}:is(.diagram,.swatch) .edge.c-purple{stroke:var(--purple)}:is(.diagram,.swatch) .edge.c-green{stroke:var(--new-l)}:is(.diagram,.swatch) .edge.c-red{stroke:var(--gone-l)}
+:is(.diagram,.swatch) .edge[class*=c-]{stroke-width:2.5}
+:is(.diagram,.swatch) :is(.head,.bar).c-blue{fill:var(--blue)}:is(.diagram,.swatch) :is(.head,.bar).c-orange{fill:var(--orange)}:is(.diagram,.swatch) .head.c-purple{fill:var(--purple)}:is(.diagram,.swatch) .head.c-green{fill:var(--new-l)}:is(.diagram,.swatch) .head.c-red{fill:var(--gone-l)}
+:is(.diagram,.swatch) .box.user{fill:var(--user)}.diagram .box.net{fill:var(--net)}.diagram .box.cache{fill:var(--cache)}
+.sketch{container-type:inline-size;margin:1.5rem 0!important;padding:1.25rem 1rem 1rem;border:1px solid var(--sl-color-gray-5);border-radius:8px}
+.legend{list-style:none!important;display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;max-width:600px;margin:1rem auto 0!important;padding:.75rem 0 0!important;border-top:1px solid var(--sl-color-gray-5);font-size:.9rem;line-height:1.45}
+.legend li{display:flex;align-items:center;gap:.5rem;margin:0!important;padding:0}.swatch{flex:none;width:34px;height:18px;margin:0!important}
+@media(max-width:50rem){.sketch{padding:1rem .5rem .75rem}}
+@container (min-width:640px){.sketch>div{display:grid;grid-template-columns:minmax(0,1fr) 12.5rem;gap:1.5rem;align-items:center}.sketch .legend{flex-direction:column;flex-wrap:nowrap;gap:.6rem;margin:0!important;padding:0 0 0 1.25rem!important;border-top:0;border-inline-start:1px solid var(--sl-color-gray-5)}.sketch .legend li{align-items:flex-start}}
 .diagram a:is(:hover,:focus-visible) text{text-decoration:underline}.diagram a:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
 .diagram.active :is(.edge,.box):not(.on){opacity:.28}.diagram .edge.on{stroke:#e0523c;stroke-width:3}
 .sl-markdown-content a.extra{display:inline-block;margin-inline-start:.15rem;padding:.1rem .6rem;border-radius:6px;background:var(--menu-on);font-size:.875em;font-weight:600;line-height:1.6;text-decoration:none;white-space:nowrap}.sl-markdown-content a.extra:hover{text-decoration:underline}

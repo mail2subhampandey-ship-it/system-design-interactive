@@ -1,3 +1,4 @@
+import {ours} from './sketches.mjs';
 // Redrawn versions of the original diagrams: same boxes, labels and connections.
 // Keyed by the original file name. Images not listed here are used as they are.
 // Box: [id, label (| = new line), x, y, width, height, kind, README anchor, copies behind it, text size]
@@ -157,125 +158,22 @@ const diagrams={
  edges:[['short','topics','M85 221C85 110 110 52 150 50'],['medium','topics','M250 221V91'],['long','topics','M415 221C415 110 390 52 350 50'],['short','lb','M85 275C85 370 110 418 155 420'],['medium','lb','M250 275V385'],['long','lb','M415 275C415 370 390 418 345 420'],['lb','q1','M190 450C130 465 85 480 85 517'],['lb','q2','M250 450V517'],['lb','q3','M310 450C370 465 415 480 415 517']],
  notes:[['Aim For|Breadth',98,138],['Aim For|Breadth +|Some Depth',258,128],['Aim For|Breadth +|More Depth',424,128],['Work Through|Some',98,322],['Work Through|Many',258,322],['Work Through|Most',424,322]]}
 };
-// Diagrams for our own notes pages
-const ours={
-'ring-before':{w:480,h:350,max:520,about:"A circle with servers A, B and C. Going clockwise, key 1 meets server B, key 2 meets server C and key 3 meets server A.",groups:[],boxes:[["a", "A", 240, 52, 58, 46, "app"], ["k1", "Key 1", 331, 89, 74, 36, "cache"], ["b", "B", 335, 266, 58, 46, "app"], ["k2", "Key 2", 229, 308, 74, 36, "cache"], ["c", "C", 131, 248, 58, 46, "app"], ["k3", "Key 3", 129, 116, 74, 36, "cache"]],edges:[["-", "-", "M280 58A128 128 0 0 1 296 65", 3], ["-", "-", "M355 124A128 128 0 0 1 357 232"], ["-", "-", "M304 291A128 128 0 0 1 271 304", 3], ["-", "-", "M188 297A128 128 0 0 1 158 278"], ["-", "-", "M116 211A128 128 0 0 1 114 156", 3], ["-", "-", "M156 83A128 128 0 0 1 200 58"]],notes:[["Go clockwise to|the next server", 183, 172]]},
-'ring-after':{w:480,h:350,max:520,about:"The same circle with a new server D between key 1 and server B. Key 1 now meets server D. Key 2 still meets C and key 3 still meets A.",groups:[],boxes:[["a", "A", 240, 52, 58, 46, "app"], ["k1", "Key 1", 331, 89, 74, 36, "cache"], ["d", "D", 368, 180, 58, 46, "user"], ["b", "B", 335, 266, 58, 46, "app"], ["k2", "Key 2", 229, 308, 74, 36, "cache"], ["c", "C", 131, 248, 58, 46, "app"], ["k3", "Key 3", 129, 116, 74, 36, "cache"]],edges:[["-", "-", "M280 58A128 128 0 0 1 296 65", 3], ["-", "-", "M355 124A128 128 0 0 1 362 140"], ["-", "-", "M362 220A128 128 0 0 1 357 232", 3], ["-", "-", "M304 291A128 128 0 0 1 271 304", 3], ["-", "-", "M188 297A128 128 0 0 1 158 278"], ["-", "-", "M116 211A128 128 0 0 1 114 156", 3], ["-", "-", "M156 83A128 128 0 0 1 200 58"]],notes:[["Only key 1|has moved", 200, 172]]},
-'envelope-pictures':{w:480,h:270,max:600,about:'Design 1 loads 30 pictures one after another and takes about 560 milliseconds. Design 2 loads all 30 at once and takes about 18 milliseconds.',groups:[],
- boxes:[['a','1',54,70,64,46,'cache'],['b','2',142,70,64,46,'cache'],['c','3',230,70,64,46,'cache'],['d','30',400,70,64,46,'cache'],['e','1',54,190,64,38,'app'],['f','2',54,236,64,38,'app'],['g','3 to 30',160,213,110,84,'app']],
- edges:[['a','b',['h']],['b','c',['h']],['c','d',['h'],2]],notes:[['Design 1: one after another, about 560 ms',20,20],['Design 2: all at once, about 18 ms',20,140]]},
-'envelope-photo':{w:480,h:330,max:600,about:'Users view photos through a CDN, 6,000 a second, which reads from an object store that grows 550 terabytes a year. Users add photos through web servers, 10 a second, which save the photo in the object store and its details in a database.',groups:[],
- boxes:[['u','Users',240,38,120,50,'user'],['c','CDN',100,160,130,54,'net'],['w','Web servers',375,160,150,54,'app'],['o','Object store|550 TB a year',110,285,180,70,'db2'],['d','Database|(details only)',380,285,170,70,'db']],
- edges:[['u','c','M195 66C130 80 100 100 100 130'],['u','w','M285 66C350 80 375 100 375 130'],['c','o',['v']],['w','o','M330 190C300 230 250 245 205 262'],['w','d',['v']]],notes:[['Look: 6,000|a second',4,84],['Add: 10|a second',392,84]]},
-'numbers-cost':{w:480,h:290,max:600,about:'A chart of cost against amount of work. Bad: cost rises faster and faster. Fine: cost rises in a straight line. Good: cost rises more and more slowly.',groups:[],boxes:[],
- edges:[['-','-','M50 250V20'],['-','-','M50 250H460'],['-','-','M50 250C160 240 220 190 245 40',3],['-','-','M50 250L360 75',3],['-','-','M50 250C130 190 230 165 380 158',3]],notes:[['Cost',4,36],['Amount of work',330,270],['Bad',252,34],['Fine',368,62],['Good',388,148]]},
-'numbers-overload':{w:480,h:270,max:600,about:'A chart of finished work against incoming work. With limits, finished work rises and then stays level at the maximum. With no limits, it rises and then falls quickly.',groups:[],boxes:[],
- edges:[['-','-','M50 230V20'],['-','-','M50 230H460'],['-','-','M50 230L200 80C215 66 230 64 250 64H330',3],['-','-','M200 80C235 48 255 70 275 130S300 215 330 222',1]],notes:[['Work finished',62,12],['Work arriving',350,250],['With limits:|stays level',340,48],['No limits:|collapses',340,180]]},
-'numbers-pressure':{w:480,h:430,max:600,about:'Users send work to a gateway, then queue 1, then a service, then queue 2, then slow storage. Because storage is slow, queue 2 fills, the service stops, queue 1 fills, and the gateway tells users it is busy.',groups:[],
- boxes:[['u','Users',80,44,120,50,'user'],['g','Gateway',285,44,130,54,'app'],['q','Queue 1|(full)',285,160,130,64,'cache'],['s','Service|(waiting)',285,276,130,64,'app'],['r','Queue 2|(full)',80,276,130,64,'cache'],['d','Storage|(slow)',80,386,130,76,'db']],
- edges:[['u','g','M143 34H217'],['g','u','M217 56H143',2],['g','q','M275 74V125'],['q','g','M300 125V74',2],['q','s','M275 195V241'],['s','q','M300 241V195',2],['s','r','M217 266H148'],['r','s','M148 288H217',2],['r','d',['v']]],notes:[['"Busy"',156,66],['Work',218,92],['Stop',312,92],['Work',218,210],['Stop',312,210]]},
-'numbers-cqrs':{w:480,h:310,max:600,about:'Writers send changes to the main model. It sends events to three read copies. Readers ask the read copies.',groups:[],
- boxes:[['w','Writers',75,40,120,50,'user'],['m','Main model',320,40,160,54,'app'],['a','Read copy 1',80,165,136,54,'cache'],['b','Read copy 2',240,165,136,54,'cache'],['c','Read copy 3',400,165,136,54,'cache'],['r','Readers',240,275,120,50,'user']],
- edges:[['w','m','M138 40H237'],['m','a',['v',-25],2],['m','b',['v'],2],['m','c',['v',25],2],['r','a','M178 275C110 270 82 240 80 195'],['r','b','M240 248V195'],['r','c','M302 275C370 270 398 240 400 195']],notes:[['Changes',154,12],['Events',384,76]]},
-'nosql-whole':{w:480,h:330,max:600,about:'In a relational database, one order is split into three tables: customers, orders and order items. In an aggregate database, the order is saved whole as one document.',groups:[],
- boxes:[['a','Order',75,120,120,56,'user'],['b','Customers',365,58,190,44,'db2'],['c','Orders',365,120,190,44,'db2'],['d','Order items',365,182,190,44,'db2'],['e','Order',75,285,120,56,'user'],['f','One document',365,285,190,56,'app']],
- edges:[['a','b','M138 110C190 105 200 60 267 58'],['a','c','M138 120H267'],['a','d','M138 130C190 135 200 180 267 182'],['e','f','M138 285H267']],notes:[['Relational: cut into tables',10,20],['Aggregate: saved whole',10,224]]},
-'nosql-types':{w:480,h:300,max:600,about:'NoSQL databases divide into two groups. Aggregate databases, which store whole chunks: key-value, document and column-family. And graph databases, which store connections.',groups:[],
- boxes:[['n','NoSQL',240,34,130,50,'user'],['a','Aggregates|(whole chunks)',165,140,180,70,'app'],['g','Graph|(connections)',395,140,156,70,'net'],['k','Key-value',62,262,114,56,'app'],['d','Document',190,262,114,56,'app'],['c','Column-|family',312,262,104,62,'app']],
- edges:[['n','a',['v',-20]],['n','g',['v',20]],['a','k',['v',-35]],['a','d',['v']],['a','c',['v',35]]]},
-'nosql-graph':{w:480,h:230,max:600,about:'Ann is a friend of Ben. Ben is a friend of Cara. Ben likes Book 1. Cara likes Book 1 and Book 2.',groups:[],
- boxes:[['a','Ann',60,46,100,50,'user'],['b','Ben',240,46,100,50,'user'],['c','Cara',420,46,100,50,'user'],['x','Book 1',240,186,120,50,'net'],['y','Book 2',412,186,120,50,'net']],
- edges:[['a','b','M113 46H187'],['b','c','M293 46H367'],['b','x',['v']],['c','x','M396 74C380 125 300 120 272 158'],['c','y',['v']]],notes:[['friend',126,18],['friend',306,18],['likes',186,112],['likes',300,98],['likes',428,112]]},
-'nosql-hotel':{w:480,h:220,max:600,about:'Martin asks the US machine for the last room. Pramod asks the India machine for the same room. The link between the two machines is broken.',groups:[],
- boxes:[['m','Martin',100,36,130,50,'user'],['p','Pramod',380,36,130,50,'user'],['a','US machine|1 room left',100,170,176,70,'app'],['b','India machine|1 room left',380,170,176,70,'app']],
- edges:[['m','a',['v']],['p','b',['v']],['a','b','M190 170H290',1]],notes:[['Book it',112,84],['Book it',392,84],['No link',212,134]]},
-'scale-start':{w:480,h:80,max:600,about:'A user connects to one web server, which uses a separate database.',groups:[],
- boxes:[['u','User',55,40,100,54,'user'],['w','Web server',232,40,140,54,'app'],['d','Database',414,40,122,66,'db']],
- edges:[['u','w','M107 40H159'],['w','d','M304 40H350']]},
-'scale-two':{w:480,h:460,max:600,about:'Users connect to a load balancer, which shares traffic between web server 1 in zone A and web server 2 in zone B. Both use the main database in zone A, which is copied to a standby database in zone B.',groups:[],
- boxes:[['u','Users',240,32,110,50,'user'],['l','Load balancer',240,126,170,54,'net'],['a','Web server 1',115,256,160,54,'app'],['b','Web server 2',365,256,160,54,'app'],['m','Main|database',115,390,150,78,'db'],['s','Standby|database',365,390,150,78,'db']],
- edges:[['u','l',['v']],['l','a',['v',-30]],['l','b',['v',30]],['a','m',['v']],['b','m','M330 285C310 330 215 325 172 350'],['m','s','M192 395H288',2]],notes:[['Zone A',20,205],['Zone B',400,205],['Copy',220,420]]},
-'scale-many':{w:480,h:510,max:620,about:'Users get files from a CDN, which reads from file storage. Other requests go through a load balancer to many web servers. The web servers use a cache, a main database for writes, read replicas for reads, and a NoSQL database. The main database is copied to the read replicas.',groups:[],
- boxes:[['u','Users',240,32,110,50,'user'],['c','CDN',100,136,130,54,'net'],['l','Load balancer',335,136,170,54,'net'],['f','File storage',100,262,140,66,'db'],['w','Web servers',335,262,160,54,'app',null,3],['k','Cache',57,420,98,56,'cache'],['n','NoSQL',176,420,104,66,'db'],['r','Read|replicas',300,420,108,78,'db'],['m','Main|database',418,420,112,78,'db']],
- edges:[['u','c',['v',-20]],['u','l',['v',20]],['c','f',['v']],['l','w',['v']],['w','k','M275 292C250 340 60 330 57 389'],['w','n','M300 292C290 340 180 330 176 384'],['w','r','M330 292C330 330 300 340 300 378'],['w','m','M370 292C380 330 418 330 418 378'],['m','r','M418 461V496H300V462',2]],notes:[['Images,|CSS, JS',16,188],['Copy',342,478]]},
-'scale-queue':{w:480,h:80,max:600,about:'The web server adds jobs to a queue. Workers take jobs from the queue.',groups:[],
- boxes:[['w','Web server',72,40,138,54,'app'],['q','Queue',252,40,104,54,'cache'],['k','Workers',408,40,120,54,'app',null,3]],
- edges:[['w','q','M143 40H198'],['q','k','M306 40H345']]},
-'scale-split':{w:480,h:300,max:620,about:'Federation: one database for users, one for products and one for orders. Sharding: the users table is spread over three databases, for names A to H, I to P and Q to Z.',groups:[],
- boxes:[['a','Users',80,88,136,78,'db'],['b','Products',240,88,136,78,'db'],['c','Orders',400,88,136,78,'db'],['d','Users|A to H',80,246,136,82,'db'],['e','Users|I to P',240,246,136,82,'db'],['f','Users|Q to Z',400,246,136,82,'db']],
- edges:[],notes:[['Federation: one database for each subject',12,24],['Sharding: one table, spread out',12,182]]},
-'tx-async':{w:480,h:300,max:600,about:'Master-slave replication. 1: the user writes to the main data center. 2: it answers saved straight away. 3: it copies the write to data centers B and C later.',groups:[],
- boxes:[['u','User',100,36,130,50,'user'],['a','Data center A|(main)',100,190,175,74,'app'],['b','Data center B|(copy)',380,115,175,74,'db'],['c','Data center C|(copy)',380,255,175,74,'db']],
- edges:[['u','a','M82 63V150'],['a','u','M118 151V66'],['a','b','M189 175C230 165 240 125 289 118',2],['a','c','M189 205C230 215 240 245 289 252',2]],notes:[['1. Write',6,112],['2. "Saved"',128,112],['3. Copy later',256,190]]},
-'tx-2pc':{w:480,h:330,max:600,about:'Two-phase commit. 1: the coordinator asks data centers B and C whether they can save. 2: both answer yes. 3: the coordinator tells both to save. Only then is the user told it is saved.',groups:[],
- boxes:[['u','User',100,36,130,50,'user'],['a','Data center A|(coordinator)',100,190,175,74,'cache'],['b','Data center B',380,110,175,60,'app'],['c','Data center C',380,270,175,60,'app']],
- edges:[['u','a','M82 63V150'],['a','u','M118 151V66'],['a','b','M189 180C230 172 240 118 289 110',4],['a','c','M189 200C230 208 240 262 289 270',4]],notes:[['Write',34,112],['"Saved",|at the end',128,104],['1. Can you save?|2. Yes|3. Save it',256,172]]},
-'tx-paxos':{w:480,h:330,max:600,about:'Paxos with three data centers. Data center A proposes a write. Data center B agrees, data center C does not answer. A and B are a majority, two of three, so the write is saved.',groups:[],
- boxes:[['u','User',100,36,130,50,'user'],['a','Data center A',100,190,175,60,'app'],['b','Data center B|agrees',380,110,175,74,'app'],['c','Data center C|no answer',380,270,175,74,'net']],
- edges:[['u','a','M82 63V157'],['a','u','M118 158V66'],['a','b','M189 180C230 172 240 118 289 110',4],['a','c','M189 200C230 208 240 262 289 270',1]],notes:[['Write',34,112],['"Saved"',128,112],['2 of 3 is enough',262,196]]},
-'dns-tree':{w:500,h:410,max:600,about:'The name tree. The root is at the top. Below it are com and org. Below com is example.com, which contains www.example.com and mail.example.com. Below org is wikipedia.org.',groups:[],
- boxes:[['r','Root',270,36,110,50,'net'],['c','com',160,145,110,50,'net'],['o','org',410,145,110,50,'net'],['e','example.com',160,255,160,50,'app'],['k','wikipedia.org',410,255,160,50,'app'],['w','www.|example.com',85,370,140,62,'user'],['m','mail.|example.com',245,370,140,62,'user']],
- edges:[['r','c',['v',-20]],['r','o',['v',20]],['c','e',['v']],['o','k',['v']],['e','w',['v',-25]],['e','m',['v',25]]]},
-'dns-lookup':{w:480,h:450,max:620,about:'A DNS lookup. 1: your device asks the resolver. 2 and 3: the resolver asks a root server, which points to the com servers. 4 and 5: it asks a com server, which points to the example.com server. 6 and 7: it asks the example.com server, which gives the address. 8: the resolver answers your device.',groups:[],
- boxes:[['d','Your device',95,40,150,56,'user'],['r','Resolver',95,255,150,64,'cache'],['o','Root server',385,125,170,60,'net'],['c','com server',385,255,170,60,'net'],['e','example.com|server',385,390,170,66,'app']],
- edges:[['d','r','M80 69V220'],['r','d','M110 222V71'],['r','o','M130 222C150 120 220 108 297 108'],['o','r','M299 134C230 140 180 170 158 220'],['r','c','M171 242H297'],['c','r','M299 268H174'],['r','e','M158 289C180 350 230 372 297 376'],['e','r','M299 402C220 402 150 390 130 290']],
- notes:[['1',60,135],['8',122,135],['2',195,88],['3',232,160],['4',230,217],['5',230,274],['6',232,338],['7',190,396]]},
-'cap-ok':{w:480,h:220,max:600,about:'A customer uses ATM 1. ATM 1 and ATM 2 are connected, and both show a balance of 100.',groups:[],
- boxes:[['u','Customer',100,36,130,50,'user'],['a','ATM 1|Balance: $100',100,165,180,70,'app'],['b','ATM 2|Balance: $100',380,165,180,70,'app']],
- edges:[['u','a',['v']],['a','b','M194 165H286',4]],notes:[['In sync',214,130]]},
-'cap-split':{w:480,h:220,max:600,about:'A customer wants 80 from ATM 1. ATM 1 cannot reach ATM 2. Both still show a balance of 100.',groups:[],
- boxes:[['u','Customer',100,36,130,50,'user'],['a','ATM 1|Balance: $100',100,165,180,70,'app'],['b','ATM 2|Balance: $100',380,165,180,70,'app']],
- edges:[['u','a',['v']],['a','b','M192 165H288',1]],notes:[['"I want $80"',114,84],['No answer',202,130]]},
-'interview-estimate':{w:410,max:460,h:640,about:'500 million monthly users. 70% come every day: 350 million. 70% of those come in the busiest hour: 245 million. Divided by 3,600 seconds: about 68,000 each second. Divided by 1,000 per server: about 68 servers.',groups:[],
- boxes:[['m','500 million a month',160,40,300,60,'user'],['d','350 million a day',160,175,300,60,'app'],['h','245 million in the|busiest hour',160,310,300,66,'app'],['s','About 68,000|each second',160,450,300,66,'net'],['v','About 68 servers',160,595,300,60,'cache']],
- edges:[['m','d',['v']],['d','h',['v']],['h','s',['v']],['s','v',['v']]],notes:[['70% come every day',180,98],['70% of those come|in the busiest hour',180,230],['Divide by 3,600 seconds',180,370],['1,000 on each server',180,515]]},
-'lecture-lb':{w:640,h:330,about:'Visitors connect to the Load Balancer, which connects to Server 1, Server 2 and Server n.',groups:[],
- boxes:[['v','Visitors',320,34,130,50,'user'],['lb','Load Balancer',320,150,170,56,'net','load-balancer'],['s1','Server 1',110,285,130,56,'app'],['s2','Server 2',320,285,130,56,'app'],['sn','Server n',530,285,130,56,'app']],
- edges:[['v','lb','M320 59V119'],['lb','s1','M270 178C250 220 110 205 110 254'],['lb','s2','M320 178V254'],['lb','sn','M370 178C390 220 530 205 530 254']]},
-'lecture-sessions':{w:640,h:430,about:'The Load Balancer connects to Server 1 and Server 2, and both servers connect to one shared session storage.',groups:[],
- boxes:[['lb','Load Balancer',320,34,170,56,'net','load-balancer'],['s1','Server 1',180,170,130,56,'app'],['s2','Server 2',460,170,130,56,'app'],['ss','Shared|sessions',320,350,140,110,'db']],
- edges:[['lb','s1','M280 62C270 100 180 90 180 139'],['lb','s2','M360 62C370 100 460 90 460 139'],['s1','ss','M180 198C180 260 270 240 285 293'],['s2','ss','M460 198C460 260 370 240 355 293']]},
-'lecture-master-slave':{w:640,h:380,about:'Writes go to the Master, which copies them to three slaves. Reads come from the slaves.',groups:[],
- boxes:[['w','Writes',320,30,120,46,'user'],['m','Master',320,145,120,90,'db'],['a','Slave 1',110,315,120,90,'db'],['b','Slave 2',320,315,120,90,'db'],['c','Slave 3',530,315,120,90,'db']],
- edges:[['w','m','M320 53V97'],['m','a','M285 190C270 235 110 215 110 267'],['m','b','M320 190V267'],['m','c','M355 190C370 235 530 215 530 267']],notes:[['Reads|come from|the slaves',20,200],['Copies',332,222]]},
-'lecture-master-master':{w:640,h:330,about:'Master 1 and Master 2 copy changes to each other. Each also copies to its own slaves.',groups:[],
- boxes:[['m1','Master 1',170,60,130,90,'db'],['m2','Master 2',470,60,130,90,'db'],['a','Slaves',170,255,120,90,'db',null,3],['b','Slaves',470,255,120,90,'db',null,3]],
- edges:[['m1','m2','M238 45H402'],['m2','m1','M402 78H238'],['m1','a','M170 105V207'],['m2','b','M470 105V207']]},
-'lecture-final':{w:640,h:690,about:'Inside the data center, two load balancers pass traffic to Web Server 1 and Web Server 2. Both web servers use two database load balancers, which connect to Master 1 and Master 2. The masters copy each other.',
- groups:[['Data center',20,92,600,588]],
- boxes:[['i','Internet',320,30,130,46,'user'],['lb','Load Balancers (2)',320,170,220,56,'net','load-balancer',2],['w1','Web Server 1',170,300,160,56,'app'],['w2','Web Server 2',470,300,160,56,'app'],['dl','Load Balancers (2)',320,435,220,56,'net','load-balancer',2],['d1','Master 1',170,600,130,90,'db'],['d2','Master 2',470,600,130,90,'db']],
- edges:[['i','lb','M320 53V139'],['lb','w1','M270 205C260 240 170 225 170 269'],['lb','w2','M370 205C380 240 470 225 470 269'],['w1','dl','M170 328C170 370 260 360 270 404'],['w2','dl','M470 328C470 370 380 360 370 404'],['dl','d1','M270 470C260 510 170 500 170 552'],['dl','d2','M370 470C380 510 470 500 470 552'],['d1','d2','M238 588H402'],['d2','d1','M402 615H238']],
- notes:[['80, 443',332,116],['80',140,235],['3306',112,362]]},
-'articles-clones':{w:640,h:440,about:'Users connect to the Load Balancer, which connects to three clones running the same code. All three clones connect to one session store outside them.',groups:[['',20,196,600,116]],
- boxes:[['u','Users',320,30,130,46,'user'],['lb','Load Balancer',320,122,170,56,'net','load-balancer'],['a','Clone 1',120,246,130,56,'app'],['b','Clone 2',320,246,130,56,'app'],['c','Clone 3',520,246,130,56,'app'],['s','Sessions',320,380,140,90,'db']],
- edges:[['u','lb','M320 53V91'],['lb','a','M270 150C250 185 120 170 120 215'],['lb','b','M320 150V215'],['lb','c','M370 150C390 185 520 170 520 215'],['a','s','M120 274C120 350 190 380 247 380'],['b','s','M320 274V332'],['c','s','M520 274C520 350 450 380 393 380']],notes:[['Same code',180,284],['No user data',370,284]]},
-'articles-cache':{w:640,h:250,about:'The Application asks the Cache first. If the data is not there, it asks the Database.',groups:[],
- boxes:[['app','Application',110,125,150,60,'app'],['c','Cache',510,50,130,60,'cache','cache'],['d','Database',510,190,130,90,'db','database']],
- edges:[['app','c','M185 110C300 105 320 50 442 50'],['app','d','M185 140C300 145 320 190 442 190']],notes:[['1. Ask first',240,42],['2. Only if it|is not there',240,196]]},
-'articles-workers':{w:640,h:200,about:'Workers read from the Database, build objects and save them in the Cache. The Application reads finished objects from the Cache.',groups:[],
- boxes:[['d','Database',75,100,120,90,'db','database'],['w','Workers',245,100,110,60,'app',null,3],['c','Cache',410,100,110,60,'cache','cache'],['a','Application',565,100,130,60,'app']],
- edges:[['d','w','M135 100H187'],['w','c','M310 100H352'],['c','a','M465 100H497']],notes:[['Build objects',198,40],['Finished objects',350,40]]},
-'articles-precompute':{w:640,h:190,about:'A script runs on a schedule and builds HTML files. The files go to the CDN, which serves Visitors.',groups:[],
- boxes:[['s','Script',75,100,110,60,'app'],['h','HTML files',245,100,120,60,'app',null,3],['c','CDN',410,100,100,60,'net','content-delivery-network'],['v','Visitors',565,100,120,60,'user']],
- edges:[['s','h','M130 100H182'],['h','c','M315 100H357'],['v','c','M505 100H463']],notes:[['Every hour',38,40]]},
-'articles-queue':{w:640,h:370,about:'The User asks the Website for slow work. The Website puts a job on the Job queue and answers straight away. Workers take the job from the queue, do it, and signal to the Website that it is done. The Website tells the User.',groups:[],
- boxes:[['u','User',80,110,110,56,'user'],['f','Website',320,110,130,60,'app'],['q','Job queue',550,110,130,60,'net','message-queues'],['w','Workers',550,300,120,60,'app','task-queues',3]],
- edges:[['u','f','M135 98H252'],['f','u','M255 124H138'],['f','q','M385 110H482'],['q','w','M550 140V267'],['w','f','M490 300C380 300 320 250 320 143']],notes:[['1. Ask',170,68],['2. Started',158,142],['5. Done',158,166],['2. Job',412,80],['3. Take the job',425,205],['4. Done',345,300]]}
-};
 const esc=t=>t.replace(/&/g,'&amp;');
 const lines=(t,x,y,size,extra='')=>{const l=t.split('|'),h=size*1.2;return`<text x="${x}" y="${(y-(l.length-1)*h/2+size*.35).toFixed(1)}" font-size="${size}"${extra}>${l.map((s,i)=>`<tspan x="${x}"${i?` dy="${h.toFixed(1)}"`:''}>${esc(s)}</tspan>`).join('')}</text>`};
-const shape=(k,x,y,w,h,o)=>k==='db'?`<path d="M${x-w/2+o} ${y-h/2+12+o}a${w/2} 12 0 0 1 ${w} 0v${h-24}a${w/2} 12 0 0 1 ${-w} 0z"/>${o?'':`<path class="lid" d="M${x-w/2} ${y-h/2+12}a${w/2} 12 0 0 0 ${w} 0"/>`}`:`<rect x="${x-w/2+o}" y="${y-h/2+o}" width="${w}" height="${h}" rx="6"/>`;
+const shape=(k,x,y,w,h,o)=>k.split(' ')[0]==='db'?`<path d="M${x-w/2+o} ${y-h/2+12+o}a${w/2} 12 0 0 1 ${w} 0v${h-24}a${w/2} 12 0 0 1 ${-w} 0z"/>${o?'':`<path class="lid" d="M${x-w/2} ${y-h/2+12}a${w/2} 12 0 0 0 ${w} 0"/>`}`:`<rect x="${x-w/2+o}" y="${y-h/2+o}" width="${w}" height="${h}" rx="6"/>`;
 function draw(file,d,link){
  const id='d-'+file.split('.')[0];
- const g=d.groups.map(([t,x,y,w,h,a,tx])=>`<rect class="group" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>${t?(a?`<a href="${link(a)}">`:'')+`<text class="small" x="${tx??x+12}" y="${y+22}" font-size="18">${t}</text>`+(a?'</a>':''):''}`).join('');
+ const g=(d.groups??[]).map(([t,x,y,w,h,a,tx])=>`<rect class="group" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>${t?(a?`<a href="${link(a)}">`:'')+`<text class="small" x="${tx??x+12}" y="${y+22}" font-size="18">${t}</text>`+(a?'</a>':''):''}`).join('');
  const at=Object.fromEntries(d.boxes.map(([n,,x,y,w,h,,,c=1])=>[n,{x,y,w:w/2,h:h/2,o:(c-1)*5}]));
  const route=(a,b,[k,p=0,q=0])=>{const A=at[a],Z=at[b];
   if(k==='v'){const x=A.x+p,y=A.y+A.h+A.o+1,X=Z.x+q,Y=Z.y-Z.h-3,m=(y+Y)/2;return x===X?`M${x} ${y}V${Y}`:`M${x} ${y}C${x} ${m} ${X} ${m} ${X} ${Y}`}
   const r=Z.x>A.x,x=r?A.x+A.w+A.o+1:A.x-A.w-1,X=r?Z.x-Z.w-3:Z.x+Z.w+Z.o+3,y=A.y+p,Y=Z.y+q,m=(x+X)/2;return y===Y?`M${x} ${y}H${X}`:`M${x} ${y}C${m} ${y} ${m} ${Y} ${X} ${Y}`};
- const e=d.edges.map(([a,b,p,dash])=>`<path class="edge${dash===1||dash===2?' dash':''}" data-ends="${a} ${b}" d="${typeof p==='string'?p:route(a,b,p)}"${dash===4?` marker-start="url(#${id})"`:''}${dash===1||dash===3?'':` marker-end="url(#${id})"`}/>`).join('');
- const b=d.boxes.map(([n,t,x,y,w,h,k,a,c=1,size=19])=>{const s=Array.from({length:c},(_,i)=>shape(k,x,y,w,h,(c-1-i)*5)).join('');const two=lines(t,x,y+(k==='db'?8:0),t.split('|').length>3&&k!=='db'?17:size,' text-anchor="middle"');const body=s+two;return a?`<a class="box ${k}" data-id="${n}" href="${link(a)}">${body}</a>`:`<g class="box ${k}" data-id="${n}">${body}</g>`}).join('');
+ const e=d.edges.map(([a,b,p,dash,c])=>`<path class="edge${dash===1||dash===2?' dash':''}${c?' c-'+c:''}" data-ends="${a} ${b}" d="${typeof p==='string'?p:route(a,b,p)}"${dash===4?` marker-start="url(#${id}${c?'-'+c:''})"`:''}${dash===1||dash===3?'':` marker-end="url(#${id}${c?'-'+c:''})"`}/>`).join('');
+ const b=d.boxes.map(([n,t,x,y,w,h,k,a,c=1,size=19])=>{const s=Array.from({length:c},(_,i)=>shape(k,x,y,w,h,(c-1-i)*5)).join('');const two=lines(t,x,y+(k.split(' ')[0]==='db'?8:0),t.split('|').length>3&&k!=='db'?17:size,' text-anchor="middle"');const body=s+two;return a?`<a class="box ${k}" data-id="${n}" href="${link(a)}">${body}</a>`:`<g class="box ${k}" data-id="${n}">${body}</g>`}).join('');
  const t=(d.notes??[]).map(([t,x,y])=>lines(t,x,y+10,15,' class="small"')).join('');
- return wrap(file,d,`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>${g}${e}${b}${t}`);
+ const heads=['',...new Set(d.edges.map(x=>x[4]).filter(Boolean))].map(c=>`<marker id="${id}${c&&'-'+c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head${c&&' c-'+c}" d="M0 0L10 5L0 10z"/></marker>`).join('');
+ const bars=(d.bars??[]).map(([x,y,w,h,c])=>`<rect class="bar c-${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('');
+ return wrap(file,d,`<defs>${heads}</defs>${g}${bars}${e}${b}${t}`);
 }
 const wrap=(file,d,inner)=>`<svg class="diagram" data-original="${file}" viewBox="0 0 ${d.w} ${d.h}"${d.max?` style="max-width:${d.max}px"`:''} role="group" aria-label="${d.about}">${inner}</svg>`;
 // CAP theorem: three rows of two linked nodes
@@ -287,4 +185,17 @@ const cap=()=>{
  row('Consistency',10,true,'')+row('Availability',150,false,up(275)+up(545))+row('Partition|Tolerance',300,false,'<path class="break" d="M418 308C388 322 436 340 404 360"/>'));
 };
 export const redraw=(file,link)=>file==='bgLMI2u.png'?cap():diagrams[file]?draw(file,diagrams[file],link):null;
-export const sketch=(name,link)=>{if(!ours[name])throw new Error('No diagram '+name);return draw(name,ours[name],link)};
+// One line of a legend: a box colour ('app'), a bar ('#blue') or an arrow ('-blue.2', colour and style)
+const swatch=k=>{
+ const[c,st]=k.slice(1).split('.'),col=c?' c-'+c:'';
+ return`<svg class="swatch" viewBox="0 0 34 18" aria-hidden="true">${k[0]==='#'?`<rect class="bar${col}" x="10" y="2" width="14" height="14"/>`:k[0]==='-'?`<path class="edge${col}${st==='1'||st==='2'?' dash':''}" d="M1 9H${st==='1'||st==='3'?33:27}"/>${st==='1'||st==='3'?'':`<path class="head${col}" d="M24 4L33 9L24 14z"/>`}${st==='4'?`<path class="head${col}" d="M10 4L1 9L10 14z"/>`:''}`:`<g class="box ${k}"><rect x="5" y="2" width="24" height="14" rx="3"/></g>`}</svg>`;
+};
+export const sketch=(name,link)=>{
+ const d=ours[name];if(!d)throw new Error('No diagram '+name);
+ // Every colour in the picture must be explained, and nothing else
+ const box=k=>k.split(' ').pop().replace('db2','db'),used=new Set([...d.boxes.map(b=>box(b[6])),...(d.bars??[]).map(b=>'#'+b[4]),...d.edges.filter(e=>e[4]).map(e=>'-'+e[4])]);
+ const told=new Set((d.legend??[]).map(([k])=>k[0]==='-'?k.split('.')[0]:k[0]==='#'?k:box(k)));
+ for(const k of used)if(!told.has(k))throw new Error(`${name}: the legend does not explain ${k}`);
+ for(const k of told)if(k!=='-'&&!used.has(k))throw new Error(`${name}: the legend explains ${k}, which is not in the picture`);
+ return`<figure class="sketch"><div>${draw(name,{max:600,...d},link)}<ul class="legend">${d.legend.map(([k,t])=>`<li>${swatch(k)}<span>${esc(t)}</span></li>`).join('')}</ul></div></figure>`;
+};

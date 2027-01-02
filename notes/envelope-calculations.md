@@ -52,6 +52,8 @@ Once you can feel these times, several common design choices start to make sense
 
 Now we can return to the two engineers, whose problem is the example in the article. The page shows 30 pictures of 256 KB each, and the pictures are stored on hard disks.
 
+In the picture, orange is the time a disk spends seeking and blue is the time it spends reading.
+
 {{envelope-pictures}}
 
 **The first design loads the pictures one after another.** The disk has to seek 30 times, and each seek takes 10 ms, so the seeks alone take 300 ms. Reading the 30 pictures at 30 MB a second takes about 256 ms more. Together, the page needs **about 560 ms**, which is more than half a second.
@@ -97,6 +99,8 @@ Let's guess that 10 million people use the app every day, and that each of them 
 Many people stop here, but the numbers are only useful if you say what they mean. This is the part that the interviewer is waiting for.
 
 {{envelope-photo}}
+
+The blue arrows follow somebody who is looking at photos, and the orange arrows follow somebody who is adding one.
 
 - **Ten uploads a second is a small number.** One database can easily record them, so you don't need to split your database yet.
 - **People view 200 photos for every photo they add.** The system spends nearly all its time reading, so your effort should go into [caching](guide:cache).

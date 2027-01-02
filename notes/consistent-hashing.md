@@ -34,6 +34,10 @@ This works very well until the day you add a fifth server. The division now uses
 | 26 | 2 | 1 | **Yes** |
 | 27 | 3 | 2 | **Yes** |
 
+The picture shows the same keys on their servers. The red keys are the ones that the formula no longer finds in their old place, and the green keys are the same keys in the place where it now looks for them.
+
+{{hash-mod}}
+
 If you continue the table up to 39, every one of the remaining keys has to move as well. In total, 16 out of every 20 keys end up on a different server, which is **80%** of your data.
 
 Now you can see what happened to the website at the start of this page. The cache still held the data, but the formula was looking for most of it on the wrong servers. Around 80% of the requests found nothing in the cache, so they all went to the database at the same moment, and the database couldn't cope.
@@ -48,7 +52,7 @@ Consistent hashing starts from a different picture. Instead of dividing by the n
 
 {{ring-before}}
 
-In this picture, key 1 walks clockwise and meets server B, so B holds it. In the same way, key 2 belongs to server C, and key 3 belongs to server A.
+The grey labels show where each key lands on the circle, and the yellow labels show which server stores it. Key 1 walks clockwise along the blue arrow and meets server B, so B holds it. In the same way, key 2 belongs to server C, and key 3 belongs to server A.
 
 ### What happens when a server joins
 
@@ -56,9 +60,15 @@ Now let's add server D, which happens to land between key 1 and server B.
 
 {{ring-after}}
 
-When key 1 walks clockwise, it now meets D before it reaches B, so key 1 moves from B to D. **Nothing changes for keys 2 and 3**, because the path in front of them is exactly the same as before. The new server only takes some data from its neighbour, and the rest of the circle doesn't even notice that it arrived.
+When key 1 walks clockwise, it now meets D before it reaches B. Key 1 is therefore removed from server B, which is shown in red, and added to server D, which is shown in green. **Nothing changes for keys 2 and 3**, because the path in front of them is exactly the same as before. The new server only takes some data from its neighbour, and the rest of the circle doesn't even notice that it arrived.
 
-The same thing happens in reverse when a server fails. The keys it was holding pass to the next server on the circle, and all the other keys stay where they are.
+### What happens when a server fails
+
+The same thing happens in reverse when a server disappears. Let's go back to the first picture, with only A, B and C, and imagine that server C fails.
+
+{{ring-fail}}
+
+Key 2 used to stop at server C. Now it walks straight past the failed server and keeps going until it reaches A, so key 2 is added to server A. Keys 1 and 3 stay exactly where they were, because nothing changed on their part of the circle.
 
 ### How much better is it?
 
@@ -85,14 +95,11 @@ The ring has one weakness. Each server lands on the circle by chance, so the gap
 
 **The second way is to cut the circle into equal slices**, and this is the one the article describes. Meyer compares it to a pizza. You cut the pizza into equal slices once, at the very beginning, and then you share the slices among the servers. The number of slices never changes, and there are always many more slices than servers.
 
-| Server | Slices when there are 3 servers | Slices after server D joins |
-|---|---|---|
-| **A** | 1, 4, 7 and 10 | 1, 4 and 7 |
-| **B** | 2, 5, 8 and 11 | 2, 5 and 8 |
-| **C** | 3, 6, 9 and 12 | 3, 6 and 9 |
-| **D** | It hasn't joined yet | 10, 11 and 12 |
+The picture shows a pizza with 12 slices. It was shared between servers A, B and C, and then server D joined.
 
-When server D joins, each of the other servers hands over one slice. Because all the slices are about the same size, you know in advance how much data is going to move, and the work of moving it is shared between all the servers.
+{{hash-slices}}
+
+When server D joins, each of the other servers hands over one slice. Slice 10 is removed from A, slice 11 from B and slice 12 from C, and all three are added to D. Because all the slices are about the same size, you know in advance how much data is going to move, and the work of moving it is shared between all the servers.
 
 ## Why this idea is so useful
 
@@ -169,7 +176,7 @@ Try to answer these in your own words before you open the answers.
 
 1. Why does the remainder method cause trouble when a server fails?
 2. You grow from 9 servers to 10 with consistent hashing. About how much of the data moves?
-3. Look at the first ring picture, and imagine that server C fails. Where does key 2 go, and what happens to keys 1 and 3?
+3. Look at the first ring picture, and imagine that server B fails. Where does key 1 go, and what happens to keys 2 and 3?
 4. What problem do virtual nodes solve?
 5. Why is it harder to read a range of dates after the keys have been hashed?
 6. One celebrity's profile is overloading a server. Would it help to add more servers to the ring?
@@ -181,7 +188,7 @@ Try to answer these in your own words before you open the answers.
 
 **Question 2:** About a tenth of the data moves, because the new server is one of ten.
 
-**Question 3:** Key 2 goes to server A, which is the next server clockwise. Keys 1 and 3 stay where they are.
+**Question 3:** Key 1 goes to server C, which is the next server clockwise. Keys 2 and 3 stay where they are.
 
 **Question 4:** They make the shares fairer. Without them, a server can get far more keys than the others just by chance.
 

@@ -220,6 +220,10 @@
   {
    "label": "Cache eviction policy",
    "slug": "more-topics/cache-eviction-policy"
+  },
+  {
+   "label": "Cache stampede",
+   "slug": "more-topics/cache-stampede"
   }
  ],
  "more": [
@@ -280,6 +284,12 @@
   {
    "label": "Cache eviction policy",
    "page": "more-topics/cache-eviction-policy",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Cache stampede",
+   "page": "more-topics/cache-stampede",
    "id": "",
    "items": []
   }

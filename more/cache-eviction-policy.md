@@ -73,7 +73,7 @@ There is a second way out of a cache, and people often mix the two up.
 
 They solve different problems. Eviction keeps the cache small, and expiration keeps the data fresh. Most systems use both together.
 
-Be careful when you save many entries at the same moment with the same TTL. They all expire together, and then all the requests reach the database at once. Add a few random seconds to each TTL to avoid this.
+Be careful when you save many entries at the same moment with the same TTL. They all expire together, and then all the requests reach the database at once. Add a few random seconds to each TTL to avoid this. We explain this problem and other solutions in [Cache stampede](more:cache-stampede).
 
 ## Which one should you choose?
 

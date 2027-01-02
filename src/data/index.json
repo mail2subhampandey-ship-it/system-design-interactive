@@ -190,6 +190,10 @@
    "slug": "more-topics/handling-failures"
   },
   {
+   "label": "Idempotency",
+   "slug": "more-topics/idempotency"
+  },
+  {
    "label": "Rate limiting",
    "slug": "more-topics/rate-limiting"
   },
@@ -224,6 +228,12 @@
   {
    "label": "Handling failures",
    "page": "more-topics/handling-failures",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Idempotency",
+   "page": "more-topics/idempotency",
    "id": "",
    "items": []
   },

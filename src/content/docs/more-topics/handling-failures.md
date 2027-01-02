@@ -56,7 +56,7 @@ Suppose you send a payment, and the connection breaks before you get the answer.
 
 An operation is **idempotent** if doing it several times has the same result as doing it once. Reading a page is idempotent, but charging a card is not.
 
-You can make a payment safe by giving it a unique ID, called an **idempotency key**. The client sends the same key with every attempt. If the server has already handled that key, it doesn't charge the card again and only returns the first result. Stripe's payment API works in this way.
+You can make a payment safe by giving it a unique ID, called an **idempotency key**. The client sends the same key with every attempt. If the server has already handled that key, it doesn't charge the card again and only returns the first result. Stripe's payment API works in this way. What happens if both attempts arrive together, or if the server stops halfway? We answer such questions in [Idempotency](/system-design-interactive/more-topics/idempotency/).
 
 ## Circuit breaker: stop calling a broken service
 

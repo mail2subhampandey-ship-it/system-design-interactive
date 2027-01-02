@@ -17,7 +17,7 @@ A **unique ID** is a name that belongs to one thing only, such as one order, one
 - **Orders and payments:** two payments must never be mixed up.
 - **Messages and posts:** every message in a chat needs its own ID, and the IDs should show which one is newer.
 - **Databases on many servers:** with [sharding](guide:sharding), no single database can count for all the others.
-- **Retries:** a request carries an ID, so that the server notices when the same request arrives twice. We explain this in [Handling failures](more:handling-failures).
+- **Retries:** a request carries an ID, so that the server notices when the same request arrives twice. We explain this in [Idempotency](more:idempotency).
 
 ## What makes a good ID?
 

@@ -49,7 +49,7 @@
 </p>
 <h5 id="disadvantages-master-slave-replication">Disadvantage(s): master-slave replication</h5>
 <ul>
-<li>Additional logic is needed to promote a slave to a master.</li>
+<li>Additional logic is needed to promote a slave to a master. <a class="extra" href="/system-design-interactive/more-topics/agreement-between-servers/">Read more: Agreement between servers</a></li>
 <li>See <a href="#disadvantages-replication">Disadvantage(s): replication</a> for points related to <strong>both</strong> master-slave and master-master.</li>
 </ul>
 <h4 id="master-master-replication">Master-master replication</h4>
@@ -104,7 +104,7 @@
   <i><a href="http://www.slideshare.net/jboner/scalability-availability-stability-patterns/">Source: Scalability, availability, stability, patterns</a></i>
 </p>
 <p>Sharding distributes data across different databases such that each database can only manage a subset of the data.  Taking a users database as an example, as the number of users increases, more shards are added to the cluster.</p>
-<p>Similar to the advantages of <a href="#federation">federation</a>, sharding results in less read and write traffic, less replication, and more cache hits.  Index size is also reduced, which generally improves performance with faster queries.  If one shard goes down, the other shards are still operational, although you'll want to add some form of replication to avoid data loss.  Like federation, there is no single central master serializing writes, allowing you to write in parallel with increased throughput.</p>
+<p>Similar to the advantages of <a href="#federation">federation</a>, sharding results in less read and write traffic, less replication, and more cache hits.  Index size is also reduced, which generally improves performance with faster queries.  If one shard goes down, the other shards are still operational, although you'll want to add some form of replication to avoid data loss.  Like federation, there is no single central master serializing writes, allowing you to write in parallel with increased throughput. <a class="extra" href="/system-design-interactive/more-topics/splitting-a-database/">Read more: Splitting a big database</a></p>
 <p>Common ways to shard a table of users is either through the user's last name initial or the user's geographic location.</p>
 <h5 id="disadvantages-sharding">Disadvantage(s): sharding</h5>
 <ul>
@@ -142,7 +142,7 @@
 <p>It's important to <strong>benchmark</strong> and <strong>profile</strong> to simulate and uncover bottlenecks.</p>
 <ul>
 <li><strong>Benchmark</strong> - Simulate high-load situations with tools such as <a href="http://httpd.apache.org/docs/2.2/programs/ab.html">ab</a>.</li>
-<li><strong>Profile</strong> - Enable tools such as the <a href="http://dev.mysql.com/doc/refman/5.7/en/slow-query-log.html">slow query log</a> to help track performance issues.</li>
+<li><strong>Profile</strong> - Enable tools such as the <a href="http://dev.mysql.com/doc/refman/5.7/en/slow-query-log.html">slow query log</a> to help track performance issues. <a class="extra" href="/system-design-interactive/more-topics/monitoring/">Read more: Monitoring</a></li>
 </ul>
 <p>Benchmarking and profiling might point you to the following optimizations.</p>
 <h5 id="tighten-up-the-schema">Tighten up the schema</h5>
@@ -165,7 +165,7 @@
 <li>Columns that you are querying (<code dir="auto">SELECT</code>, <code dir="auto">GROUP BY</code>, <code dir="auto">ORDER BY</code>, <code dir="auto">JOIN</code>) could be faster with indices.</li>
 <li>Indices are usually represented as self-balancing <a href="https://en.wikipedia.org/wiki/B-tree">B-tree</a> that keeps data sorted and allows searches, sequential access, insertions, and deletions in logarithmic time.</li>
 <li>Placing an index can keep the data in memory, requiring more space.</li>
-<li>Writes could also be slower since the index also needs to be updated.</li>
+<li>Writes could also be slower since the index also needs to be updated. <a class="extra" href="/system-design-interactive/more-topics/changing-a-live-database/">Read more: Changing a live database</a></li>
 <li>When loading large amounts of data, it might be faster to disable indices, load the data, then rebuild the indices.</li>
 </ul>
 <h5 id="avoid-expensive-joins">Avoid expensive joins</h5>

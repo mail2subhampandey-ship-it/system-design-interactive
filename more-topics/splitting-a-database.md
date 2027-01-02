@@ -133,7 +133,7 @@ In a real system, the list of drawers must not live only in the memory of one we
 ## Disadvantage(s): splitting a database
 
 - Every query has to know the shard key, and some old queries don't work any more.
-- A change to a table must be made in every shard.
+- A change to a table must be made in every shard. We explain how to do that safely in [Changing a live database](https://mail2subhampandey-ship-it.github.io/system-design-interactive/more-topics/changing-a-live-database/).
 - You have more machines to watch, to update and to back up.
 - It takes a long time. Figma needed about nine months to divide its first table by row.
 

@@ -204,6 +204,10 @@
   {
    "label": "Monitoring",
    "slug": "more-topics/monitoring"
+  },
+  {
+   "label": "Agreement between servers",
+   "slug": "more-topics/agreement-between-servers"
   }
  ],
  "more": [
@@ -240,6 +244,12 @@
   {
    "label": "Monitoring",
    "page": "more-topics/monitoring",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Agreement between servers",
+   "page": "more-topics/agreement-between-servers",
    "id": "",
    "items": []
   }

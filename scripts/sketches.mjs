@@ -17,6 +17,23 @@ const bars=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat();
 const playing=(id,t,i,y,k)=>[id,t,60+90*i,y,70,54,k,null,1,20];
 const places=(id,y,kinds,texts)=>[...kinds].map((k,i)=>[id+i,texts?texts[i]:String(i+1),38+(kinds.length>6?57.5:80)*i,y,kinds.length>6?50:72,46,{t:'db2',f:'cache',n:'new',u:'user'}[k],null,1,texts?15:17]);
 export const ours={
+// Agreement between servers
+'agree-split':{w:480,h:212,about:'The connection between Server A and Server B is broken. Anna takes out 80 euros through Server A, and Ben takes out 80 euros through Server B. Both servers believe that they are the leader, and both say yes.',
+ boxes:[['a','Anna',54,48,84,46,'net',null,1,17],['b','Ben',54,164,84,46,'net',null,1,17],['s1','Server A|“I’m the leader”',330,48,148,58,'user',null,1,16],['s2','Server B|“I’m the leader”',330,164,148,58,'user',null,1,16]],
+ edges:[P('M98 48H254','blue'),P('M98 164H254','blue'),P('M330 79V133','red',1)],notes:[['Take out 80',134,22],['Take out 80',134,138],['Broken',346,98]],
+ legend:[['net','They share 100 euros'],['user','Two leaders: split brain'],['-blue','Both get the answer “yes”'],['-red.1','They can’t hear each other']]},
+'agree-majority':{w:480,h:212,about:'Five servers are split into two groups. The group of three servers has more than half and continues. The group of two servers stops and waits.',
+ boxes:[['a','Server 1',62,52,96,46,'new',null,1,17],['b','Server 2',212,52,96,46,'new',null,1,17],['c','Server 3',137,140,96,46,'new',null,1,17],['d','Server 4',414,52,96,46,'gone',null,1,17],['e','Server 5',414,140,96,46,'gone',null,1,17]],
+ edges:[P('M112 52H162','green',4),P('M80 77L116 115','green',4),P('M194 77L158 115','green',4),P('M414 77V115','green',4),P('M264 52H362','red',1),P('M189 140H362','red',1)],notes:[['3 of 5: continue',76,180],['2 of 5: wait',372,180]],
+ legend:[['new','More than half'],['gone','Too few'],['-green.4','They can hear each other'],['-red.1','Broken']]},
+'agree-vote':{w:480,h:212,about:'The old leader has failed. Server 2 asks Server 3, Server 4 and Server 5 for their votes. Two of them say yes. With its own vote, Server 2 has three of five votes and becomes the leader.',
+ boxes:[['o','Server 1|old leader',66,48,112,58,'gone',null,1,16],['n','Server 2|new leader',66,160,112,58,'new',null,1,16],['a','Server 3',414,40,100,44,'app',null,1,17],['b','Server 4',414,106,100,44,'app',null,1,17],['c','Server 5',414,172,100,44,'app',null,1,17]],
+ edges:[P('M124 142C220 134 262 44 362 36','blue'),P('M364 54C284 66 250 138 126 152','green'),P('M126 162C240 162 270 108 362 102','blue'),P('M364 118C290 128 270 172 126 172','green'),P('M126 182C240 196 290 182 362 176','blue')],notes:[],
+ legend:[['gone','It sends no heartbeat'],['new','3 of 5 votes, with its own'],['app','The other servers'],['-blue','“Will you vote for me?”'],['-green','“Yes”']]},
+'agree-write':{w:480,h:212,about:'Anna sends a change to the leader. The leader sends it to Follower 1 and Follower 2. Follower 1 has saved it. Together with the leader, two of three servers have the change, so it is final. Follower 2 does not answer yet.',
+ boxes:[['a','Anna',50,106,80,46,'net',null,1,17],['l','Leader|has it',216,106,100,58,'new',null,1,17],['f1','Follower 1|has it',412,48,108,58,'new',null,1,17],['f2','Follower 2|is slow',412,164,108,58,'gone',null,1,17]],
+ edges:[P('M92 96H164','blue'),P('M166 118H94','green'),P('M268 88C300 80 320 42 356 38','blue'),P('M358 58C330 64 312 96 268 102','green'),P('M268 122C306 128 320 160 356 164','blue')],notes:[['1',124,70],['2',290,40],['3',334,86],['4',124,136]],
+ legend:[['net','The customer'],['new','2 of 3 have the change'],['gone','Gets it later'],['-blue','The change'],['-green','“Saved”']]},
 // Monitoring
 'mon-flow':{w:480,h:212,about:'The website, the payments service and the database report their numbers to the monitoring system. The dashboard shows them as charts. An alert calls a person.',
  boxes:[['a','Website',62,40,108,44,'app',null,1,17],['b','Payments',62,106,108,44,'app',null,1,17],['c','Database',62,172,108,44,'app',null,1,17],['m','Monitoring',242,106,116,66,'db',null,1,17],['d','Dashboard',418,54,112,46,'net',null,1,17],['p','A person',418,158,112,46,'user',null,1,17]],

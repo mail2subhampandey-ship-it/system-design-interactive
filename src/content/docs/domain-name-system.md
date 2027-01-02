@@ -40,4 +40,4 @@ Services such as [CloudFlare](https://www.cloudflare.com/dns/) and [Route 53](ht
 
 
 
-<aside class="extra"><a href="/system-design-interactive/domain-name-system/wikipedia-domain-name-system/">Go deeper: read the full Wikipedia article</a> on this site instead of opening Wikipedia.</aside>
+<aside class="extra"><a href="/system-design-interactive/domain-name-system/dns-architecture/">Go deeper: read the DNS architecture notes</a> on this site instead of the long articles above.</aside>

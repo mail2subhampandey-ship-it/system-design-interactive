@@ -159,6 +159,19 @@ const diagrams={
 };
 // Diagrams for our own notes pages
 const ours={
+'dns-tree':{w:500,h:410,max:600,about:'The name tree. The root is at the top. Below it are com and org. Below com is example.com, which contains www.example.com and mail.example.com. Below org is wikipedia.org.',groups:[],
+ boxes:[['r','Root',270,36,110,50,'net'],['c','com',160,145,110,50,'net'],['o','org',410,145,110,50,'net'],['e','example.com',160,255,160,50,'app'],['k','wikipedia.org',410,255,160,50,'app'],['w','www.|example.com',85,370,140,62,'user'],['m','mail.|example.com',245,370,140,62,'user']],
+ edges:[['r','c',['v',-20]],['r','o',['v',20]],['c','e',['v']],['o','k',['v']],['e','w',['v',-25]],['e','m',['v',25]]]},
+'dns-lookup':{w:480,h:450,max:620,about:'A DNS lookup. 1: your device asks the resolver. 2 and 3: the resolver asks a root server, which points to the com servers. 4 and 5: it asks a com server, which points to the example.com server. 6 and 7: it asks the example.com server, which gives the address. 8: the resolver answers your device.',groups:[],
+ boxes:[['d','Your device',95,40,150,56,'user'],['r','Resolver',95,255,150,64,'cache'],['o','Root server',385,125,170,60,'net'],['c','com server',385,255,170,60,'net'],['e','example.com|server',385,390,170,66,'app']],
+ edges:[['d','r','M80 69V220'],['r','d','M110 222V71'],['r','o','M130 222C150 120 220 108 297 108'],['o','r','M299 134C230 140 180 170 158 220'],['r','c','M171 242H297'],['c','r','M299 268H174'],['r','e','M158 289C180 350 230 372 297 376'],['e','r','M299 402C220 402 150 390 130 290']],
+ notes:[['1',60,135],['8',122,135],['2',195,88],['3',232,160],['4',230,217],['5',230,274],['6',232,338],['7',190,396]]},
+'cap-ok':{w:480,h:220,max:600,about:'A customer uses ATM 1. ATM 1 and ATM 2 are connected, and both show a balance of 100.',groups:[],
+ boxes:[['u','Customer',100,36,130,50,'user'],['a','ATM 1|Balance: $100',100,165,180,70,'app'],['b','ATM 2|Balance: $100',380,165,180,70,'app']],
+ edges:[['u','a',['v']],['a','b','M194 165H286',4]],notes:[['In sync',214,130]]},
+'cap-split':{w:480,h:220,max:600,about:'A customer wants 80 from ATM 1. ATM 1 cannot reach ATM 2. Both still show a balance of 100.',groups:[],
+ boxes:[['u','Customer',100,36,130,50,'user'],['a','ATM 1|Balance: $100',100,165,180,70,'app'],['b','ATM 2|Balance: $100',380,165,180,70,'app']],
+ edges:[['u','a',['v']],['a','b','M192 165H288',1]],notes:[['"I want $80"',114,84],['No answer',202,130]]},
 'interview-estimate':{w:410,max:460,h:640,about:'500 million monthly users. 70% come every day: 350 million. 70% of those come in the busiest hour: 245 million. Divided by 3,600 seconds: about 68,000 each second. Divided by 1,000 per server: about 68 servers.',groups:[],
  boxes:[['m','500 million a month',160,40,300,60,'user'],['d','350 million a day',160,175,300,60,'app'],['h','245 million in the|busiest hour',160,310,300,66,'app'],['s','About 68,000|each second',160,450,300,66,'net'],['v','About 68 servers',160,595,300,60,'cache']],
  edges:[['m','d',['v']],['d','h',['v']],['h','s',['v']],['s','v',['v']]],notes:[['70% come every day',180,98],['70% of those come|in the busiest hour',180,230],['Divide by 3,600 seconds',180,370],['1,000 on each server',180,515]]},

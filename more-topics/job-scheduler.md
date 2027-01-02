@@ -67,7 +67,7 @@ You can't simply install cron on three machines, because then every report runs 
 *Diagram: Three schedulers exist, but only the first is active. It puts the job into the queue at 3 o'clock. Two workers take jobs from the queue. The other two schedulers wait.*
 
 - **Only one scheduler is active.** The others wait and take over if it stops. How the servers agree on one leader is explained in [Agreement between servers](https://mail2subhampandey-ship-it.github.io/system-design-interactive/more-topics/agreement-between-servers/).
-- **The scheduler doesn't do the work.** It only puts the job into a queue at the right time, and the workers do the rest. This way it always has time to look at the clock.
+- **The scheduler doesn't do the work.** It only puts the job into a [queue](https://mail2subhampandey-ship-it.github.io/system-design-interactive/more-topics/background-job-queue/) at the right time, and the workers do the rest. This way it always has time to look at the clock.
 
 Slack also writes every run into a table. Before a job starts, the system checks whether the last run is still going on. Some scripts take longer than the time between two runs, and then two copies would work against each other. The table is useful for people too, because everybody can see on a web page whether a job has worked.
 

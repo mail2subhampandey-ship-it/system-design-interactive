@@ -34,7 +34,7 @@ HTTP is an application layer protocol relying on lower-level protocols such as *
 
 ### Transmission control protocol (TCP)
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/JdAsdvG.jpg)
+*Diagram: TCP (connection oriented). One computer sends data to another. If data arrives damaged, the receiver says: Error! Data is corrupted, please resend.*
 
 
 [Source: How to make a multiplayer game](http://www.wildbunny.co.uk/blog/2012/10/09/how-to-make-a-multi-player-game-part-1/)
@@ -57,7 +57,7 @@ Use TCP over UDP when:
 
 ### User datagram protocol (UDP)
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/yzDrJtA.jpg)
+*Diagram: UDP (connectionless). One computer sends data to another. Not all data is present. Do not resend.*
 
 
 [Source: How to make a multiplayer game](http://www.wildbunny.co.uk/blog/2012/10/09/how-to-make-a-multi-player-game-part-1/)
@@ -85,7 +85,7 @@ Use UDP over TCP when:
 
 ### Remote procedure call (RPC)
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/iF4Mkb5.png)
+*Diagram: Remote procedure call. In the client process are the client program, client stub procedure and Communication module. In the server process are the Communication module, dispatcher, server stub procedure and service procedure. A Request goes from the client Communication module to the server one, and a Reply comes back.*
 
 
 [Source: Crack the system design interview](http://www.puncsky.com/blog/2016-02-13-crack-the-system-design-interview)

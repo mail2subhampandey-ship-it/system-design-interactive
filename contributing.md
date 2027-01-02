@@ -14,4 +14,4 @@ Feel free to submit pull requests to help:
 
 Content that needs some polishing is placed [under development](https://mail2subhampandey-ship-it.github.io/system-design-interactive/under-development/).
 
-Review the [Contributing Guidelines](https://github.com/donnemartin/system-design-primer/blob/master/CONTRIBUTING.md).
+Review the [Contributing Guidelines](https://mail2subhampandey-ship-it.github.io/system-design-interactive/contributing-guide/).

@@ -11,11 +11,11 @@ From The System Design Primer by Donne Martin (https://github.com/donnemartin/sy
 
 | Question | |
 |---|---|
-| Design a hash map | [Solution](https://github.com/donnemartin/system-design-primer/blob/master/solutions/object_oriented_design/hash_table/hash_map.ipynb)  |
-| Design a least recently used cache | [Solution](https://github.com/donnemartin/system-design-primer/blob/master/solutions/object_oriented_design/lru_cache/lru_cache.ipynb)  |
-| Design a call center | [Solution](https://github.com/donnemartin/system-design-primer/blob/master/solutions/object_oriented_design/call_center/call_center.ipynb)  |
-| Design a deck of cards | [Solution](https://github.com/donnemartin/system-design-primer/blob/master/solutions/object_oriented_design/deck_of_cards/deck_of_cards.ipynb)  |
-| Design a parking lot | [Solution](https://github.com/donnemartin/system-design-primer/blob/master/solutions/object_oriented_design/parking_lot/parking_lot.ipynb)  |
-| Design a chat server | [Solution](https://github.com/donnemartin/system-design-primer/blob/master/solutions/object_oriented_design/online_chat/online_chat.ipynb)  |
+| Design a hash map | [Solution](https://mail2subhampandey-ship-it.github.io/system-design-interactive/design-hash-map/)  |
+| Design a least recently used cache | [Solution](https://mail2subhampandey-ship-it.github.io/system-design-interactive/design-lru-cache/)  |
+| Design a call center | [Solution](https://mail2subhampandey-ship-it.github.io/system-design-interactive/design-call-center/)  |
+| Design a deck of cards | [Solution](https://mail2subhampandey-ship-it.github.io/system-design-interactive/design-deck-of-cards/)  |
+| Design a parking lot | [Solution](https://mail2subhampandey-ship-it.github.io/system-design-interactive/design-parking-lot/)  |
+| Design a chat server | [Solution](https://mail2subhampandey-ship-it.github.io/system-design-interactive/design-online-chat/)  |
 | Design a circular array | [Contribute](https://mail2subhampandey-ship-it.github.io/system-design-interactive/contributing/)  |
 | Add an object-oriented design question | [Contribute](https://mail2subhampandey-ship-it.github.io/system-design-interactive/contributing/) |

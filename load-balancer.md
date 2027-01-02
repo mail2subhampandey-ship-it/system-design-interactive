@@ -3,7 +3,7 @@
 Source: https://mail2subhampandey-ship-it.github.io/system-design-interactive/load-balancer/
 From The System Design Primer by Donne Martin (https://github.com/donnemartin/system-design-primer), CC BY 4.0.
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/h81n9iK.png)
+*Diagram: The Client sends a request to the Dispatcher. The Dispatcher forwards it to a Worker in the Worker Pool, waits for its response and forwards the response to the Client. Each Worker has its own storage.*
 
 
 [Source: Scalable system design patterns](http://horicky.blogspot.com/2010/10/scalable-system-design-patterns.html)

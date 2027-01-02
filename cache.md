@@ -3,7 +3,7 @@
 Source: https://mail2subhampandey-ship-it.github.io/system-design-interactive/cache/
 From The System Design Primer by Donne Martin (https://github.com/donnemartin/system-design-primer), CC BY 4.0.
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/Q6z24La.png)
+*Diagram: The Client sends a request to the Dispatcher. The Dispatcher looks in the Cache; if the result is there it goes back to the Client, otherwise the request goes to a Worker in the Worker Pool and the result is stored in the Cache. Each Worker has its own storage.*
 
 
 [Source: Scalable system design patterns](http://horicky.blogspot.com/2010/10/scalable-system-design-patterns.html)
@@ -73,7 +73,7 @@ Since you can only store a limited amount of data in cache, you'll need to deter
 
 #### Cache-aside
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/ONjORqk.png)
+*Diagram: The Client talks to both the Cache and the Storage directly.*
 
 
 [Source: From cache to in-memory data grid](http://www.slideshare.net/tmatyashovsky/from-cache-to-in-memory-data-grid-introduction-to-hazelcast)
@@ -108,7 +108,7 @@ Subsequent reads of data added to cache are fast.  Cache-aside is also referred 
 
 #### Write-through
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/0vBc0hN.png)
+*Diagram: 1. The User writes to the Cache. 2. The Cache stores in the DB. 3. The Cache returns to the User.*
 
 
 [Source: Scalability, availability, stability, patterns](http://www.slideshare.net/jboner/scalability-availability-stability-patterns/)
@@ -142,7 +142,7 @@ Write-through is a slow overall operation due to the write operation, but subseq
 
 #### Write-behind (write-back)
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/rgSrvjG.png)
+*Diagram: 1. The User writes to the Cache. 2. The Cache adds an event to the Queue. 3. The Cache returns to the User. 4. Asynchronously, the Event processor selects and executes the event, which goes to the DB.*
 
 
 [Source: Scalability, availability, stability, patterns](http://www.slideshare.net/jboner/scalability-availability-stability-patterns/)
@@ -159,7 +159,7 @@ In write-behind, the application does the following:
 
 #### Refresh-ahead
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/kxtjqgE.png)
+*Diagram: The Storage refreshes the Cache, and the Cache answers the Client.*
 
 
 [Source: From cache to in-memory data grid](http://www.slideshare.net/tmatyashovsky/from-cache-to-in-memory-data-grid-introduction-to-hazelcast)

@@ -3,7 +3,7 @@
 Source: https://mail2subhampandey-ship-it.github.io/system-design-interactive/asynchronism/
 From The System Design Primer by Donne Martin (https://github.com/donnemartin/system-design-primer), CC BY 4.0.
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/54GYsSx.png)
+*Diagram: Request goes to the Web Server. The Web Server connects to the Message Queue and the Database. The Queue Consumer takes from the Message Queue and connects to the Database.*
 
 
 [Source: Intro to architecting systems for scale](http://lethain.com/introduction-to-architecting-systems-for-scale/#platform_layer)

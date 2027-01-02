@@ -3,7 +3,7 @@
 Source: https://mail2subhampandey-ship-it.github.io/system-design-interactive/application-layer/
 From The System Design Primer by Donne Martin (https://github.com/donnemartin/system-design-primer), CC BY 4.0.
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/yB5SYwm.png)
+*Diagram: Request goes to the Load Balancer, which passes it to one of three Web Servers. Web Servers call the three Platform Servers, which use the two Databases.*
 
 
 [Source: Intro to architecting systems for scale](http://lethain.com/introduction-to-architecting-systems-for-scale/#platform_layer)

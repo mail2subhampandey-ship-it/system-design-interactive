@@ -3,7 +3,7 @@
 Source: https://mail2subhampandey-ship-it.github.io/system-design-interactive/domain-name-system/
 From The System Design Primer by Donne Martin (https://github.com/donnemartin/system-design-primer), CC BY 4.0.
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/IOyLj4i.jpg)
+*Diagram: How Does DNS Work? Your device asks the ISP DNS server for directions to www.google.com. The ISP DNS server does not have that domain, so it asks the root DNS server, which has it in its cache and answers 173.194.115.96. The ISP DNS server keeps the answer in its cache and passes it to your device, which then goes to www.google.com.*
 
 
 [Source: DNS security presentation](http://www.slideshare.net/srikrupa5/dns-security-presentation-issa)

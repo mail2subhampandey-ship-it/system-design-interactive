@@ -3,7 +3,7 @@
 Source: https://mail2subhampandey-ship-it.github.io/system-design-interactive/database/
 From The System Design Primer by Donne Martin (https://github.com/donnemartin/system-design-primer), CC BY 4.0.
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/Xkm5CXz.png)
+*Diagram: Four Web Instances. Each one connects to both Read Replicas, the Write Master and the Cache.*
 
 
 [Source: Scaling up to your first 10 million users](https://www.youtube.com/watch?v=kKjm4ehYiMs)
@@ -25,7 +25,7 @@ There are many techniques to scale a relational database: **master-slave replica
 
 The master serves reads and writes, replicating writes to one or more slaves, which serve only reads.  Slaves can also replicate to additional slaves in a tree-like fashion.  If the master goes offline, the system can continue to operate in read-only mode until a slave is promoted to a master or a new master is provisioned.
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/C9ioGtn.png)
+*Diagram: One Client sends Reads/Writes to the Master. The Master replicates to two Slaves. Two other Clients send Reads to the Slaves.*
 
 
 [Source: Scalability, availability, stability, patterns](http://www.slideshare.net/jboner/scalability-availability-stability-patterns/)
@@ -39,7 +39,7 @@ The master serves reads and writes, replicating writes to one or more slaves, wh
 
 Both masters serve reads and writes and coordinate with each other on writes.  If either master goes down, the system can continue to operate with both reads and writes.
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/krAHLGg.png)
+*Diagram: Two Clients each send Reads/Writes to their own Master. The two Masters replicate to each other.*
 
 
 [Source: Scalability, availability, stability, patterns](http://www.slideshare.net/jboner/scalability-availability-stability-patterns/)
@@ -66,7 +66,7 @@ Both masters serve reads and writes and coordinate with each other on writes.  I
 
 #### Federation
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/U3qV33e.png)
+*Diagram: Three separate databases: Forums DB, Users DB and Products DB. Each has a master (M) that replicates to S and R.*
 
 
 [Source: Scaling up to your first 10 million users](https://www.youtube.com/watch?v=kKjm4ehYiMs)
@@ -86,7 +86,7 @@ Federation (or functional partitioning) splits up databases by function.  For ex
 
 #### Sharding
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/wU8x5Id.png)
+*Diagram: The Application sends User[Adam] to the Load balancer, which picks the database by name: User [A-C], User [D-F], User [G-I] or User [X-Y].*
 
 
 [Source: Scalability, availability, stability, patterns](http://www.slideshare.net/jboner/scalability-availability-stability-patterns/)
@@ -251,7 +251,7 @@ Wide column stores offer high availability and high scalability.  They are often
 
 #### Graph database
 
-![Diagram](https://mail2subhampandey-ship-it.github.io/system-design-interactive/images/fNcl65g.png)
+*Diagram: A graph with three nodes. Alice (Id 1, age 18) and Bob (Id 2, age 22) know each other. Both are members of the group Chess (Id 3), and the group links back to them as Members.*
 
 
 [Source: Graph database](https://en.wikipedia.org/wiki/File:GraphDatabase_PropertyGraph.png)

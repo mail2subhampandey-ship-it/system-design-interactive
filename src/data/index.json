@@ -639,6 +639,12 @@
      "id": "nosql",
      "items": [
       {
+       "label": "NoSQL talk notes",
+       "page": "database/introduction-to-nosql",
+       "id": "",
+       "items": []
+      },
+      {
        "label": "Key-value store",
        "page": "database",
        "id": "key-value-store",

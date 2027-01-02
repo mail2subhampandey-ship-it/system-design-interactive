@@ -159,6 +159,18 @@ const diagrams={
 };
 // Diagrams for our own notes pages
 const ours={
+'nosql-whole':{w:480,h:330,max:600,about:'In a relational database, one order is split into three tables: customers, orders and order items. In an aggregate database, the order is saved whole as one document.',groups:[],
+ boxes:[['a','Order',75,120,120,56,'user'],['b','Customers',365,58,190,44,'db2'],['c','Orders',365,120,190,44,'db2'],['d','Order items',365,182,190,44,'db2'],['e','Order',75,285,120,56,'user'],['f','One document',365,285,190,56,'app']],
+ edges:[['a','b','M138 110C190 105 200 60 267 58'],['a','c','M138 120H267'],['a','d','M138 130C190 135 200 180 267 182'],['e','f','M138 285H267']],notes:[['Relational: cut into tables',10,20],['Aggregate: saved whole',10,224]]},
+'nosql-types':{w:480,h:300,max:600,about:'NoSQL databases divide into two groups. Aggregate databases, which store whole chunks: key-value, document and column-family. And graph databases, which store connections.',groups:[],
+ boxes:[['n','NoSQL',240,34,130,50,'user'],['a','Aggregates|(whole chunks)',165,140,180,70,'app'],['g','Graph|(connections)',395,140,156,70,'net'],['k','Key-value',62,262,114,56,'app'],['d','Document',190,262,114,56,'app'],['c','Column-|family',312,262,104,62,'app']],
+ edges:[['n','a',['v',-20]],['n','g',['v',20]],['a','k',['v',-35]],['a','d',['v']],['a','c',['v',35]]]},
+'nosql-graph':{w:480,h:230,max:600,about:'Ann is a friend of Ben. Ben is a friend of Cara. Ben likes Book 1. Cara likes Book 1 and Book 2.',groups:[],
+ boxes:[['a','Ann',60,46,100,50,'user'],['b','Ben',240,46,100,50,'user'],['c','Cara',420,46,100,50,'user'],['x','Book 1',240,186,120,50,'net'],['y','Book 2',412,186,120,50,'net']],
+ edges:[['a','b','M113 46H187'],['b','c','M293 46H367'],['b','x',['v']],['c','x','M396 74C380 125 300 120 272 158'],['c','y',['v']]],notes:[['friend',126,18],['friend',306,18],['likes',186,112],['likes',300,98],['likes',428,112]]},
+'nosql-hotel':{w:480,h:220,max:600,about:'Martin asks the US machine for the last room. Pramod asks the India machine for the same room. The link between the two machines is broken.',groups:[],
+ boxes:[['m','Martin',100,36,130,50,'user'],['p','Pramod',380,36,130,50,'user'],['a','US machine|1 room left',100,170,176,70,'app'],['b','India machine|1 room left',380,170,176,70,'app']],
+ edges:[['m','a',['v']],['p','b',['v']],['a','b','M190 170H290',1]],notes:[['Book it',112,84],['Book it',392,84],['No link',212,134]]},
 'scale-start':{w:480,h:80,max:600,about:'A user connects to one web server, which uses a separate database.',groups:[],
  boxes:[['u','User',55,40,100,54,'user'],['w','Web server',232,40,140,54,'app'],['d','Database',414,40,122,66,'db']],
  edges:[['u','w','M107 40H159'],['w','d','M304 40H350']]},

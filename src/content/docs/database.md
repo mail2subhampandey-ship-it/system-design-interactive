@@ -170,7 +170,7 @@ Benchmarking and profiling might point you to the following optimizations.
 
 ##### Partition tables
 
-* Break up a table by putting hot spots in a separate table to help keep it in memory.
+* Break up a table by putting hot spots in a separate table to help keep it in memory. <a class="extra" href="/system-design-interactive/more-topics/storing-millions-of-orders/">Read more: Storing millions of orders</a>
 
 ##### Tune the query cache
 

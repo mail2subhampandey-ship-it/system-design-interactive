@@ -248,6 +248,15 @@ export const ours={
  boxes:[['a','850 likes',62,48,100,44,'user',null,1,17],['b','720 likes',62,164,100,44,'user',null,1,17],['s','Server 1',230,48,92,48,'app',null,1,17],['t','Server 2',230,164,92,48,'app',null,1,17],['d','Counter',418,106,96,58,'db',null,1,17]],
  edges:[P('M117 48H179','gray'),P('M117 164H179','gray'),P('M281 48C324 50 352 64 372 84','green'),P('M281 164C324 162 352 148 372 128','green')],notes:[['+850',318,34],['+720',318,182]],
  legend:[['user','What happens in one second'],['app','Counts in its own memory'],['db','Gets 2 changes instead of 1,570'],['-gray','Every single like'],['-green','One message per second']]},
+// Storing millions of orders
+'orders-two':{w:480,h:212,about:'The app writes orders to the small, fast database. Every change goes through a stream into the history database. The office asks only the history database.',
+ boxes:[['u','App',54,48,80,48,'user',null,1,17],['a','Orders: now',222,48,124,60,'new',null,1,17],['s','Stream',408,48,88,48,'net',null,1,17],['h','History',408,164,96,58,'db',null,1,17],['o','Office',222,164,92,48,'app',null,1,17]],
+ edges:[P('M99 48H155','blue'),P('M289 48H359','green'),P('M408 77V130','green'),P('M273 164H355','gray')],notes:[],
+ legend:[['user','Maya orders a pizza'],['new','Small and fast: only 3 months'],['net','Every change as a message'],['db','Large: older orders and reports'],['app','“How many last month?”'],['-blue','Create and change orders'],['-green','A little later'],['-gray','Large questions']]},
+'orders-index':{w:480,h:232,about:'The table has four orders of Maya. Three are delivered and one is on the way. The small index contains only the order that is on the way.',
+ boxes:[['a','Order 297',74,54,112,36,'app',null,1,17],['b','Order 298',74,98,112,36,'app',null,1,17],['c','Order 299',74,142,112,36,'app',null,1,17],['d','Order 300',74,186,112,36,'new',null,1,17],['i','Order 300',268,186,112,36,'cache',null,1,17],['u','Maya’s app',416,186,108,44,'user',null,1,17]],
+ edges:[P('M358 186H328','blue'),P('M208 186H134','green')],notes:[['The table',18,12],['The small index',212,144]],
+ legend:[['app','Delivered: not in the small index'],['new','Still on the way'],['cache','The index has only open orders'],['user','“What is still open?”'],['-blue','Looks only here'],['-green','Shows the place in the table']]},
 // Rate limiting
 'rate-place':{w:480,h:212,about:'A normal user and a broken script both send requests to the rate limiter. The requests of the normal user go on to the servers. The script is over its limit, so the limiter sends its requests back with the answer 429, and they never reach the servers.',
  boxes:[['u','Normal|user',56,52,94,58,'user',null,1,17],['x','Broken|script',56,160,94,58,'gone',null,1,17],['l','Rate|limiter',256,106,104,66,'net',null,1,17],['s','Servers',422,106,98,54,'app',null,1,17]],

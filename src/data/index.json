@@ -248,6 +248,10 @@
   {
    "label": "Distributed counter",
    "slug": "more-topics/distributed-counter"
+  },
+  {
+   "label": "Storing millions of orders",
+   "slug": "more-topics/storing-millions-of-orders"
   }
  ],
  "more": [
@@ -350,6 +354,12 @@
   {
    "label": "Distributed counter",
    "page": "more-topics/distributed-counter",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Storing millions of orders",
+   "page": "more-topics/storing-millions-of-orders",
    "id": "",
    "items": []
   }

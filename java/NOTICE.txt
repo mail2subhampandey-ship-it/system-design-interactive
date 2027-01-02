@@ -1,0 +1,7 @@
+The Java compiler for the practice editor. The files were downloaded from https://teavm.org/playground/4/ and are unchanged.
+worker.js is our own and only loads them.
+
+- teavm-javac and TeaVM: Apache License 2.0 (LICENSE-TEAVM.txt).
+  Source: https://github.com/konsoletyper/teavm-javac and https://github.com/konsoletyper/teavm
+- They include javac and parts of the class library from OpenJDK: GPL 2.0 with the Classpath Exception (LICENSE-OPENJDK.txt).
+  Source: https://github.com/openjdk/jdk

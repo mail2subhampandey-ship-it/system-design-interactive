@@ -3,7 +3,7 @@
 Source: https://mail2subhampandey-ship-it.github.io/system-design-interactive/more-topics/event-streaming/using-transactions/
 Design: Using Transactions by Apache Kafka (https://github.com/apache/kafka/blob/4.4/docs/design/design.md#using-transactions), Apache License 2.0. Text unchanged.
 
-As mentioned above, the simplest way to get exactly-once semantics from Kafka is to use [Kafka Streams](https://kafka.apache.org/documentation/streams). However, it is also possible to achieve the same transactional guarantees using the Kafka producer and consumer directly by using them in the same way as Kafka Streams does. 
+As mentioned above, the simplest way to get exactly-once semantics from Kafka is to use [Kafka Streams](https://mail2subhampandey-ship-it.github.io/system-design-interactive/more-topics/event-streaming/kafka-streams/). However, it is also possible to achieve the same transactional guarantees using the Kafka producer and consumer directly by using them in the same way as Kafka Streams does. 
 
 Kafka transactions are a bit different from transactions in other messaging systems. In Kafka, the consumer and producer are separate, and it is only the producer which is transactional. It is however able to make transactional updates to the consumer's position (confusingly called the "committed offset"), and it is this which gives the overall exactly-once behavior. 
 

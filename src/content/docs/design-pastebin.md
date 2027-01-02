@@ -132,6 +132,21 @@ To generate the unique url, we could:
     * Base 64 is another popular encoding but provides issues for urls because of the additional `+` and `/` characters
     * The following [Base 62 pseudocode](http://stackoverflow.com/questions/742013/how-to-code-a-url-shortener) runs in O(k) time where k is the number of digits = 7:
 
+<div class="langs">
+<div class="lang-tabs" role="group" aria-label="Programming language"><button type="button" data-lang="java" aria-pressed="true">Java</button><button type="button" data-lang="python" aria-pressed="false">Python (original)</button></div>
+
+```java
+String baseEncode(BigInteger num) {
+    StringBuilder digits = new StringBuilder();
+    while (num.signum() > 0) {
+        int remainder = num.mod(BASE).intValue();
+        digits.append(ALPHABET.charAt(remainder));
+        num = num.divide(BASE);
+    }
+    return digits.reverse().toString();
+}
+```
+
 ```python
 def base_encode(num, base=62):
     digits = []
@@ -142,11 +157,26 @@ def base_encode(num, base=62):
     digits = digits.reverse
 ```
 
+</div>
+
+
+
 * Take the first 7 characters of the output, which results in 62^7 possible values and should be sufficient to handle our constraint of 360 million shortlinks in 3 years:
+
+<div class="langs">
+<div class="lang-tabs" role="group" aria-label="Programming language"><button type="button" data-lang="java" aria-pressed="true">Java</button><button type="button" data-lang="python" aria-pressed="false">Python (original)</button></div>
+
+```java
+String url = baseEncode(md5(ipAddress + timestamp)).substring(0, URL_LENGTH);
+```
 
 ```python
 url = base_encode(md5(ip_address+timestamp))[:URL_LENGTH]
 ```
+
+</div>
+
+
 
 We'll use a public [**REST API**](../communication/#representational-state-transfer-rest):
 
@@ -196,6 +226,46 @@ Since realtime analytics are not a requirement, we could simply **MapReduce** th
 
 **Clarify with your interviewer how much code you are expected to write**.
 
+<div class="langs">
+<div class="lang-tabs" role="group" aria-label="Programming language"><button type="button" data-lang="java" aria-pressed="true">Java</button><button type="button" data-lang="python" aria-pressed="false">Python (original)</button></div>
+
+```java
+abstract class HitCounts {
+
+    /** Extract the generated url from the log line. */
+    abstract String extractUrl(String line);
+
+    /** Return the year and month portions of the timestamp. */
+    abstract String extractYearMonth(String line);
+
+    /**
+     * Parse each log line, extract and transform relevant lines.
+     *
+     * Emit key value pairs of the form:
+     *
+     * (2016-01, url0), 1
+     * (2016-01, url0), 1
+     * (2016-01, url1), 1
+     */
+    Map.Entry<List<String>, Integer> mapper(String line) {
+        String url = extractUrl(line);
+        String period = extractYearMonth(line);
+        return Map.entry(List.of(period, url), 1);
+    }
+
+    /**
+     * Sum values for each key.
+     *
+     * (2016-01, url0), 2
+     * (2016-01, url1), 1
+     */
+    Map.Entry<List<String>, Integer> reducer(List<String> key, List<Integer> values) {
+        int sum = values.stream().mapToInt(Integer::intValue).sum();
+        return Map.entry(key, sum);
+    }
+}
+```
+
 ```python
 class HitCounts(MRJob):
 
@@ -228,6 +298,10 @@ class HitCounts(MRJob):
         """
         yield key, sum(values)
 ```
+
+</div>
+
+
 
 ### Use case: Service deletes expired pastes
 

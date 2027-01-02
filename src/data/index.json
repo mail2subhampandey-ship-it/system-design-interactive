@@ -254,7 +254,14 @@
      "label": "Design Pastebin.com (or Bit.ly)",
      "page": "design-pastebin",
      "id": "",
-     "items": []
+     "items": [
+      {
+       "label": "Pastebin explained",
+       "page": "design-pastebin/pastebin-explained",
+       "id": "",
+       "items": []
+      }
+     ]
     },
     {
      "label": "Design the Twitter timeline and search",

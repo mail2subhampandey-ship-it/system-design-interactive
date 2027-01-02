@@ -17,6 +17,30 @@ const bars=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat();
 const playing=(id,t,i,y,k)=>[id,t,60+90*i,y,70,54,k,null,1,20];
 const places=(id,y,kinds,texts)=>[...kinds].map((k,i)=>[id+i,texts?texts[i]:String(i+1),38+(kinds.length>6?57.5:80)*i,y,kinds.length>6?50:72,46,{t:'db2',f:'cache',n:'new',u:'user'}[k],null,1,texts?15:17]);
 export const ours={
+// Design Pastebin, explained
+'paste-simple':{w:480,h:220,about:'The Client talks to the Web Server. The Web Server passes saves to the Write API and reads to the Read API. Both APIs use the SQL database and the Object Store.',
+ boxes:[['c','Client',44,110,76,44,'user',null,1,17],['w','Web|Server',162,110,84,54,'net',null,1,17],['wa','Write API',290,44,98,44,'app',null,1,17],['ra','Read API',290,176,98,44,'app',null,1,17],['s','SQL',428,50,88,62,'db',null,1,17],['o','Object|Store',428,170,88,76,'db',null,1,17]],
+ edges:[P('M83 110H117'),P('M180 81C186 56 205 44 238 44','green'),P('M180 139C186 164 205 176 238 176','blue'),P('M341 40H381','green'),P('M330 68L381 146','green'),P('M330 152L381 74','blue'),P('M341 180H381','blue')],notes:[],
+ legend:[['user','The browser of a user'],['net','Receives every request'],['app','Our programs'],['db','Places for data'],['-','Every request'],['-green','Saving a paste'],['-blue','Reading a paste']]},
+'paste-where':{w:480,h:172,about:'The link aB3xY7q leads to a small row in the SQL database. The row says that the paste was created at 12:00, lives for 60 minutes and has the path p81. The path leads to the text in the Object Store.',
+ boxes:[['l','aB3xY7q',52,92,92,42,'user',null,1,17],['r','Created: 12:00|Lives: 60 minutes|Path: p81',226,92,156,82,'cache',null,1,16],['t','Hello World!',412,92,120,82,'new',null,1,17]],
+ edges:[P('M99 92H144','blue'),P('M305 92H348','blue')],notes:[['The link',24,20],['A row in SQL',180,20],['A file in the|object store',368,8]],
+ legend:[['user','What the user has'],['cache','A few facts, easy to search'],['new','The text, which can be large'],['-blue','Leads to']]},
+'paste-collision':{w:480,h:204,about:'The Write API first tries the link 7bQx2Lm, and the database refuses it because it is already taken. The Write API tries again with the new link Kd90sWa, which is free and is saved.',
+ boxes:[['w','Write|API',46,102,80,58,'app',null,1,17],['a','7bQx2Lm',216,50,112,44,'gone',null,1,17],['b','Kd90sWa',216,154,112,44,'new',null,1,17],['d','SQL',420,102,96,86,'db',null,1,18]],
+ edges:[P('M70 71C80 55 110 50 156 50','red'),P('M276 50C330 50 345 70 369 84','red'),P('M70 133C80 149 110 154 156 154','green'),P('M276 154C330 154 345 134 369 120','green')],
+ notes:[['Attempt 0',180,6],['Attempt 1',180,180],['Taken',300,22],['Saved',300,166]],
+ legend:[['app','Creates the links'],['gone','A link that somebody already has'],['new','A link that is free'],['db','Refuses a link that exists'],['-red','The first try fails'],['-green','The second try works']]},
+'paste-count':{w:480,h:214,about:'Three log lines from January show two visits to link A and one visit to link B. In the map part, each line becomes a note with the number 1. In the reduce part, the notes for A are added up to 2, and the note for B stays 1.',
+ boxes:[...['5 Jan  /A','9 Jan  /A','9 Jan  /B'].map((t,i)=>['l'+i,t,64,58+60*i,112,40,'app',null,1,16]),...['Jan, A: 1','Jan, A: 1','Jan, B: 1'].map((t,i)=>['m'+i,t,236,58+60*i,112,40,i<2?'cache':'net',null,1,16]),['r0','Jan, A: 2',412,88,112,44,'cache',null,1,17],['r1','Jan, B: 1',412,178,112,44,'net',null,1,17]],
+ edges:[P('M121 58H176'),P('M121 118H176'),P('M121 178H176'),P('M293 58L352 80','blue'),P('M293 118L352 96','blue'),P('M293 178H352','blue')],
+ notes:[['The log',38,6],['Map',222,6],['Reduce',388,6]],
+ legend:[['app','One line for each visit'],['cache','Visits to link A'],['net','Visits to link B'],['-','Each line becomes a note'],['-blue','Equal notes are added up']]},
+'paste-read':{w:480,h:264,about:'The Read API first asks the Memory Cache. Only if the cache has no copy, it gets the row from a SQL read replica and the text from the Object Store. Then it puts a copy into the cache.',
+ boxes:[['r','Read API',54,122,98,48,'app',null,1,17],['c','Memory|Cache',246,42,104,56,'cache',null,1,17],['s','SQL Read|Replica',246,130,104,72,'db',null,1,16],['o','Object|Store',246,222,104,74,'db',null,1,16]],
+ edges:[P('M60 97C70 50 120 36 190 36','green'),P('M96 97C106 66 140 54 190 54','blue'),P('M104 126H190','orange'),P('M60 147C70 205 120 224 190 224','orange')],
+ notes:[['1. It asks here first',310,18],['4. It saves a copy',310,42],['2. If there is no copy,|it gets the row',310,112],['3. And then the text',310,214]],
+ legend:[['app','Answers the readers'],['cache','Copies in fast memory'],['db','The real data'],['-green','Always the first step'],['-orange','Only if the cache has no copy'],['-blue','The copy for the next reader']]},
 // Design an online chat, explained
 'chat-classes':{w:480,h:180,about:'A UserService looks after Users. A User takes part in Chats, and a Chat contains Messages. PrivateChat and GroupChat are two kinds of Chat.',
  boxes:[['s','UserService',64,42,116,46,'net',null,1,17],['u','User',188,42,70,46,'user',null,1,17],['c','Chat',292,42,70,46,'app',null,1,17],['m','Message',422,42,96,46,'cache',null,1,17],['p','PrivateChat',222,148,116,42,'db2',null,1,16],['g','GroupChat',362,148,116,42,'db2',null,1,16]],

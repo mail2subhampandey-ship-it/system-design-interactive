@@ -230,6 +230,15 @@ export const ours={
  boxes:[['w','Website',54,56,88,48,'app',null,1,17],['k','Kafka',190,56,92,60,'new',null,1,17],['r','Relay',326,56,82,48,'net',null,1,17],['d','Redis',326,164,92,54,'db',null,1,17],['x','Workers',190,164,92,48,'app',null,1,17]],
  edges:[P('M99 56H141','blue'),P('M237 56H282','blue'),P('M326 81V134','green'),P('M279 164H239','gray')],notes:[],
  legend:[['new','New: the line grows here, on disk'],['net','New: moves the jobs to Redis'],['db','Old: jobs in memory, never too full'],['app','Stay almost as they were'],['-blue','As fast as they come'],['-green','Only as fast as Redis can take'],['-gray','The next job']]},
+// Old values in the cache
+'stale-race':{w:480,h:212,about:'Time goes from left to right. 1. Anna\'s request reads 10 from the database. 2. The shop changes the price to 12 and deletes the copy in the cache. 3. Anna\'s request saves 10 in the cache. At the end, the cache says 10 and the database says 12.',
+ boxes:[['a','1. Reads 10',126,40,104,44,'cache',null,1,17],['c','3. Saves 10',376,40,108,44,'gone',null,1,17],['b','2. Changes it to 12|and deletes the copy',250,122,192,56,'new',null,1,17]],
+ edges:[P('M181 40H316','gray',1),P('M70 176H468','gray')],notes:[['Anna',12,40],['Shop',12,122],['Time',12,176]],
+ legend:[['cache','The old price, still true here'],['new','Everything is done correctly'],['gone','Too late: 10 is now wrong'],['-gray.1','Anna’s request is slow'],['-gray','Time']]},
+'stale-ticket':{w:480,h:212,about:'1. Anna\'s request gets ticket 7 and reads 10. 2. The shop changes the price to 12, deletes the copy and cancels ticket 7. 3. Anna\'s request wants to save 10 with ticket 7, and the cache refuses. 4. The next reader gets ticket 8 and saves 12.',
+ boxes:[['a','1. Ticket 7,|reads 10',128,40,104,56,'cache',null,1,17],['c','3. Ticket 7:|refused',292,40,106,56,'gone',null,1,17],['d','4. Ticket 8,|saves 12',416,40,108,56,'net',null,1,17],['b','2. Changes it to 12,|cancels ticket 7',212,128,180,56,'new',null,1,17]],
+ edges:[P('M183 40H235','gray',1),P('M76 182H468','gray')],notes:[['Readers',2,40],['Shop',2,128],['Time',2,182]],
+ legend:[['cache','Anna may save a value'],['new','The ticket is no longer valid'],['gone','The old 10 stays out'],['net','The next reader saves the new price'],['-gray.1','Anna’s request is slow'],['-gray','Time']]},
 // Rate limiting
 'rate-place':{w:480,h:212,about:'A normal user and a broken script both send requests to the rate limiter. The requests of the normal user go on to the servers. The script is over its limit, so the limiter sends its requests back with the answer 429, and they never reach the servers.',
  boxes:[['u','Normal|user',56,52,94,58,'user',null,1,17],['x','Broken|script',56,160,94,58,'gone',null,1,17],['l','Rate|limiter',256,106,104,66,'net',null,1,17],['s','Servers',422,106,98,54,'app',null,1,17]],

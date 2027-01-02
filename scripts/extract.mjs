@@ -55,6 +55,16 @@ const notes=['notes','deep'].flatMap(d=>readdirSync(d).sort().map(f=>[d,f])).map
 // The explanation of an exercise gets its button only in the list of exercises, not in the middle of other texts
 const buttons=notes.flatMap(n=>n.beside.split(' ').map(b=>{const[url,at]=b.split('#');return{url,n,at:at?'#'+at:'',used:0}}));
 const beside=(x,slug)=>{for(const b of buttons)if(!solved.some(s=>s.slug===b.n.parent&&s.parent!==slug))x=x.replaceAll(`](${b.url})`,m=>{b.used++;return`${m} <a class="extra" href="${BASE}/${b.n.slug}/${b.at}" aria-label="${b.n.button??'Read our notes'}: ${b.n.title.replace(/: notes$/,'')}">${b.n.button??'Read our notes'}</a>`});return x};
+// Sentences of the original that one of our More topics explains further: [page, end of the sentence, topic, button]
+const FURTHER=[
+  ['cache',"keep 'hot' data in RAM.",'cache-eviction-policy','Read more: Cache eviction policy'],
+  ['cache','which can cause a noticeable delay.','cache-stampede','Read more: Cache stampede'],
+  ['cache','or by using write-through.','old-values-in-the-cache','Read more: Old values in the cache'],
+  ['cache','complexity associated with when to update the cache.','old-values-in-the-cache','Read more: Old values in the cache'],
+];
+const further=(x,slug)=>FURTHER.filter(f=>f[0]===slug).reduce((x,[,end,to,label])=>{
+  if(x.split(end).length!==2)throw new Error(`${slug}: expected this sentence once: ${end}`);
+  return x.replace(end,()=>`${end} <a class="extra" href="${BASE}/more-topics/${to}/">${label}</a>`)},x);
 const path=(to,from)=>from==='index'?(to==='index'?'./':`${to}/`):to==='index'?'../':`../${to}/`;
 const missing=new Set();
 const anchor=(id,from)=>{
@@ -87,7 +97,7 @@ for(const p of pages){
     .replace(/\]\(images\/([^)\s]+)\)/g,(m,f)=>`](${BASE}/images/${image(f)})`)
     .replace(/\]\((?!https?:|#|\.\.?\/|images\/|mailto:)([^)\s]+\.(?:md|ipynb|py))\)/g,(m,f)=>`](${file(f,p.slug)})`)
     .replace(/\]\(\.\.\/(\w+\/README\.md)\)/g,(m,f)=>p.solution?`](${file('solutions/system_design/'+f,p.slug)})`:m),p.slug)).join('');
-  writeFileSync(`src/content/docs/${p.slug}.md`,`---\ntitle: ${JSON.stringify(p.title)}\n---\n\n${body.trim()}\n`);
+  writeFileSync(`src/content/docs/${p.slug}.md`,`---\ntitle: ${JSON.stringify(p.title)}\n---\n\n${further(body.trim(),p.slug)}\n`);
 }
 for(const b of buttons)if(!b.used)throw new Error('The guide has no such link: '+b.url);
 for(const n of notes){
@@ -101,7 +111,7 @@ for(const n of notes){
   writeFileSync(`src/content/docs/${n.slug}.md`,`---\ntitle: ${JSON.stringify(n.title)}\nprev: ${link(n.parent)}\nnext: ${link(n.next)}\n---\n${body}`);
 }
 // More topics the original doesn't cover (more/*.md): each page explains one idea in our words and links to the official documents
-const MORE=['event-streaming','handling-failures','idempotency','outbox','rate-limiting','live-updates','unique-ids','monitoring','agreement-between-servers','cache-eviction-policy','cache-stampede','splitting-a-database','changing-a-live-database','job-scheduler','background-job-queue'];
+const MORE=['event-streaming','handling-failures','idempotency','outbox','rate-limiting','live-updates','unique-ids','monitoring','agreement-between-servers','cache-eviction-policy','cache-stampede','old-values-in-the-cache','splitting-a-database','changing-a-live-database','job-scheduler','background-job-queue'];
 const more=MORE.map(f=>{
   const [,title,raw]=readFileSync(`more/${f}.md`,'utf8').match(/^---\ntitle: (.+)\n---\n([\s\S]*)$/),slug=`more-topics/${f}`;
   const body=raw.trim().replace(/\]\(guide:([\w-]+)\)/g,(m,id)=>`](${full(id)})`)

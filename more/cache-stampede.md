@@ -10,6 +10,8 @@ The cache keeps the article for 60 seconds. Then the time is up, and the copy is
 
 This is called a **cache stampede**: many requests miss the same entry in the cache at the same moment, and all of them run to the database together. It's also called a **thundering herd**.
 
+Our page [Old values in the cache](more:old-values-in-the-cache) is about a different problem: the copy is there, but it's wrong.
+
 ## Where it is used
 
 You need a protection against it wherever many people want the same thing at the same time.

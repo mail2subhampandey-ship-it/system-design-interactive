@@ -30,7 +30,7 @@ Your database usually includes some level of caching in a default configuration,
 
 ### Application caching
 
-In-memory caches such as Memcached and Redis are key-value stores between your application and your data storage.  Since the data is held in RAM, it is much faster than typical databases where data is stored on disk.  RAM is more limited than disk, so [cache invalidation](https://en.wikipedia.org/wiki/Cache_algorithms) algorithms such as [least recently used (LRU)](https://en.wikipedia.org/wiki/Cache_replacement_policies#Least_recently_used_(LRU)) can help invalidate 'cold' entries and keep 'hot' data in RAM.
+In-memory caches such as Memcached and Redis are key-value stores between your application and your data storage.  Since the data is held in RAM, it is much faster than typical databases where data is stored on disk.  RAM is more limited than disk, so [cache invalidation](https://en.wikipedia.org/wiki/Cache_algorithms) algorithms such as [least recently used (LRU)](https://en.wikipedia.org/wiki/Cache_replacement_policies#Least_recently_used_(LRU)) can help invalidate 'cold' entries and keep 'hot' data in RAM. <a class="extra" href="/system-design-interactive/more-topics/cache-eviction-policy/">Read more: Cache eviction policy</a>
 
 Redis has the following additional features:
 
@@ -125,8 +125,8 @@ Subsequent reads of data added to cache are fast.  Cache-aside is also referred 
 
 ##### Disadvantage(s): cache-aside
 
-* Each cache miss results in three trips, which can cause a noticeable delay.
-* Data can become stale if it is updated in the database.  This issue is mitigated by setting a time-to-live (TTL) which forces an update of the cache entry, or by using write-through.
+* Each cache miss results in three trips, which can cause a noticeable delay. <a class="extra" href="/system-design-interactive/more-topics/cache-stampede/">Read more: Cache stampede</a>
+* Data can become stale if it is updated in the database.  This issue is mitigated by setting a time-to-live (TTL) which forces an update of the cache entry, or by using write-through. <a class="extra" href="/system-design-interactive/more-topics/old-values-in-the-cache/">Read more: Old values in the cache</a>
 * When a node fails, it is replaced by a new, empty node, increasing latency.
 
 #### Write-through
@@ -226,7 +226,7 @@ Refresh-ahead can result in reduced latency vs read-through if the cache can acc
 ### Disadvantage(s): cache
 
 * Need to maintain consistency between caches and the source of truth such as the database through [cache invalidation](https://en.wikipedia.org/wiki/Cache_algorithms).
-* Cache invalidation is a difficult problem, there is additional complexity associated with when to update the cache.
+* Cache invalidation is a difficult problem, there is additional complexity associated with when to update the cache. <a class="extra" href="/system-design-interactive/more-topics/old-values-in-the-cache/">Read more: Old values in the cache</a>
 * Need to make application changes such as adding Redis or memcached.
 
 ### Source(s) and further reading

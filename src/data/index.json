@@ -226,6 +226,10 @@
    "slug": "more-topics/cache-stampede"
   },
   {
+   "label": "Old values in the cache",
+   "slug": "more-topics/old-values-in-the-cache"
+  },
+  {
    "label": "Splitting a big database",
    "slug": "more-topics/splitting-a-database"
   },
@@ -306,6 +310,12 @@
   {
    "label": "Cache stampede",
    "page": "more-topics/cache-stampede",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Old values in the cache",
+   "page": "more-topics/old-values-in-the-cache",
    "id": "",
    "items": []
   },

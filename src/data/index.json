@@ -224,6 +224,10 @@
   {
    "label": "Cache stampede",
    "slug": "more-topics/cache-stampede"
+  },
+  {
+   "label": "Splitting a big database",
+   "slug": "more-topics/splitting-a-database"
   }
  ],
  "more": [
@@ -290,6 +294,12 @@
   {
    "label": "Cache stampede",
    "page": "more-topics/cache-stampede",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Splitting a big database",
+   "page": "more-topics/splitting-a-database",
    "id": "",
    "items": []
   }

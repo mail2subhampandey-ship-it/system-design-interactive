@@ -248,6 +248,10 @@
   {
    "label": "Handling failures",
    "slug": "more-topics/handling-failures"
+  },
+  {
+   "label": "Rate limiting",
+   "slug": "more-topics/rate-limiting"
   }
  ],
  "more": [
@@ -351,6 +355,12 @@
   {
    "label": "Handling failures",
    "page": "more-topics/handling-failures",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Rate limiting",
+   "page": "more-topics/rate-limiting",
    "id": "",
    "items": []
   }

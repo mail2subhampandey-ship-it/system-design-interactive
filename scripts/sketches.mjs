@@ -17,6 +17,23 @@ const bars=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat();
 const playing=(id,t,i,y,k)=>[id,t,60+90*i,y,70,54,k,null,1,20];
 const places=(id,y,kinds,texts)=>[...kinds].map((k,i)=>[id+i,texts?texts[i]:String(i+1),38+(kinds.length>6?57.5:80)*i,y,kinds.length>6?50:72,46,{t:'db2',f:'cache',n:'new',u:'user'}[k],null,1,texts?15:17]);
 export const ours={
+// Rate limiting
+'rate-place':{w:480,h:212,about:'A normal user and a broken script both send requests to the rate limiter. The requests of the normal user go on to the servers. The script is over its limit, so the limiter sends its requests back with the answer 429, and they never reach the servers.',
+ boxes:[['u','Normal|user',56,52,94,58,'user',null,1,17],['x','Broken|script',56,160,94,58,'gone',null,1,17],['l','Rate|limiter',256,106,104,66,'net',null,1,17],['s','Servers',422,106,98,54,'app',null,1,17]],
+ edges:[P('M104 52C150 54 170 72 201 90','green'),P('M309 106H370','green'),P('M104 150C140 146 165 132 201 116','red'),P('M214 141C190 172 150 180 107 176','red',2)],notes:[['429: too many requests',176,176]],
+ legend:[['user','A user below the limit'],['gone','A user above the limit'],['net','Counts and decides'],['app','Do the real work'],['-green','Allowed requests'],['-red','Requests above the limit'],['-red.2','They are refused']]},
+'rate-window':{w:480,h:196,about:'A line of time with two minutes. 100 requests arrive in the last second of the first minute, and 100 more in the first second of the second minute. The counter starts again at 0 between them, so all 200 requests are allowed within about 2 seconds.',
+ boxes:[['a','100',196,82,64,44,'user',null,1,18],['b','100',284,82,64,44,'user',null,1,18]],
+ edges:[P('M10 122H470',null,3),P('M240 40V122','orange',1)],notes:[['First minute',70,14],['Second minute',318,14],['12:00',8,132],['12:01',220,132],['12:02',430,132],['200 requests in about 2 seconds',124,164]],
+ legend:[['user','100 requests, all allowed'],['-.3','Time'],['-orange.1','The counter goes back to 0']]},
+'rate-bucket':{w:480,h:214,about:'The bucket is full with 10 tokens. Then 12 requests arrive at once: 10 requests pass, 2 are refused, and the bucket has 0 tokens. After 3 seconds the bucket has 3 tokens.',
+ boxes:[['a','Full:|10 tokens',62,84,104,58,'cache',null,1,17],['b','Empty:|0 tokens',240,84,104,58,'cache',null,1,17],['c','Again:|3 tokens',418,84,104,58,'cache',null,1,17],['p','10 pass',182,182,98,42,'new',null,1,17],['r','2 refused',300,182,98,42,'gone',null,1,17]],
+ edges:[P('M117 84H184','blue'),P('M295 84H362','blue'),P('M222 114L198 158','green'),P('M258 114L282 158','red')],notes:[['12 requests arrive',88,18],['3 seconds pass',278,18]],
+ legend:[['cache','The bucket of one user'],['new','Requests that got a token'],['gone','Requests that found no token'],['-blue','What happens next'],['-green','Allowed'],['-red','Refused']]},
+'rate-shared':{w:480,h:212,about:'The load balancer sends the requests of one user to Server A and Server B. Both servers ask the same counter in Redis, which says that the user has sent 63 of 100 requests.',
+ boxes:[['l','Load|balancer',60,106,102,60,'net',null,1,17],['a','Server A',222,48,98,46,'app',null,1,17],['b','Server B',222,164,98,46,'app',null,1,17],['r','Redis:|63 of 100',408,106,124,86,'db',null,1,17]],
+ edges:[P('M112 90C135 70 145 50 168 48','green'),P('M112 122C135 142 145 162 168 164','green'),P('M272 48C310 50 325 66 342 84','blue'),P('M272 164C310 162 325 146 342 128','blue')],notes:[],
+ legend:[['net','Spreads the requests'],['app','Each one gets a part of them'],['db','One counter for each user'],['-green','Requests of one user'],['-blue','Add 1, and check the limit']]},
 // Handling failures
 'fail-spread':{w:480,h:212,about:'Buyers send payments to the shop, and the shop waits for the slow payment service. All 200 workers of the shop are waiting. Visitors who want to see the products find no free worker, so they get nothing.',
  boxes:[['b','Buyers',54,52,92,46,'user',null,1,17],['v','Visitors',54,162,92,46,'user',null,1,17],['s','Shop:|200 workers,|all waiting',236,107,128,96,'app',null,1,17],['p','Payment|service',420,52,106,58,'gone',null,1,17],['d','Products',420,162,106,46,'db',null,1,17]],

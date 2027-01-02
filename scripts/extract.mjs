@@ -83,7 +83,7 @@ for(const p of pages){
 }
 for(const n of notes){
   const secs=t=>t.split(':').reduce((a,b)=>a*60+ +b,0);
-  const body=n.body.replace(/\[t ([\d:]+)\]/g,(m,t)=>`[${t}](https://www.youtube.com/watch?v=-W9F__D3oY4&t=${secs(t)}s)`)
+  const body=n.body.replace(/\[t ([\d:]+)\]/g,(m,t)=>`[${t}](https://www.youtube.com/watch?v=${n.video}&t=${secs(t)}s)`)
     .replace(/\]\(guide:([\w-]+#)?([\w-]+)\)/g,(m,a,id)=>`](${full(id)})`)
     .replace(/\]\(notes:([\w-]+)(#[\w-]+)?\)/g,(m,f,id='')=>{const o=notes.find(x=>x.slug.endsWith('/'+f));if(!o)throw new Error('Notes link to missing notes: '+f);return`](${BASE}/${o.slug}/${id})`})
     .replace(/\{\{([\w-]+)\}\}/g,(m,d)=>sketch(d,full));
@@ -101,7 +101,7 @@ writeFileSync('src/data/deep.json',JSON.stringify(Object.fromEntries(notes.filte
 writeFileSync('src/data/index.json',JSON.stringify({
   title:pages[at].title,
   order:pages.map(p=>({label:p.title,slug:p.slug})),
-  guide:pages.filter(p=>!p.solution&&!inIndex.has(p.slug)).map(p=>({label:p.title,page:p.slug,id:'',items:solved.filter(s=>s.parent===p.slug).map(s=>({label:s.title,page:s.slug,id:'',items:[]}))})),
+  guide:pages.filter(p=>!p.solution&&!inIndex.has(p.slug)).map(p=>({label:p.title,page:p.slug,id:'',items:[...notes.filter(n=>n.parent===p.slug).map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),...solved.filter(s=>s.parent===p.slug).map(s=>({label:s.title,page:s.slug,id:'',items:[]}))]})),
   items:topics
 },null,1)+'\n');
 console.log(`${pages.length} pages. Anchors the original links to but does not define: ${[...missing].join(', ')||'none'}`);

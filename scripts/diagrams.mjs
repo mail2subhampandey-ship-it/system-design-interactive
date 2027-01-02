@@ -159,6 +159,9 @@ const diagrams={
 };
 // Diagrams for our own notes pages
 const ours={
+'interview-estimate':{w:410,max:460,h:640,about:'500 million monthly users. 70% come every day: 350 million. 70% of those come in the busiest hour: 245 million. Divided by 3,600 seconds: about 68,000 each second. Divided by 1,000 per server: about 68 servers.',groups:[],
+ boxes:[['m','500 million a month',160,40,300,60,'user'],['d','350 million a day',160,175,300,60,'app'],['h','245 million in the|busiest hour',160,310,300,66,'app'],['s','About 68,000|each second',160,450,300,66,'net'],['v','About 68 servers',160,595,300,60,'cache']],
+ edges:[['m','d',['v']],['d','h',['v']],['h','s',['v']],['s','v',['v']]],notes:[['70% come every day',180,98],['70% of those come|in the busiest hour',180,230],['Divide by 3,600 seconds',180,370],['1,000 on each server',180,515]]},
 'lecture-lb':{w:640,h:330,about:'Visitors connect to the Load Balancer, which connects to Server 1, Server 2 and Server n.',groups:[],
  boxes:[['v','Visitors',320,34,130,50,'user'],['lb','Load Balancer',320,150,170,56,'net','load-balancer'],['s1','Server 1',110,285,130,56,'app'],['s2','Server 2',320,285,130,56,'app'],['sn','Server n',530,285,130,56,'app']],
  edges:[['v','lb','M320 59V119'],['lb','s1','M270 178C250 220 110 205 110 254'],['lb','s2','M320 178V254'],['lb','sn','M370 178C390 220 530 205 530 254']]},
@@ -207,7 +210,7 @@ function draw(file,d,link){
  const t=(d.notes??[]).map(([t,x,y])=>lines(t,x,y+10,15,' class="small"')).join('');
  return wrap(file,d,`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>${g}${e}${b}${t}`);
 }
-const wrap=(file,d,inner)=>`<svg class="diagram" data-original="${file}" viewBox="0 0 ${d.w} ${d.h}" role="group" aria-label="${d.about}">${inner}</svg>`;
+const wrap=(file,d,inner)=>`<svg class="diagram" data-original="${file}" viewBox="0 0 ${d.w} ${d.h}"${d.max?` style="max-width:${d.max}px"`:''} role="group" aria-label="${d.about}">${inner}</svg>`;
 // CAP theorem: three rows of two linked nodes
 const cap=()=>{
  const node=(x,y,n)=>`<g class="box net"><rect x="${x}" y="${y}" width="110" height="66" rx="6"/><text x="${x+(n.x?40:55)}" y="${y+41}" font-size="24" text-anchor="middle">N<tspan font-size="15" dy="6">${n.i}</tspan></text>${n.x?`<path class="mark" d="M${x+74} ${y}v36h36"/><text class="marktext" x="${x+92}" y="${y+25}" font-size="19" text-anchor="middle">x</text>`:''}</g>`;

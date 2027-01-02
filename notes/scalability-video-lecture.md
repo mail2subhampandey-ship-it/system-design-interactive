@@ -6,6 +6,7 @@ under: step-1-review-the-scalability-video-lecture
 label: Read the lecture notes
 instead: watching the video
 menu: Lecture notes
+video: -W9F__D3oY4
 ---
 
 These notes follow David Malan's [Scalability Lecture at Harvard](https://www.youtube.com/watch?v=-W9F__D3oY4) (CS75, summer 2012) in the order he teaches it, rewritten in plain words. Times like [t 7:15] open the video at that point.

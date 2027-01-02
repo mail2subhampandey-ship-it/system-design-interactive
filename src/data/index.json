@@ -230,7 +230,14 @@
    "label": "How to approach a system design interview question",
    "page": "how-to-approach-a-system-design-interview-question",
    "id": "",
-   "items": []
+   "items": [
+    {
+     "label": "Interview video notes",
+     "page": "how-to-approach-a-system-design-interview-question/architecture-interview-video",
+     "id": "",
+     "items": []
+    }
+   ]
   },
   {
    "label": "System design interview questions with solutions",

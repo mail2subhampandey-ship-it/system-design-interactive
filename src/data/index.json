@@ -236,6 +236,10 @@
   {
    "label": "Job scheduler",
    "slug": "more-topics/job-scheduler"
+  },
+  {
+   "label": "Background job queue",
+   "slug": "more-topics/background-job-queue"
   }
  ],
  "more": [
@@ -320,6 +324,12 @@
   {
    "label": "Job scheduler",
    "page": "more-topics/job-scheduler",
+   "id": "",
+   "items": []
+  },
+  {
+   "label": "Background job queue",
+   "page": "more-topics/background-job-queue",
    "id": "",
    "items": []
   }

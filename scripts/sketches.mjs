@@ -14,7 +14,26 @@ const row=i=>26+44*i;
 const ringLegend=[['app','A server'],['db2','The place of a key on the circle'],['cache','A key that is stored on the server next to it'],['-blue','The key walks clockwise to its server']];
 const bars=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat();
 
+const playing=(id,t,i,y,k)=>[id,t,60+90*i,y,70,54,k,null,1,20];
 export const ours={
+// Design a deck of cards, explained
+'cards-classes':{w:480,h:220,about:'The general classes are Deck, Card and Hand. A Deck holds cards, and a Hand holds cards. BlackjackCard is a kind of Card, and BlackjackHand is a kind of Hand.',
+ boxes:[['d','Deck',62,62,92,46,'net',null,1,18],['c','Card',230,62,92,46,'net',null,1,18],['h','Hand',398,62,92,46,'net',null,1,18],['bc','BlackjackCard',230,176,142,44,'cache',null,1,16],['bh','BlackjackHand',398,176,142,44,'cache',null,1,16]],
+ edges:[P('M111 62H181','blue'),P('M349 62H279','blue'),P('M230 151V88',null,2),P('M398 151V88',null,2)],
+ notes:[['Holds',126,40],['Holds',294,40],['For every game',12,8],['Only for|blackjack',62,160]],
+ legend:[['net','A general class'],['cache','A class for one game'],['-blue','Holds cards of this type'],['-.2','Is a kind of']]},
+'cards-deal':{w:480,h:178,about:'Five cards lie in a row: 7, king, 2, 9 and ace. The 7 and the king have been dealt already. dealIndex is 2 and points to the card 2, which will be dealt next. The 9 and the ace come after it.',
+ boxes:[playing('a','7',0,50,'db2'),playing('b','King',1,50,'db2'),playing('c','2',2,50,'new'),playing('d','9',3,50,'cache'),playing('e','Ace',4,50,'cache'),['i','dealIndex = 2',240,148,132,40,'net',null,1,17]],
+ edges:[P('M240 127V79','blue')],notes:[['Already dealt',60,82],['Dealt later',336,82]],
+ legend:[['db2','A card that was dealt before'],['new','The card that is dealt next'],['cache','A card that comes later'],['net','The number we remember'],['-blue','Points to the next card']]},
+'cards-shuffle':{w:480,h:250,about:'Before the swap, the row is 7, king, 2, 9, ace, and the ace in the last place is finished. The fourth place holds 9, and the random pick is the king in the second place. They swap. After the swap, the row is 7, 9, 2, king, ace, and the last two places are finished.',
+ boxes:[playing('a','7',0,82,'cache'),playing('b','King',1,82,'user'),playing('c','2',2,82,'cache'),playing('d','9',3,82,'net'),playing('e','Ace',4,82,'new'),playing('f','7',0,210,'cache'),playing('g','9',1,210,'cache'),playing('h','2',2,210,'cache'),playing('i','King',3,210,'new'),playing('j','Ace',4,210,'new')],
+ edges:[P('M150 53C170 22 310 22 330 53','blue',4)],notes:[['Before',25,6],['Swap',222,6],['After',25,160],['Random pick',110,112],['Its turn now',292,112],['Finished',300,160]],
+ legend:[['net','The place whose turn it is'],['user','The card that was picked at random'],['cache','A card that can still be picked'],['new','A card in its final place'],['-blue.4','These two cards swap places']]},
+'cards-ace':{w:480,h:214,about:'An ace and a 6 make 7 points if the ace counts as 1, and 17 points if it counts as 11, so 17 is used. An ace, a 6 and a king make 17 points if the ace counts as 1, and 27 points if it counts as 11. 27 is over 21, so 17 is used.',
+ boxes:[chip('a','Ace',36,74,'cache',56),chip('b','6',96,74,'cache',48),chip('d','Ace',36,164,'cache',56),chip('e','6',96,164,'cache',48),chip('f','King',154,164,'cache',56),['l1','1 + 6 = 7',270,74,126,44,'app',null,1,16],['h1','11 + 6 = 17',410,74,130,44,'new',null,1,16],['l2','1 + 6 + 10 = 17',270,164,136,44,'new',null,1,15],['h2','11 + 6 + 10 = 27',412,164,132,44,'gone',null,1,15]],
+ edges:[],notes:[['Your cards',8,20],['Ace counts as 1',214,20],['Ace counts as 11',350,20]],
+ legend:[['cache','A card in your hand'],['new','The score that we use'],['app','A lower score, so it is not used'],['gone','A score over 21, so it is not allowed']]},
 // Design a call center, explained
 'call-classes':{w:480,h:290,about:'The CallCenter class knows all employees and keeps the waiting calls. An Employee works on one Call. Operator, Supervisor and Director are three kinds of Employee.',
  boxes:[['c','CallCenter',292,40,136,48,'net',null,1,18],['e','Employee',185,150,124,46,'app',null,1,18],['k','Call',405,150,90,46,'user',null,1,18],['o','Operator',62,258,108,42,'cache',null,1,16],['s','Supervisor',185,258,112,42,'cache',null,1,16],['d','Director',308,258,108,42,'cache',null,1,16]],

@@ -348,7 +348,14 @@
      "label": "Design a deck of cards",
      "page": "design-deck-of-cards",
      "id": "",
-     "items": []
+     "items": [
+      {
+       "label": "Deck of cards explained",
+       "page": "design-deck-of-cards/deck-of-cards-explained",
+       "id": "",
+       "items": []
+      }
+     ]
     },
     {
      "label": "Design a parking lot",

@@ -14,7 +14,7 @@
 
 ## Topics from companies (waiting for review)
 
-A daily job suggests one topic from here, or a newer one it finds. Nothing is built until it is approved. Status: waiting, approved, later, done. Read the company's own page before writing, because this list was made mostly from search results.
+A daily job suggests one topic from here, or a newer one it finds. Nothing is built until it is approved. Status: waiting, approved, later, done. Read the company's own page before writing, because this list was made mostly from search results. Sources can be the company itself, an engineer from the company, or an outside engineer, and each link says which. Every topic needs at least one real company that had the problem, and facts about a company are checked against its own post.
 
 | # | Topic | The everyday problem | Companies that wrote about it | Status |
 |---|---|---|---|---|

@@ -1,7 +1,7 @@
 # Event streaming
 
 Source: https://mail2subhampandey-ship-it.github.io/system-design-interactive/more-topics/event-streaming/
-Introduction by Apache Kafka (https://github.com/apache/kafka/blob/trunk/docs/getting-started/introduction.md), Apache License 2.0. Text unchanged; the picture is redrawn with the same content. The "Read more" list is ours.
+Introduction by Apache Kafka (https://github.com/apache/kafka/blob/4.4/docs/getting-started/introduction.md), Apache License 2.0. Text unchanged; the picture is redrawn with the same content. The "Read more" list is ours.
 
 ## What is event streaming?
 

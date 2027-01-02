@@ -159,6 +159,21 @@ const diagrams={
 };
 // Diagrams for our own notes pages
 const ours={
+'scale-start':{w:480,h:80,max:600,about:'A user connects to one web server, which uses a separate database.',groups:[],
+ boxes:[['u','User',55,40,100,54,'user'],['w','Web server',232,40,140,54,'app'],['d','Database',414,40,122,66,'db']],
+ edges:[['u','w','M107 40H159'],['w','d','M304 40H350']]},
+'scale-two':{w:480,h:460,max:600,about:'Users connect to a load balancer, which shares traffic between web server 1 in zone A and web server 2 in zone B. Both use the main database in zone A, which is copied to a standby database in zone B.',groups:[],
+ boxes:[['u','Users',240,32,110,50,'user'],['l','Load balancer',240,126,170,54,'net'],['a','Web server 1',115,256,160,54,'app'],['b','Web server 2',365,256,160,54,'app'],['m','Main|database',115,390,150,78,'db'],['s','Standby|database',365,390,150,78,'db']],
+ edges:[['u','l',['v']],['l','a',['v',-30]],['l','b',['v',30]],['a','m',['v']],['b','m','M330 285C310 330 215 325 172 350'],['m','s','M192 395H288',2]],notes:[['Zone A',20,205],['Zone B',400,205],['Copy',220,420]]},
+'scale-many':{w:480,h:510,max:620,about:'Users get files from a CDN, which reads from file storage. Other requests go through a load balancer to many web servers. The web servers use a cache, a main database for writes, read replicas for reads, and a NoSQL database. The main database is copied to the read replicas.',groups:[],
+ boxes:[['u','Users',240,32,110,50,'user'],['c','CDN',100,136,130,54,'net'],['l','Load balancer',335,136,170,54,'net'],['f','File storage',100,262,140,66,'db'],['w','Web servers',335,262,160,54,'app',null,3],['k','Cache',57,420,98,56,'cache'],['n','NoSQL',176,420,104,66,'db'],['r','Read|replicas',300,420,108,78,'db'],['m','Main|database',418,420,112,78,'db']],
+ edges:[['u','c',['v',-20]],['u','l',['v',20]],['c','f',['v']],['l','w',['v']],['w','k','M275 292C250 340 60 330 57 389'],['w','n','M300 292C290 340 180 330 176 384'],['w','r','M330 292C330 330 300 340 300 378'],['w','m','M370 292C380 330 418 330 418 378'],['m','r','M418 461V496H300V462',2]],notes:[['Images,|CSS, JS',16,188],['Copy',342,478]]},
+'scale-queue':{w:480,h:80,max:600,about:'The web server adds jobs to a queue. Workers take jobs from the queue.',groups:[],
+ boxes:[['w','Web server',72,40,138,54,'app'],['q','Queue',252,40,104,54,'cache'],['k','Workers',408,40,120,54,'app',null,3]],
+ edges:[['w','q','M143 40H198'],['q','k','M306 40H345']]},
+'scale-split':{w:480,h:300,max:620,about:'Federation: one database for users, one for products and one for orders. Sharding: the users table is spread over three databases, for names A to H, I to P and Q to Z.',groups:[],
+ boxes:[['a','Users',80,88,136,78,'db'],['b','Products',240,88,136,78,'db'],['c','Orders',400,88,136,78,'db'],['d','Users|A to H',80,246,136,82,'db'],['e','Users|I to P',240,246,136,82,'db'],['f','Users|Q to Z',400,246,136,82,'db']],
+ edges:[],notes:[['Federation: one database for each subject',12,24],['Sharding: one table, spread out',12,182]]},
 'tx-async':{w:480,h:300,max:600,about:'Master-slave replication. 1: the user writes to the main data center. 2: it answers saved straight away. 3: it copies the write to data centers B and C later.',groups:[],
  boxes:[['u','User',100,36,130,50,'user'],['a','Data center A|(main)',100,190,175,74,'app'],['b','Data center B|(copy)',380,115,175,74,'db'],['c','Data center C|(copy)',380,255,175,74,'db']],
  edges:[['u','a','M82 63V150'],['a','u','M118 151V66'],['a','b','M189 175C230 165 240 125 289 118',2],['a','c','M189 205C230 215 240 245 289 252',2]],notes:[['1. Write',6,112],['2. "Saved"',128,112],['3. Copy later',256,190]]},

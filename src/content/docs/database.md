@@ -323,3 +323,7 @@ Sample data well-suited for NoSQL:
 
 * [Scaling up to your first 10 million users](https://www.youtube.com/watch?v=kKjm4ehYiMs)
 * [SQL vs NoSQL differences](https://www.sitepoint.com/sql-vs-nosql-differences/)
+
+
+
+<aside class="extra"><a href="/system-design-interactive/database/scaling-to-10-million-users/">Read the notes on the "Scaling up to your first 10 million users" talk</a> on this site instead of watching it.</aside>

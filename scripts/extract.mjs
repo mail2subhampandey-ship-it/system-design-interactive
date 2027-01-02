@@ -39,6 +39,7 @@ const solved=FILES.map(([f,slug,parent])=>{
   const body=marked.lexer(f.endsWith('.ipynb')?notebook(`${src}/${f}`):readFileSync(`${src}/${f}`,'utf8')),h=body.find(t=>t.type==='heading'&&t.depth===1);
   return{title:text(h),slug,parent,dir:f.split('/').slice(0,-1).join('/'),body:body.filter(t=>t!==h),solution:true};
 });
+for(const p of solved)where[p.slug]??={page:p.slug,id:''};
 for(const parent of new Set(solved.map(p=>p.parent)))pages.splice(pages.findIndex(p=>p.slug===parent)+1,0,...solved.filter(p=>p.parent===parent));
 // Our own notes (notes/*.md) become sub-pages. They are linked from, but not mixed into, the original text.
 const full=id=>{const w=where[id];if(!w)throw new Error('Notes link to a missing section: '+id);return`${BASE}/${w.page==='index'?'':w.page+'/'}${w.id?'#'+w.id:''}`};

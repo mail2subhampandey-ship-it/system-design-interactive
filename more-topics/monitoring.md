@@ -57,11 +57,11 @@ Measure the time of failed requests separately. A request that fails immediately
 
 ## Why the average can fool you
 
-Suppose 99 customers get their page in 0.1 seconds, and one customer waits 5 seconds. The average is 0.15 seconds, which looks excellent. But one customer in a hundred is waiting so long that they may leave.
+Suppose 98 customers get their page in 0.1 seconds, and two customers wait 5 seconds. The average is 0.2 seconds, which looks excellent. But two customers in a hundred are waiting so long that they may leave.
 
-*Diagram: Ninety-nine requests take 0.1 seconds each, and one request takes 5 seconds. The average is 0.15 seconds, so it looks almost like the fast requests.*
+*Diagram: Ninety-eight requests take 0.1 seconds each, and two requests take 5 seconds. The average is 0.2 seconds, so it looks almost like the fast requests.*
 
-This is why teams look at **percentiles**. "The 99th percentile is 0.3 seconds" means that 99 of 100 requests were answered in 0.3 seconds or less. It's often written as **p99**. It tells you how the system feels for the customers with the worst luck, and the average hides them.
+This is why teams look at **percentiles**. The 99th percentile, often written as **p99**, is the time in which 99 of 100 requests were answered. In our example it is 5 seconds, so the problem is easy to see. It shows you how the system feels for the customers with the worst luck, and the average hides them.
 
 ## When should the phone ring?
 

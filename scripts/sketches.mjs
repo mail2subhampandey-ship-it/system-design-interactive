@@ -15,6 +15,26 @@ const ringLegend=[['app','A server'],['db2','The place of a key on the circle'],
 const bars=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat();
 
 export const ours={
+// Design a call center, explained
+'call-classes':{w:480,h:290,about:'The CallCenter class knows all employees and keeps the waiting calls. An Employee works on one Call. Operator, Supervisor and Director are three kinds of Employee.',
+ boxes:[['c','CallCenter',292,40,136,48,'net',null,1,18],['e','Employee',185,150,124,46,'app',null,1,18],['k','Call',405,150,90,46,'user',null,1,18],['o','Operator',62,258,108,42,'cache',null,1,16],['s','Supervisor',185,258,112,42,'cache',null,1,16],['d','Director',308,258,108,42,'cache',null,1,16]],
+ edges:[P('M255 67L204 123','blue'),P('M330 67L390 123','blue'),P('M250 150H356','green'),P('M62 236C62 205 140 208 156 177',null,2),P('M185 236V177',null,2),P('M308 236C308 205 230 208 214 177',null,2)],
+ notes:[['Knows|them all',136,74],['Keeps those|that wait',380,74],['Works on one',254,126]],
+ legend:[['net','The class that makes the decisions'],['app','What all employees have in common'],['cache','The three kinds of employees'],['user','What they work on'],['-blue','The call center knows them'],['-green','An employee handles a call'],['-.2','Is a kind of']]},
+'call-levels':{w:480,h:252,about:'A new call arrives. Both operators, Asha and Ben, are busy, so the call goes one level up to the supervisor Carla, who is free. The director Dev is also free but is not needed.',
+ boxes:[['n','New call',56,138,96,44,'user',null,1,17],['a','Asha',272,54,100,40,'gone',null,1,17],['b','Ben',392,54,100,40,'gone',null,1,17],['c','Carla',272,138,100,40,'new',null,1,17],['d','Dev',272,222,100,40,'app',null,1,17]],
+ edges:[P('M56 115C56 72 120 54 218 54','red'),P('M105 138H218','green')],
+ notes:[['Operators',222,12],['Supervisor',222,96],['Director',222,180],['1. Both busy',80,34],['2. Free',132,117]],
+ legend:[['user','The call that needs somebody'],['gone','An employee who is busy'],['new','The employee who takes the call'],['app','An employee who is free but not needed'],['-red','The first try, which finds nobody'],['-green','The second try, which succeeds']]},
+'call-escalate':{w:480,h:200,about:'Ben, an operator, gives up the call from Maya. Nobody above Ben is free, so the call joins the end of the queue and waits for a supervisor. Ben is then free and takes the call from Noah, who is at the front of the queue.',
+ boxes:[['n','Noah',236,50,100,42,'user',null,1,17],['m2','Maya',400,50,100,42,'new',null,1,17],['b','Ben',66,150,96,42,'net',null,1,17],['m','Maya',236,150,100,42,'gone',null,1,17]],
+ edges:[P('M115 150H184','red',1),P('M287 150C380 150 400 120 400 73','green'),P('M185 50C100 50 66 80 66 127','blue')],
+ notes:[['Front of the queue',172,8],['Back of the queue',338,8],['2. Ben takes|Noah',4,30],['1. Maya waits for a supervisor',240,178],['Operator',33,176]],
+ legend:[['net','The employee'],['gone','The call that Ben gives up'],['new','The same call, now in the queue'],['user','A call that was already waiting'],['-red.1','Ben worked on it before'],['-green','The call joins the queue'],['-blue','Ben takes the next call']]},
+'call-queue':{w:480,h:190,about:'Three calls wait in the queue. Maya is first but needs a supervisor. Lena is second and Zoe is third, and an operator may take both. Ben, an operator, is free. He skips Maya and takes Lena.',
+ boxes:[['m','Maya|needs supervisor',170,54,140,54,'cache',null,1,15],['n','Lena|any level',308,54,108,54,'new',null,1,15],['z','Zoe|any level',424,54,100,54,'app',null,1,15],['b','Ben, operator',74,154,132,42,'net',null,1,16]],
+ edges:[P('M308 83C308 140 220 154 142 154','blue')],notes:[['Front of the queue',100,6],['Back',406,6],['Skipped',142,86]],
+ legend:[['net','The employee who is free'],['cache','A call that Ben may not answer'],['new','The first call that Ben may answer'],['app','A call that keeps waiting'],['-blue','Ben takes this call']]},
 // Design an LRU cache, explained
 'lru-read':{w:480,h:226,about:'Before get("cats"), the order from newest to oldest is birds, dogs, cats. Cats is removed from the last place and added at the front, so the order becomes cats, birds, dogs.',
  boxes:[['a','birds',86,66,120,44,'cache'],['b','dogs',240,66,120,44,'cache'],['c','cats',394,66,120,44,'gone'],['d','cats',86,182,120,44,'new'],['e','birds',240,182,120,44,'cache'],['f','dogs',394,182,120,44,'cache']],

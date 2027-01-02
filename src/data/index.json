@@ -335,7 +335,14 @@
      "label": "Design a call center",
      "page": "design-call-center",
      "id": "",
-     "items": []
+     "items": [
+      {
+       "label": "Call center explained",
+       "page": "design-call-center/call-center-explained",
+       "id": "",
+       "items": []
+      }
+     ]
     },
     {
      "label": "Design a deck of cards",

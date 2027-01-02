@@ -99,6 +99,37 @@ The cache can use a doubly-linked list: new items will be added to the head whil
 
 **Query API Server** implementation:
 
+<div class="langs">
+<div class="lang-tabs" role="group" aria-label="Programming language"><button type="button" data-lang="java" aria-pressed="true">Java</button><button type="button" data-lang="python" aria-pressed="false">Python (original)</button></div>
+
+```java
+abstract class QueryApi {
+    private final Cache memoryCache;
+    private final ReverseIndexService reverseIndexService;
+
+    QueryApi(Cache memoryCache, ReverseIndexService reverseIndexService) {
+        this.memoryCache = memoryCache;
+        this.reverseIndexService = reverseIndexService;
+    }
+
+    /**
+     * Remove markup, break text into terms, deal with typos,
+     * normalize capitalization, convert to use boolean operations.
+     */
+    abstract String parseQuery(String query);
+
+    String processQuery(String query) {
+        query = parseQuery(query);
+        String results = memoryCache.get(query);
+        if (results == null) {
+            results = reverseIndexService.processSearch(query);
+            memoryCache.set(results, query);
+        }
+        return results;
+    }
+}
+```
+
 ```python
 class QueryApi(object):
 
@@ -121,7 +152,26 @@ class QueryApi(object):
         return results
 ```
 
+</div>
+
+
+
 **Node** implementation:
+
+<div class="langs">
+<div class="lang-tabs" role="group" aria-label="Programming language"><button type="button" data-lang="java" aria-pressed="true">Java</button><button type="button" data-lang="python" aria-pressed="false">Python (original)</button></div>
+
+```java
+class Node {
+    final String query;
+    String results;
+
+    Node(String query, String results) {
+        this.query = query;
+        this.results = results;
+    }
+}
+```
 
 ```python
 class Node(object):
@@ -131,7 +181,33 @@ class Node(object):
         self.results = results
 ```
 
+</div>
+
+
+
 **LinkedList** implementation:
+
+<div class="langs">
+<div class="lang-tabs" role="group" aria-label="Programming language"><button type="button" data-lang="java" aria-pressed="true">Java</button><button type="button" data-lang="python" aria-pressed="false">Python (original)</button></div>
+
+```java
+class LinkedList {
+    Node head;
+    Node tail;
+
+    void moveToFront(Node node) {
+        // ...
+    }
+
+    void appendToFront(Node node) {
+        // ...
+    }
+
+    void removeFromTail() {
+        // ...
+    }
+}
+```
 
 ```python
 class LinkedList(object):
@@ -150,7 +226,70 @@ class LinkedList(object):
         ...
 ```
 
+</div>
+
+
+
 **Cache** implementation:
+
+<div class="langs">
+<div class="lang-tabs" role="group" aria-label="Programming language"><button type="button" data-lang="java" aria-pressed="true">Java</button><button type="button" data-lang="python" aria-pressed="false">Python (original)</button></div>
+
+```java
+class Cache {
+    private final int maxSize;
+    private int size = 0;
+    private final Map<String, Node> lookup = new HashMap<>();  // key: query, value: node
+    private final LinkedList linkedList = new LinkedList();
+
+    Cache(int maxSize) {
+        this.maxSize = maxSize;
+    }
+
+    /**
+     * Get the stored query result from the cache.
+     *
+     * Accessing a node updates its position to the front of the LRU list.
+     */
+    String get(String query) {
+        Node node = lookup.get(query);
+        if (node == null) {
+            return null;
+        }
+        linkedList.moveToFront(node);
+        return node.results;
+    }
+
+    /**
+     * Set the result for the given query key in the cache.
+     *
+     * When updating an entry, updates its position to the front of the LRU list.
+     * If the entry is new and the cache is at capacity, removes the oldest entry
+     * before the new entry is added.
+     */
+    void set(String results, String query) {
+        Node node = lookup.get(query);
+        if (node != null) {
+            // Key exists in cache, update the value
+            node.results = results;
+            linkedList.moveToFront(node);
+        } else {
+            // Key does not exist in cache
+            if (size == maxSize) {
+                // Remove the oldest entry from the linked list and lookup
+                lookup.remove(linkedList.tail.query);
+                linkedList.removeFromTail();
+            } else {
+                size++;
+            }
+            // Add the new key and value
+            Node newNode = new Node(query, results);
+            linkedList.appendToFront(newNode);
+            lookup.put(query, newNode);
+        }
+    }
+}
+```
 
 ```python
 class Cache(object):
@@ -197,6 +336,10 @@ class Cache(object):
             self.linked_list.append_to_front(new_node)
             self.lookup[query] = new_node
 ```
+
+</div>
+
+
 
 #### When to update the cache
 

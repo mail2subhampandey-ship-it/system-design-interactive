@@ -159,6 +159,15 @@ const diagrams={
 };
 // Diagrams for our own notes pages
 const ours={
+'tx-async':{w:480,h:300,max:600,about:'Master-slave replication. 1: the user writes to the main data center. 2: it answers saved straight away. 3: it copies the write to data centers B and C later.',groups:[],
+ boxes:[['u','User',100,36,130,50,'user'],['a','Data center A|(main)',100,190,175,74,'app'],['b','Data center B|(copy)',380,115,175,74,'db'],['c','Data center C|(copy)',380,255,175,74,'db']],
+ edges:[['u','a','M82 63V150'],['a','u','M118 151V66'],['a','b','M189 175C230 165 240 125 289 118',2],['a','c','M189 205C230 215 240 245 289 252',2]],notes:[['1. Write',6,112],['2. "Saved"',128,112],['3. Copy later',256,190]]},
+'tx-2pc':{w:480,h:330,max:600,about:'Two-phase commit. 1: the coordinator asks data centers B and C whether they can save. 2: both answer yes. 3: the coordinator tells both to save. Only then is the user told it is saved.',groups:[],
+ boxes:[['u','User',100,36,130,50,'user'],['a','Data center A|(coordinator)',100,190,175,74,'cache'],['b','Data center B',380,110,175,60,'app'],['c','Data center C',380,270,175,60,'app']],
+ edges:[['u','a','M82 63V150'],['a','u','M118 151V66'],['a','b','M189 180C230 172 240 118 289 110',4],['a','c','M189 200C230 208 240 262 289 270',4]],notes:[['Write',34,112],['"Saved",|at the end',128,104],['1. Can you save?|2. Yes|3. Save it',256,172]]},
+'tx-paxos':{w:480,h:330,max:600,about:'Paxos with three data centers. Data center A proposes a write. Data center B agrees, data center C does not answer. A and B are a majority, two of three, so the write is saved.',groups:[],
+ boxes:[['u','User',100,36,130,50,'user'],['a','Data center A',100,190,175,60,'app'],['b','Data center B|agrees',380,110,175,74,'app'],['c','Data center C|no answer',380,270,175,74,'net']],
+ edges:[['u','a','M82 63V157'],['a','u','M118 158V66'],['a','b','M189 180C230 172 240 118 289 110',4],['a','c','M189 200C230 208 240 262 289 270',1]],notes:[['Write',34,112],['"Saved"',128,112],['2 of 3 is enough',262,196]]},
 'dns-tree':{w:500,h:410,max:600,about:'The name tree. The root is at the top. Below it are com and org. Below com is example.com, which contains www.example.com and mail.example.com. Below org is wikipedia.org.',groups:[],
  boxes:[['r','Root',270,36,110,50,'net'],['c','com',160,145,110,50,'net'],['o','org',410,145,110,50,'net'],['e','example.com',160,255,160,50,'app'],['k','wikipedia.org',410,255,160,50,'app'],['w','www.|example.com',85,370,140,62,'user'],['m','mail.|example.com',245,370,140,62,'user']],
  edges:[['r','c',['v',-20]],['r','o',['v',20]],['c','e',['v']],['o','k',['v']],['e','w',['v',-25]],['e','m',['v',25]]]},

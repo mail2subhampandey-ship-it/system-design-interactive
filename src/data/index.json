@@ -186,6 +186,14 @@
    "slug": "more-topics/event-streaming"
   },
   {
+   "label": "Use Cases",
+   "slug": "more-topics/event-streaming/use-cases"
+  },
+  {
+   "label": "Quick Start",
+   "slug": "more-topics/event-streaming/quick-start"
+  },
+  {
    "label": "Motivation",
    "slug": "more-topics/event-streaming/motivation"
   },
@@ -228,6 +236,14 @@
   {
    "label": "Quotas",
    "slug": "more-topics/event-streaming/quotas"
+  },
+  {
+   "label": "Kafka Streams",
+   "slug": "more-topics/event-streaming/kafka-streams"
+  },
+  {
+   "label": "Tutorial: Write a Kafka Streams Application",
+   "slug": "more-topics/event-streaming/write-a-streams-app"
   }
  ],
  "more": [
@@ -236,6 +252,18 @@
    "page": "more-topics/event-streaming",
    "id": "",
    "items": [
+    {
+     "label": "Use Cases",
+     "page": "more-topics/event-streaming/use-cases",
+     "id": "",
+     "items": []
+    },
+    {
+     "label": "Quick Start",
+     "page": "more-topics/event-streaming/quick-start",
+     "id": "",
+     "items": []
+    },
     {
      "label": "Motivation",
      "page": "more-topics/event-streaming/motivation",
@@ -299,6 +327,18 @@
     {
      "label": "Quotas",
      "page": "more-topics/event-streaming/quotas",
+     "id": "",
+     "items": []
+    },
+    {
+     "label": "Kafka Streams",
+     "page": "more-topics/event-streaming/kafka-streams",
+     "id": "",
+     "items": []
+    },
+    {
+     "label": "Write a streams app",
+     "page": "more-topics/event-streaming/write-a-streams-app",
      "id": "",
      "items": []
     }

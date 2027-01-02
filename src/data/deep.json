@@ -15,6 +15,24 @@
   "changes": "Text unchanged; the picture is redrawn with the same content. The \"Read more\" list is ours.",
   "more": true
  },
+ "more-topics/event-streaming/use-cases": {
+  "title": "Use Cases",
+  "author": "Apache Kafka",
+  "source": "https://github.com/apache/kafka/blob/4.4/docs/getting-started/uses.md",
+  "license": "Apache License 2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Text unchanged.",
+  "more": true
+ },
+ "more-topics/event-streaming/quick-start": {
+  "title": "Quick Start",
+  "author": "Apache Kafka",
+  "source": "https://github.com/apache/kafka/blob/4.4/docs/getting-started/quickstart.md",
+  "license": "Apache License 2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Text unchanged.",
+  "more": true
+ },
  "more-topics/event-streaming/motivation": {
   "title": "Design: Motivation",
   "author": "Apache Kafka",
@@ -112,6 +130,24 @@
   "license": "Apache License 2.0",
   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
   "changes": "Text unchanged.",
+  "more": true
+ },
+ "more-topics/event-streaming/kafka-streams": {
+  "title": "Kafka Streams: Introduction",
+  "author": "Apache Kafka",
+  "source": "https://github.com/apache/kafka/blob/4.4/docs/streams/introduction.md",
+  "license": "Apache License 2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Text unchanged; company names replace their logos. The note at the top is ours.",
+  "more": true
+ },
+ "more-topics/event-streaming/write-a-streams-app": {
+  "title": "Write a streams app",
+  "author": "Apache Kafka",
+  "source": "https://github.com/apache/kafka/blob/4.4/docs/streams/tutorial.md",
+  "license": "Apache License 2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "changes": "Text unchanged. The note at the top is ours.",
   "more": true
  }
 }

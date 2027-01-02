@@ -244,6 +244,10 @@
   {
    "label": "Tutorial: Write a Kafka Streams Application",
    "slug": "more-topics/event-streaming/write-a-streams-app"
+  },
+  {
+   "label": "Handling failures",
+   "slug": "more-topics/handling-failures"
   }
  ],
  "more": [
@@ -343,6 +347,12 @@
      "items": []
     }
    ]
+  },
+  {
+   "label": "Handling failures",
+   "page": "more-topics/handling-failures",
+   "id": "",
+   "items": []
   }
  ],
  "guide": [

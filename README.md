@@ -20,7 +20,7 @@ npm run extract -- path/to/system-design-primer
 npm run build
 ```
 
-Don't edit `src/content/docs`, `src/data` or `public/images` by hand: the script writes them. Our own notes pages are written in `notes/`. The pages under "More topics" are copied from openly licensed sources in `more/`, with the source and license at the top of each page. Redrawn diagrams live in `scripts/diagrams.mjs`.
+Don't edit `src/content/docs`, `src/data` or `public/images` by hand: the script writes them. Our own notes pages are written in `notes/`. The pages under "More topics" are in `more/`: our own explanations with links to the official documents, and the Kafka pages, which are copied from Kafka's openly licensed documentation with the source and license at the top of each page. Redrawn diagrams live in `scripts/diagrams.mjs`.
 
 ## Credit and license
 

@@ -17,6 +17,23 @@ const bars=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat();
 const playing=(id,t,i,y,k)=>[id,t,60+90*i,y,70,54,k,null,1,20];
 const places=(id,y,kinds,texts)=>[...kinds].map((k,i)=>[id+i,texts?texts[i]:String(i+1),38+(kinds.length>6?57.5:80)*i,y,kinds.length>6?50:72,46,{t:'db2',f:'cache',n:'new',u:'user'}[k],null,1,texts?15:17]);
 export const ours={
+// Handling failures
+'fail-spread':{w:480,h:212,about:'Buyers send payments to the shop, and the shop waits for the slow payment service. All 200 workers of the shop are waiting. Visitors who want to see the products find no free worker, so they get nothing.',
+ boxes:[['b','Buyers',54,52,92,46,'user',null,1,17],['v','Visitors',54,162,92,46,'user',null,1,17],['s','Shop:|200 workers,|all waiting',236,107,128,96,'app',null,1,17],['p','Payment|service',420,52,106,58,'gone',null,1,17],['d','Products',420,162,106,46,'db',null,1,17]],
+ edges:[P('M101 52C130 54 140 72 168 86','red'),P('M301 86C325 72 335 58 363 52','red'),P('M101 162C130 160 140 142 168 128','orange',2)],notes:[['Very slow',384,88]],
+ legend:[['user','Customers of the shop'],['app','The shop'],['gone','The service with the problem'],['db','Works, but nobody can reach it'],['-red','Requests that wait for an answer'],['-orange.2','Requests that find no free worker']]},
+'fail-retry':{w:480,h:150,about:'Four attempts on a line of time, at 0, 1, 3 and 7 seconds. The first three fail. The waits between them are 1, 2 and 4 seconds. The fourth attempt works.',
+ boxes:[['1','1',30,72,38,40,'gone',null,1,18],['2','2',90,72,38,40,'gone',null,1,18],['3','3',210,72,38,40,'gone',null,1,18],['4','4',450,72,38,40,'new',null,1,18]],
+ edges:[P('M51 72H68','blue'),P('M111 72H188','blue'),P('M231 72H428','blue')],notes:[['1 s',48,22],['2 s',138,22],['4 s',318,22],['0 s',18,108],['1 s',78,108],['3 s',198,108],['7 s',438,108]],
+ legend:[['gone','An attempt that fails'],['new','The attempt that works'],['-blue','A wait, twice as long each time']]},
+'fail-breaker':{w:480,h:270,about:'The circuit breaker has three states. It goes from Closed to Open when too many calls fail. It goes from Open to Half-open when the waiting time is over. It goes from Half-open to Closed when the test calls work, and back to Open when a test call fails.',
+ boxes:[['c','Closed:|calls go through',84,66,148,62,'new',null,1,17],['o','Open:|calls are refused',396,66,148,62,'gone',null,1,17],['h','Half-open:|a few test calls',240,214,148,62,'cache',null,1,17]],
+ edges:[P('M160 66H320','red'),P('M420 99C420 160 396 204 316 216','blue'),P('M276 181C290 140 320 110 352 99','red'),P('M164 214C100 205 84 170 84 99','green')],notes:[['Too many calls fail',178,38],['The waiting|time is over',384,212],['A test|call fails',214,116],['The test|calls work',20,190]],
+ legend:[['new','The normal state'],['gone','Protects the broken service'],['cache','Checks if it works again'],['-red','Because of failures'],['-blue','Because of time'],['-green','Because calls work again']]},
+'fail-bulkhead':{w:480,h:212,about:'The workers of the shop are divided into two groups. The 20 workers for payments are all waiting for the slow payment service. The 180 workers for the other pages still bring the products to the visitors.',
+ boxes:[['b','Buyers',54,52,92,46,'user',null,1,17],['v','Visitors',54,162,92,46,'user',null,1,17],['x','Payments:|20 workers',236,52,128,62,'gone',null,1,17],['y','Other pages:|180 workers',236,162,128,62,'new',null,1,17],['p','Payment|service',420,52,106,58,'gone',null,1,17],['d','Products',420,162,106,46,'db',null,1,17]],
+ edges:[P('M101 52H169','red'),P('M301 52H363','red'),P('M101 162H169','green'),P('M301 162H363','green'),P('M10 107H470',null,1)],notes:[],
+ legend:[['user','Customers of the shop'],['gone','Slow, or stuck with waiting'],['new','Workers that are still free'],['db','The products'],['-red','Requests that wait'],['-green','Requests that still work'],['-.1','The wall between the two groups']]},
 // Design Pastebin, explained
 'paste-simple':{w:480,h:220,about:'The Client talks to the Web Server. The Web Server passes saves to the Write API and reads to the Read API. Both APIs use the SQL database and the Object Store.',
  boxes:[['c','Client',44,110,76,44,'user',null,1,17],['w','Web|Server',162,110,84,54,'net',null,1,17],['wa','Write API',290,44,98,44,'app',null,1,17],['ra','Read API',290,176,98,44,'app',null,1,17],['s','SQL',428,50,88,62,'db',null,1,17],['o','Object|Store',428,170,88,76,'db',null,1,17]],

@@ -100,10 +100,11 @@ for(const n of notes){
   mkdirSync(`src/content/docs/${n.parent}`,{recursive:true});
   writeFileSync(`src/content/docs/${n.slug}.md`,`---\ntitle: ${JSON.stringify(n.title)}\nprev: ${link(n.parent)}\nnext: ${link(n.next)}\n---\n${body}`);
 }
-// More topics the original doesn't cover (more/*.md): each page is copied word for word from an openly licensed source.
+// More topics the original doesn't cover (more/*.md). A page marked "own" explains the idea in our words and links to the official documents.
+// The others are copied word for word from an openly licensed source.
 // The file keeps the source's text untouched; only its license comment, its links and its picture are adapted here.
 // A long source ("split") becomes one page per chapter, in the same order, under the page it belongs to ("under").
-const MORE=['event-streaming','use-cases','quick-start','kafka-design','kafka-streams','write-a-streams-app'];
+const MORE=['event-streaming','use-cases','quick-start','kafka-design','kafka-streams','write-a-streams-app','handling-failures'];
 // Links to parts of the Kafka documentation that have their own page here
 const KAFKA=Object.entries({'/44/getting-started/introduction/':'','/intro':'','/documentation/#semantics':'message-delivery-semantics/','/documentation/#design':'motivation/','/documentation.html#compaction':'log-compaction/','/documentation/streams/':'kafka-streams/','/documentation/streams':'kafka-streams/','/44/streams/tutorial/':'write-a-streams-app/','/44/streams/tutorial':'write-a-streams-app/','/44/streams/':'kafka-streams/'});
 // The Kafka website's own building blocks: a video gallery, a list of companies and language tabs (the first stays open)
@@ -115,6 +116,12 @@ const fence=t=>t.replace(/(?<=\n[ ]*\n)(?: {4}.*\n|[ ]*\n)* {4}\S.*(?:\n(?: {4}.
 const more=MORE.flatMap(f=>{
   const [,head,raw]=readFileSync(`more/${f}.md`,'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/),n={read:[],figure:[]};
   for(const l of head.split('\n')){const i=l.indexOf(': '),k=l.slice(0,i),v=l.slice(i+2);if(k==='read'||k==='figure')n[k].push(v.split(k==='read'?' | ':' '));else n[k]=v}
+  if(n.own){
+    const slug=`more-topics/${f}`,body=raw.trim().replace(/\]\(guide:([\w-]+)\)/g,(m,id)=>`](${full(id)})`).replace(/\{\{([\w-]+)\}\}/g,(m,d)=>sketch(d,full));
+    mkdirSync('src/content/docs/more-topics',{recursive:true});
+    writeFileSync(`src/content/docs/${slug}.md`,`---\ntitle: ${JSON.stringify(n.title)}\n---\n\n${body}\n`);
+    return[{...n,menu:n.menu??n.title,slug}];
+  }
   let text=raw.replace(/<!--[\s\S]*?-->/,'').trim();
   for(const[img,name]of n.figure){const old=new RegExp(`!\\[\\]\\(${img.replace(/[.{}]/g,'\\$&')}\\) ?`);if(!old.test(text))throw new Error('No such picture in '+f);text=text.replace(old,()=>readFileSync(`more/figures/${name}.html`,'utf8').trim()+'\n\n')}
   text=blocks(text,n).replace(/^# .*\n/,'').replace(/^[\u00a0 ]*\u00a0[\u00a0 ]*$/gm,'');
@@ -140,7 +147,7 @@ const tree=l=>l.items.map(i=>{
   return{label:a.text,...w,items:[...notes.filter(n=>indexed.has(n.under)?n.under===a.href.slice(1):n.parent===w.page&&!w.id).map(n=>({label:n.menu,page:n.slug,id:'',items:[]})),...(sub?tree(sub):[])]};
 });
 const at=pages.findIndex(p=>p.slug===INDEX),topics=tree(pages[at].body.find(t=>t.type==='list')),inIndex=new Set(topics.map(t=>t.page));
-writeFileSync('src/data/deep.json',JSON.stringify(Object.fromEntries([...notes.filter(n=>n.deep),...more.map(n=>({...n,title:n.original,more:true}))].map(({slug,title,author,source,license,licenseUrl,changes,more})=>[slug,{title,author,source,license,licenseUrl,changes,more}])),null,1));
+writeFileSync('src/data/deep.json',JSON.stringify(Object.fromEntries([...notes.filter(n=>n.deep),...more.filter(n=>!n.own).map(n=>({...n,title:n.original,more:true}))].map(({slug,title,author,source,license,licenseUrl,changes,more})=>[slug,{title,author,source,license,licenseUrl,changes,more}])),null,1));
 writeFileSync('src/data/java.json',JSON.stringify(javaPages));
 // Short exercises that have a full explanation link to it from the top of the page
 writeFileSync('src/data/explained.json',JSON.stringify(Object.fromEntries(notes.filter(n=>n.parent===n.under&&solved.some(s=>s.slug===n.parent)).map(n=>[n.parent,{href:`${BASE}/${n.slug}/`,label:n.button}]))));
